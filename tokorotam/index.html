@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Toko Rotam, een nieuw jasje</title>
-<meta name="claude:search" content="Interactief voorstel voor een Indonesische toko. Kies uit vier logo's en de hele pagina, gevel, winkel en app kleuren mee. Met een sleepbalk tussen nu en straks, een draaibare telefoon met klantpas en kassa-app, een voorbeeld van een kookvideo en een overzicht met ideeën om aan te tikken. Een klikbare mock-up in warme batikkleuren.">
+<meta name="claude:search" content="Interactief voorstel voor een Indonesische toko. Kies uit vier logo's en de hele pagina, gevel, winkel en app kleuren mee. Met een sleepbalk tussen nu en straks, een draaibare telefoon met een digitale stempelkaart en kassa-app, een voorbeeld van een kookvideo en een overzicht met ideeën om aan te tikken. Een klikbare mock-up in warme batikkleuren.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Een idee voor jouw toko, van Sjoerd uit Castricum.">
 <meta property="og:title" content="Toko Rotam, een nieuw jasje">
@@ -29,7 +29,7 @@ h1,h2,h3,p{margin:0}h2,h3{font-family:var(--kop),Georgia,serif;font-weight:400;l
 h2{font-size:clamp(32px,4.4vw,52px)}h3{font-size:24px}p{max-width:62ch;text-wrap:pretty}img{display:block;max-width:100%}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-main{margin-left:var(--rail);overflow-x:clip;touch-action:pan-y pinch-zoom}h2,h3,b{overflow-wrap:anywhere;hyphens:auto}
+main{margin-left:var(--rail);overflow-x:clip;touch-action:pan-y pinch-zoom}h2,h3,b{overflow-wrap:break-word}
 .band{padding:clamp(44px,6vw,88px) clamp(18px,5vw,76px)}.in{max-width:1120px;margin:auto}
 .donker{background:var(--primary);color:var(--paper)}.licht{background:var(--highlight);color:var(--primary)}
 .lead{font-size:clamp(18px,1.6vw,21px);margin-top:16px}.klein{font-size:14px;opacity:.85}
@@ -66,7 +66,7 @@ main{margin-left:var(--rail);overflow-x:clip;touch-action:pan-y pinch-zoom}h2,h3
 @media(max-width:400px){#stijlen span{font-size:12px;letter-spacing:-.02em}}
 </style>
 <aside id="rail" aria-label="Stijlen"><b>Klik op een logo</b><div id="stijlen"></div>
-<nav aria-label="Onderdelen"><button data-naar="winkel">De winkel</button><button data-naar="app">De app</button><button data-naar="video">Kookvideo’s</button><button data-naar="ideeen">Waar ik mee help</button></nav><a class="wa" data-wa target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.8 6.8 0 0 1-3.4-3c-.2-.4.2-.4.7-1.3.1-.1 0-.3 0-.4l-.8-1.900c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.100 2-.6 3.300 1 2.300 2.700 4 5 5 1.900.8 2.600.7 3.300.5.500-.1 1.500-.6 1.700-1.200.2-.600.2-1.100.1-1.200z"/></svg>App Sjoerd</a></aside>
+<nav aria-label="Onderdelen"><button data-naar="winkel">De winkel</button><button data-naar="app">De spaarkaart</button><button data-naar="video">Kookvideo’s</button><button data-naar="ideeen">Waar ik mee help</button></nav><a class="wa" data-wa target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.8 6.8 0 0 1-3.4-3c-.2-.4.2-.4.7-1.3.1-.1 0-.3 0-.4l-.8-1.900c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.100 2-.6 3.300 1 2.300 2.700 4 5 5 1.900.8 2.600.7 3.300.5.500-.1 1.500-.6 1.700-1.200.2-.600.2-1.100.1-1.200z"/></svg>App Sjoerd</a></aside>
 
 <main>
 <style>
@@ -102,27 +102,10 @@ figure{margin:0}figcaption{margin-top:12px;font-size:16px}figcaption b{display:b
 </div></section>
 
 <style>
-.details{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(22px,3vw,44px);margin-top:36px;align-items:stretch}
-.bord{background:#fffdf6;border-radius:calc(var(--r)*.6);overflow:hidden;box-shadow:0 0 0 7px #8f6b43,0 0 0 8px #6f5030,0 20px 34px #0003;margin:8px;align-self:center}
-.bord header{background:var(--primary);color:var(--paper);padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:14px;font:400 clamp(21px,2.4vw,29px)/1.1 var(--kop),Georgia,serif}.bord header span{flex:none;width:52px;height:42px;background:var(--paper);border-radius:10px;padding:4px}.bord header svg{width:100%;height:100%}
-.bord li{display:grid;grid-template-columns:1fr auto;gap:0 14px;padding:9px 22px;border-top:1px solid #0000000f}.bord ul{list-style:none;margin:0;padding:4px 0 10px}.bord b{font-size:17px}.bord b+b{font-variant-numeric:tabular-nums;color:var(--primary)}.bord small{font-size:14px;color:#5b5148;grid-column:1/-1;line-height:1.35}
-.toon{border-radius:var(--r);background:var(--highlight);position:relative;min-height:430px;display:grid;place-items:center;overflow:hidden}
-.tas{position:relative;width:min(230px,62%);aspect-ratio:.78;background:linear-gradient(90deg,#b98a58,#cf9f6b 12%,#d3a571 70%,#b5844f);margin:52px 0 78px;display:grid;align-content:center;justify-items:center;gap:14px;padding:22px 18px;box-shadow:0 26px 30px -12px #0005}
-.tas::before{content:"";position:absolute;top:-46px;left:28%;width:44%;height:64px;border:8px solid #a97a49;border-bottom:0;border-radius:26px 26px 0 0;z-index:-1}.tas::after{content:"";position:absolute;inset:auto 0 0 0;height:26%;background:var(--batik) 0 0/42px;border-top:3px solid var(--paper)}
-.tas div{width:100%;height:72px}.tas div svg{width:100%;height:100%}.tas p{font:400 18px/1.2 var(--kop),Georgia,serif;text-align:center;color:var(--primary);margin-bottom:60px}
-.kaartjes{position:absolute;inset:auto 12px 14px;display:flex;gap:10px;justify-content:center;z-index:2}
-.kaartje{flex:1;max-width:142px;background:#fffdf6;border-radius:9px;border-top:9px solid var(--primary);padding:8px 10px 9px;box-shadow:0 8px 16px #0004;font-size:13px;line-height:1.3}.kaartje b{display:block;font:400 17px/1.15 var(--kop),Georgia,serif;color:var(--primary);margin-bottom:3px}.kaartje:nth-child(2){transform:translateY(-5px)}
-.pit{display:flex;gap:3px;margin-top:5px}.pit svg{width:17px;height:17px;fill:#ddd3c6}.pit .aan{fill:#d02a18}
-.extra{margin-top:56px}.rij{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:20px}.rij img{border-radius:var(--r);aspect-ratio:1;object-fit:cover;width:100%}
-@media(max-width:900px){.details{grid-template-columns:1fr}}
-@media(max-width:700px){.rij{display:flex;overflow-x:auto;touch-action:pan-x pan-y;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;margin-inline:-18px;padding-inline:18px;scroll-padding:18px}.rij figure{flex:0 0 78%;scroll-snap-align:start}.bord li{padding-inline:16px}.kaartje{padding-inline:8px}}
+.rij{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}.rij img{border-radius:var(--r);aspect-ratio:1;object-fit:cover;width:100%}
+@media(max-width:700px){.rij{display:flex;overflow-x:auto;touch-action:pan-x pan-y;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;margin-inline:-18px;padding-inline:18px;scroll-padding:18px}.rij figure{flex:0 0 78%;scroll-snap-align:start}}
 </style>
-<section class="band" id="details"><div class="in"><h2>Tot en met de tas aan toe</h2><p class="lead">Het menubord, de kaartjes in de vitrine en de tas horen dan bij elkaar. Een klant ziet in één oogopslag wat het is en hoe pittig het is.</p>
-<div class="details"><div class="bord"><header>Komplete maaltijden<span data-sym></span></header><ul id="menu"></ul></div>
-<div class="toon"><div class="tas"><div data-logo></div><p id="slogan"></p></div><div class="kaartjes" id="kaartjes"></div></div></div>
-<p class="klein" style="margin-top:18px">De maaltijden en prijzen komen van de foto van je eigen bord. Is er iets veranderd, dan passen we dat zo aan. De kaartjes zijn een voorbeeld.</p>
-<div class="extra"><h3>Nog drie ideeën voor de vitrine</h3><div class="rij" id="extra"></div></div>
-</div></section>
+<section class="band" id="details"><div class="in"><h2>Nog drie ideeën voor de vitrine</h2><div class="rij" id="extra"></div></div></section>
 
 <style>
 #app{position:relative;overflow:hidden}
@@ -145,7 +128,11 @@ figure{margin:0}figcaption{margin-top:12px;font-size:16px}figcaption b{display:b
 .applogo{height:46px;margin:2px 0 12px;display:flex;justify-content:center}.applogo svg{height:100%;width:150px}
 #scherm h4{font:400 22px/1.15 var(--kop),Georgia,serif;margin:0;color:var(--primary)}#scherm h5{font-size:17px;margin:0;color:var(--primary)}
 .vak{background:#fff;border-radius:calc(var(--r)*.5 + 10px);padding:15px;margin-top:12px;box-shadow:0 1px 3px #0001}.vak.puls{animation:puls 1.3s}@keyframes puls{30%{box-shadow:0 0 0 5px var(--accent);transform:scale(1.025)}}
-.pas{background:var(--primary);color:#fff;position:relative;overflow:hidden;padding-bottom:40px}.pas::after{content:"";position:absolute;inset:auto 0 0 0;height:24px;background:var(--batik) 0 0/34px;border-top:2px solid var(--paper)}.pas strong{display:block;font:400 42px/1.05 var(--kop),Georgia,serif}.pas .qr{width:96px;height:96px;background:#fff;border-radius:12px;padding:7px;flex:none}.pas .qr img{width:100%}
+.kaart{background:var(--primary);color:#fff;border-radius:18px;padding:14px 14px 32px;margin-top:12px;position:relative;overflow:hidden;box-shadow:0 10px 22px #0004,inset 0 1px 0 #fff4}.kaart::after{content:"";position:absolute;inset:auto 0 0 0;height:19px;background:var(--batik) 0 0/30px;border-top:2px solid var(--paper)}
+.kt{display:grid;grid-template-columns:42px 1fr 58px;gap:9px;align-items:center;font-size:13.5px;line-height:1.3}.kt b{display:block;white-space:nowrap;font:400 18px/1.2 var(--kop),Georgia,serif}.kt>span{width:42px;height:42px;border-radius:50%;background:var(--paper);padding:8px}.kt>span svg{width:100%;height:100%}.kt .qr{width:58px;height:58px;background:#fff;border-radius:9px;padding:5px}.kt .qr img{width:100%}
+.stempels{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:13px 0 10px}.stempels i{aspect-ratio:1;border-radius:50%;border:2px dashed #fff8;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:15px;color:#ffffffb8;text-align:center;line-height:1.05}.stempels i:last-child{border:2px solid var(--highlight);color:var(--highlight);font-size:11.5px}.stempels .vol{background:var(--paper);border:0;padding:8px;transform:rotate(-7deg)}.stempels .vol:nth-child(even){transform:rotate(6deg)}.stempels .vol svg{width:100%;height:100%}.stempels .net{animation:stempel .5s .25s both}@keyframes stempel{from{scale:1.9;opacity:0}}
+.kaart p{font-weight:700;text-align:center;font-size:14.5px}.kaart.puls{animation:puls 1.3s}
+.cam .qr img{width:100%}
 .r{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .k{display:block;width:100%;min-height:46px;padding:10px 14px;border-radius:calc(var(--r)*.5 + 5px);background:var(--primary);color:#fff;font-weight:700;margin-top:12px}.k.g{background:var(--highlight);color:var(--primary)}.k.s{background:color-mix(in srgb,var(--primary) 10%,#fff);color:var(--primary)}.k:active{transform:scale(.97)}.k:disabled{opacity:.45}
 .balk{height:13px;border-radius:9px;background:color-mix(in srgb,var(--primary) 13%,#fff);overflow:hidden;margin:11px 0 7px}.balk i{display:block;height:100%;border-radius:9px;background:var(--accent);transition:width .9s}
@@ -161,7 +148,7 @@ figure{margin:0}figcaption{margin-top:12px;font-size:16px}figcaption b{display:b
 @media(max-width:900px){.appvak{display:flex;flex-direction:column;align-items:stretch;gap:0}.telvak{order:1;margin:14px 0 24px}#uitleg{order:2}.appnoot{order:3}#uitleg{margin-inline:0!important}.appnoot{margin-top:18px}#podium{height:712px}.appkop{text-align:center;margin:auto}.appkop p{margin-inline:auto}}
 @media(max-width:360px){#tel{zoom:.92}}
 </style>
-<section class="band licht" id="app"><div class="in appvak"><div class="appkop"><h2>De Rotam Club: een spaarkaart op je telefoon</h2><p class="lead">Wie vaak komt eten, mag dat merken. Klanten sparen voor een snack en pakken af en toe een verrassing uit. En jij ziet wie je vaste klanten zijn. Probeer hem maar, alles doet het.</p>
+<section class="band licht" id="app"><div class="in appvak"><div class="appkop"><h2>De Rotam Club: jouw spaarkaart, op je telefoon</h2><p class="lead">Je kent ze wel, die kartonnen stempelkaartjes. Dit is er zo een, maar dan op je telefoon. Bij elke € 5 komt er een stempel bij. Is de kaart vol, dan krijgt de klant een gratis snack. Kwijtraken kan niet, en jij ziet wie je vaste klanten zijn.</p>
 <div class="tabs" role="tablist" aria-label="Kies een app"><button role="tab" id="tabK" data-rol="klant" aria-selected="true">Klant</button><button role="tab" id="tabM" data-rol="team" aria-selected="false">Medewerker</button></div></div>
 <ul id="uitleg"></ul>
 <div class="telvak"><div id="podium" tabindex="0" aria-label="Telefoon met de app. Draai met de pijltjes links en rechts."><div id="tel">
@@ -188,7 +175,7 @@ figure{margin:0}figcaption{margin-top:12px;font-size:16px}figcaption b{display:b
 <div><h2>Jij kookt, ik film</h2><p class="lead">Mensen zien je eten nu pas als ze binnen staan. Ik wil laten zien hoeveel werk en kennis erin zit. Ik sta naast je met de camera, stel een vraag en jij vertelt gewoon terwijl je kookt. Korte filmpjes, van een halve tot anderhalve minuut.</p>
 <div class="week"><div><b>Maandag</b><span>Een moment uit de keuken</span></div><div><b>Woensdag</b><span>Een gerecht of een herinnering</span></div><div><b>Vrijdag</b><span>Een actie of een vraag aan volgers</span></div></div>
 <p class="klein" style="margin-top:16px">Het filmpje is een voorbeeld met foto’s van je eigen zaak. De echte komen op Instagram, Facebook en TikTok. Eens in de twee weken filmen we een paar stukjes achter elkaar, buiten de drukte.</p></div></div>
-<div class="rond"><div><b>Eerst het filmpje</b><p>Mensen in Castricum zien hoe jij rendang maakt en krijgen trek.</p></div><div><b>Dan de app</b><p>Clubleden krijgen een seintje: deze week is het rendangweek.</p></div><div><b>En dan de winkel</b><p>Bij de vitrine staat een bordje met hetzelfde gerecht. Zo is het één verhaal.</p></div></div>
+<div class="rond"><div><b>Eerst het filmpje</b><p>Mensen in Castricum zien hoe jij rendang maakt en krijgen trek.</p></div><div><b>Dan de spaarkaart</b><p>Clubleden krijgen een seintje: deze week is het rendangweek.</p></div><div><b>En dan de winkel</b><p>Bij de vitrine staat een bordje met hetzelfde gerecht. Zo is het één verhaal.</p></div></div>
 </div></section>
 
 <style>
@@ -253,10 +240,6 @@ const zet=(e,x)=>{x=Math.max(0,Math.min(100,x));e.style.setProperty('--x',x);$('
 $$('.schuif').forEach(e=>{let aan=0;const ga=v=>{const b=e.getBoundingClientRect();zet(e,(v.clientX-b.left)/b.width*100)};
 e.onpointerdown=v=>{aan=1;e.raak=1;if(v.pointerType==='mouse'){e.setPointerCapture(v.pointerId);ga(v)}};
 e.onpointermove=v=>{if(aan)ga(v)};e.onpointerup=v=>{if(aan)ga(v);aan=0};e.onpointercancel=()=>aan=0;$('input',e).oninput=v=>{e.raak=1;zet(e,+v.target.value)}});
-const menu=[['Nasi, bami of mihoen rames speciaal','17,50','500 gram, 3 soorten vlees, 1 groente en 1 ei'],['Nasi, bami of mihoen rames','12,50','350 gram, 2 soorten vlees, 1 groente en 1 ei'],['Rijsttafel Rotam voor 2','34,50','Met nasi, bami of mihoen, 4 soorten vlees, 2 groenten, tahoe, tempeh, 2 telor en atjar']];
-$('#menu').innerHTML=menu.map(([a,p,s])=>`<li><b>${a}</b><b>€ ${p}</b><small>${s}</small></li>`).join('');
-const peper='<svg viewBox="0 0 24 24" class="X" aria-hidden="true"><path d="M17 3c0 2-1 3-2 4 4 1 4 6 1 9-3 4-8 6-13 5 5-2 7-4 8-8 0-4 1-6 3-6 1-1 1-2 1-4z"/></svg>';
-$('#kaartjes').innerHTML=[['Daging rendang','Rundvlees met kerrie',2],['Ajam Bali','Kipdijfilet met kerrie',2],['Sambal telor','Ei in sambalsaus',3]].map(([a,b,n])=>`<div class="kaartje"><b>${a}</b>${b}<div class="pit" aria-label="${n} van 3 pepers">${[1,2,3].map(i=>peper.replace('X',i<=n?'aan':'')).join('')}</div></div>`).join('');
 $('#extra').innerHTML=[['x1','Groen met goud','Donkere folie met een gouden batikrand.'],['x2','Terracotta met hout','Licht hout en kaartjes in kleikleur.'],['x3','Oker met kruiden','Chili, gember en citroengras op de tegels.']].map(([k,a,b])=>`<figure><img src="${IMG[k]}" alt="${a}" loading="lazy"><figcaption><b>${a}</b>${b}</figcaption></figure>`).join('');
 
 // stijl kiezen
@@ -265,7 +248,7 @@ function toon(t){thema=t;keuze.stijl=t.id;bewaar();const s=root.style,[p,a,hi,pa
 s.setProperty('--primary',p);s.setProperty('--accent',a);s.setProperty('--highlight',hi);s.setProperty('--paper',pa);s.setProperty('--kop',`'${t.f}'`);s.setProperty('--r',t.r+'px');s.setProperty('--batik',`url(${IMG['t_'+t.id]})`);
 s.setProperty('--rand',bg(`<svg ${ns} viewBox="0 0 900 120" preserveAspectRatio="none"><path d="${w}V0H0Z" fill="${t.c[3]}"/><path d="${w}" fill="none" stroke="${t.c[2]}" stroke-width="6"/></svg>`));
 $('#groot').innerHTML=SVG[t.id];$$('[data-logo]').forEach(e=>e.innerHTML=SVG[t.id]);$$('[data-sym]').forEach(e=>e.innerHTML=SYM[t.id]);
-$('#zin').textContent=t.zin;$('#slogan').textContent=t.sl;$('#klusKop').textContent=t.k[0];$('#klusTekst').textContent=t.k[1];
+$('#zin').textContent=t.zin;$('#klusKop').textContent=t.k[0];$('#klusTekst').textContent=t.k[1];
 $$('.schuif').forEach(e=>$('.na',e).src=IMG[t.id+'_'+e.dataset.k]);if(R_.klaar)teken(0);
 $$('#stijlen button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===t.id));som()}
 function wissel(id,ev){const t=T.find(x=>x.id===id);if(t===thema)return;try{history.replaceState(null,'','#'+id)}catch{}
@@ -286,20 +269,22 @@ const doos=`<div class="doos"><svg viewBox="0 0 80 78"><rect x="10" y="32" width
 const logo=()=>`<div class="applogo">${SVG[thema.id]}</div>`;
 function pas(){const u=U[wie],d=u.tot%5000,n=niv(u),g=G[n],vg=n?G[n-1][0]:0;
 R.innerHTML=`${logo()}<h4>Hoi ${u.n}!</h4>
-<div class="vak pas" id="v0"><div class="r"><div><small>${u.pt} punten</small><strong>${eur(u.pt*25)}</strong>voor je volgende bestelling</div><div class="qr"><img src="${QR[u.id]}" alt="Klantcode ${u.id}"></div></div><button class="k g" data-a="punten" ${u.pt?'':'disabled'}>Punten gebruiken</button></div>
+<div class="kaart" id="v0"><div class="kt"><span>${SYM[thema.id]}</span><div><b>Rotam Club</b>Spaarkaart van ${u.n}</div><div class="qr"><img src="${QR[u.id]}" alt="Klantcode ${u.id}"></div></div>
+<div class="stempels" role="img" aria-label="${Math.floor(d/500)} van 10 stempels">${Array.from({length:10},(_,i)=>`<i class="${i<Math.floor(d/500)?'vol':''}${i===Math.floor(d/500)-1?' net':''}">${i<Math.floor(d/500)?SYM[thema.id]:i===9?'Gratis snack':i+1}</i>`).join('')}</div><p>Nog ${10-Math.floor(d/500)} ${Math.floor(d/500)===9?'stempel':'stempels'} tot je gratis snack</p></div>
 ${u.act?`<div class="vak" id="v4" style="background:var(--highlight)"><h5>Speciaal voor jou</h5>${veilig(u.act)}</div>`:''}
-<div class="vak" id="v1"><div class="r"><h5>Gratis snack</h5><b>${u.sn} klaar</b></div><div class="balk"><i style="width:${d/50}%"></i></div>Nog ${eur(5000-d)} tot je volgende snack<button class="k" data-a="snack" ${u.sn?'':'disabled'}>Kies je snack</button></div>
+<div class="vak" id="v1"><div class="r"><h5>Volle kaart</h5><b>${u.sn} ${u.sn===1?'snack':'snacks'} klaar</b></div>${u.sn?'Je hebt een volle kaart. Kies iets lekkers.':'Is je kaart vol? Dan kies je hier je snack.'}<button class="k" data-a="snack" ${u.sn?'':'disabled'}>Kies je snack</button></div>
 <div class="vak" id="v2"><div class="r">${doos}<div style="flex:1"><h5>${g?(n?'Nog een geheim cadeau':'Je geheime cadeau'):'Alles uitgepakt'}</h5>${g?`Nog ${eur(g[0]-u.tot)} en je mag hem openen`:'Je spaart op het hoogste niveau'}</div></div>${g?`<div class="balk"><i style="width:${Math.max(3,(u.tot-vg)/(g[0]-vg)*100)}%"></i></div>`:''}<button class="k s" data-a="cadeau">Stiekem alvast kijken</button></div>
+<div class="vak"><div class="r"><h5>Extra punten</h5><b>${eur(u.pt*25)}</b></div>${u.pt} punten, voor korting op je volgende bestelling<button class="k s" data-a="punten" ${u.pt?'':'disabled'}>Punten gebruiken</button></div>
 <div class="vak" id="v3" style="padding:0;overflow:hidden"><img src="${IMG.vitrine}" alt="De vitrine van Toko Rotam" style="height:118px;width:100%;object-fit:cover;object-position:50% 62%"><div style="padding:13px 15px 15px"><h5>Keuze van de chef</h5>Vandaag: rendang met nasi en sajoer</div></div>
 <div class="vak"><h5>Wat je al deed</h5>${u.log.slice(0,4).map(x=>veilig(x)+'<br>').join('')}Jouw favoriet: ${u.fav}<br>Al ${u.bez} keer langs geweest</div>`}
 function kassa(){const[b,c]=B[bon%B.length],u=U[klant];const bonH=`<div class="bon"><b>TOKO ROTAM</b>${b}<br><br>Totaal ${eur(c)}<br>Bon ${1042+bon}</div>`;
 R.innerHTML=logo()+[
-`<h4>Nieuwe bestelling</h4><div class="vak" id="m0"><h5>Maak een foto van de bon</h5>De app leest zelf wat er is besteld en hoeveel het was.<button class="k" data-a="foto">Fotografeer de bon</button></div><div class="vak" id="m1" style="opacity:.55"><h5>Daarna scan je de klantpas</h5>De klant laat de code op zijn telefoon zien.</div>`,
+`<h4>Nieuwe bestelling</h4><div class="vak" id="m0"><h5>Maak een foto van de bon</h5>De app leest zelf wat er is besteld en hoeveel het was.<button class="k" data-a="foto">Fotografeer de bon</button></div><div class="vak" id="m1" style="opacity:.55"><h5>Daarna scan je de spaarkaart</h5>De klant laat de code op zijn telefoon zien.</div>`,
 `<h4>Bon lezen…</h4><div class="cam">${bonH}</div>`,
-`<h4>Klopt dit?</h4><div class="vak" id="m0"><h5>${b}</h5><div class="r"><span>Bon ${1042+bon}</span><b>${eur(c)}</b></div></div><div class="vak" id="m1"><h5>Nu de klantpas</h5><button class="k" data-a="scan">Scan de klantpas</button></div><button class="k s" data-a="opnieuw">Opnieuw</button>`,
-`<h4>Pas scannen…</h4><div class="cam"><div class="qr"><img src="${QR[u.id]}" alt="Klantcode"></div></div>`,
-`<h4>${u.n} gevonden</h4><div class="vak"><div class="r"><span>${b}</span><b>${eur(c)}</b></div></div><button class="k g" data-a="boek">Punten bijschrijven</button><button class="k s" data-a="opnieuw">Opnieuw</button>`,
-`<h4>Gelukt!</h4><div class="vak" style="text-align:center;padding:24px 15px"><svg viewBox="0 0 60 60" width="66" aria-hidden="true"><circle cx="30" cy="30" r="29" fill="var(--primary)"/><path d="M17 31l9 9 18-20" fill="none" stroke="var(--highlight)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><h5 style="margin-top:8px">${res}</h5>staat nu op de pas van ${u.n}</div><button class="k" data-a="kijk">Bekijk de pas van ${u.n}</button><button class="k s" data-a="volgende">Volgende klant</button>`][stap]}
+`<h4>Klopt dit?</h4><div class="vak" id="m0"><h5>${b}</h5><div class="r"><span>Bon ${1042+bon}</span><b>${eur(c)}</b></div></div><div class="vak" id="m1"><h5>Nu de spaarkaart</h5><button class="k" data-a="scan">Scan de spaarkaart</button></div><button class="k s" data-a="opnieuw">Opnieuw</button>`,
+`<h4>Kaart scannen…</h4><div class="cam"><div class="qr"><img src="${QR[u.id]}" alt="Klantcode"></div></div>`,
+`<h4>${u.n} gevonden</h4><div class="vak"><div class="r"><span>${b}</span><b>${eur(c)}</b></div></div><button class="k g" data-a="boek">Zet de stempels</button><button class="k s" data-a="opnieuw">Opnieuw</button>`,
+`<h4>Gelukt!</h4><div class="vak" style="text-align:center;padding:24px 15px"><svg viewBox="0 0 60 60" width="66" aria-hidden="true"><circle cx="30" cy="30" r="29" fill="var(--primary)"/><path d="M17 31l9 9 18-20" fill="none" stroke="var(--highlight)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><h5 style="margin-top:8px">${res}</h5>${res.includes("vol")?u.n+" krijgt een gratis snack":"op de kaart van "+u.n}</div><button class="k" data-a="kijk">Bekijk de kaart van ${u.n}</button><button class="k s" data-a="volgende">Volgende klant</button>`][stap]}
 function lijst(){R.innerHTML=logo()+'<h4>Je vaste klanten</h4>'+U.map((u,i)=>`<div class="vak" ${i===1?'id="m3"':i?'':'id="m2"'}><div class="r"><h5>${u.n}</h5><b>${u.d?u.d+' dagen geleden':'Vandaag'}</b></div>${u.bez} keer geweest. Neemt vaak ${u.fav.toLowerCase()}.<button class="k ${u.d>30?'':'s'}" data-a="actie" data-i="${i}">${u.d>30?'Nodig '+u.n+' weer uit':'Stuur iets leuks'}</button></div>`).join('')}
 function teken(top=1){const s=R.scrollTop;$('#onder').hidden=rol==='klant';$$('#onder button').forEach(b=>b.setAttribute('aria-current',b.dataset.t===blad));rol==='klant'?pas():blad==='kassa'?kassa():lijst();R.scrollTop=top?0:s}
 const dicht=()=>{L.hidden=true;L.className='';L.innerHTML=''},open=(x,vol)=>{L.className=vol?'vol':'';L.innerHTML='<div>'+x+'</div>';L.hidden=false};
@@ -313,16 +298,16 @@ cadeau(){const g=G[Math.min(niv(U[wie]),1)];open(`${Array.from({length:12},(_,i)
 dicht(){dicht();teken(0)},
 foto(){stap=1;teken();wacht(()=>{stap=2;teken()},2000)},scan(){stap=3;teken();wacht(()=>{stap=4;teken()},1600)},
 opnieuw(){stap=0;teken()},volgende(){stap=0;bon++;klant=(klant+1)%3;teken()},
-boek(){const u=U[klant],c=B[bon%B.length][1],m=[1,2,4][niv(u)],e=(u.rest??u.tot%1000)+c*m,p=Math.floor(e/1000),s=Math.floor((u.tot+c)/5000)-Math.floor(u.tot/5000);u.rest=e%1000;u.pt+=p;u.sn+=s;u.tot+=c;u.d=0;u.bez++;res=`${p} ${p===1?'punt':'punten'}${s?` en ${s} gratis snack`:''}`;u.log.unshift(`${eur(c)}, ${res} erbij`);stap=5;teken()},
+boek(){const u=U[klant],c=B[bon%B.length][1],m=[1,2,4][niv(u)],e=(u.rest??u.tot%1000)+c*m,p=Math.floor(e/1000),s=Math.floor((u.tot+c)/5000)-Math.floor(u.tot/5000);u.rest=e%1000;u.pt+=p;u.sn+=s;u.tot+=c;u.d=0;u.bez++;const st=Math.floor(u.tot/500)-Math.floor((u.tot-c)/500);res=`${st} ${st===1?'stempel':'stempels'} erbij${s?', kaart vol!':''}`;u.log.unshift(`${eur(c)}, ${res}`);stap=5;teken()},
 kijk(){wie=klant;bon++;klant=(klant+1)%3;stap=0;kiesRol('klant')},
-actie(b){const i=+b.dataset.i,u=U[i];open(`<h4>Voor ${u.n}</h4><textarea id="actietekst" rows="4" aria-label="Bericht">Hoi ${u.n}, zin in ${u.fav.toLowerCase()}? Er ligt een gratis snack voor je klaar.</textarea><button class="k" data-a="stuur" data-i="${i}">Zet op de pas, met gratis snack</button><button class="k s" data-a="dicht">Nog niet</button>`)},
+actie(b){const i=+b.dataset.i,u=U[i];open(`<h4>Voor ${u.n}</h4><textarea id="actietekst" rows="4" aria-label="Bericht">Hoi ${u.n}, zin in ${u.fav.toLowerCase()}? Er ligt een gratis snack voor je klaar.</textarea><button class="k" data-a="stuur" data-i="${i}">Zet op de kaart, met gratis snack</button><button class="k s" data-a="dicht">Nog niet</button>`)},
 stuur(b){const u=U[+b.dataset.i];u.act=$('#actietekst').value;u.sn++;dicht();wie=+b.dataset.i;kiesRol('klant')}};
 function bewijs(t){open(`<p style="font-size:17px">Laat dit aan de kassa zien</p><h4 style="margin:12px 0">${t}</h4><p style="font-size:19px;font-weight:700"><span id="aftel">90</span> seconden geldig</p><button class="k g" data-a="dicht">Klaar</button>`,1);const s=Date.now();(function f(){const e=$('#aftel');if(!e)return;const l=90-Math.floor((Date.now()-s)/1000);if(l<1)return acties.dicht();e.textContent=l;setTimeout(f,500)})()}
 $('#scherm').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)acties[b.dataset.a](b);const t=e.target.closest('[data-t]');if(t){blad=t.dataset.t;stap=0;clearTimeout(klokje);dicht();teken();uit(blad==='klanten'?2:0,0)}});
 
 // uitleg naast de telefoon
-const H={klant:[['v0','Eén pas, altijd bij je','Geen papieren kaartje meer. De klant laat zijn code scannen en ziet meteen zijn punten.'],['v1','Sparen voor een snack','Bij elke € 50 kiest de klant een gratis snack. Een loempia, lemper of pastei.'],['v2','Een geheim cadeau','Trouwe klanten mogen een cadeau uitpakken. Daarna sparen ze sneller.'],['v3','Trek krijgen op de bank','Jouw keuze van vandaag staat gewoon in de app.']],
-team:[['m0','Foto van de bon','Geen gedoe met intypen. Je maakt een foto en controleert of het klopt.'],['m1','Pas scannen, klaar','Je scant de code van de klant. De punten staan er direct bij.'],['m2','Ken je vaste klanten','Je ziet wie er vaak komt en wat iemand het liefst eet.'],['m3','Nodig iemand weer uit','Is iemand lang niet geweest? Stuur een berichtje met een gratis snack.']]};
+const H={klant:[['v0','Een stempelkaart die je nooit kwijtraakt','Bij elke € 5 komt er een stempel bij. De klant laat alleen zijn code scannen.'],['v1','Kaart vol? Gratis snack','Na tien stempels kiest de klant iets lekkers. Een loempia, lemper of pastei.'],['v2','Een geheim cadeau','Trouwe klanten mogen een cadeau uitpakken. Daarna sparen ze sneller.'],['v3','Trek krijgen op de bank','Jouw keuze van vandaag staat gewoon in de app.']],
+team:[['m0','Foto van de bon','Geen gedoe met intypen. Je maakt een foto en controleert of het klopt.'],['m1','Kaart scannen, klaar','Je scant de code van de klant. De stempels staan er direct op.'],['m2','Ken je vaste klanten','Je ziet wie er vaak komt en wat iemand het liefst eet.'],['m3','Nodig iemand weer uit','Is iemand lang niet geweest? Stuur een berichtje met een gratis snack.']]};
 function uit(i=0,ga=1){$('#uitleg').innerHTML=H[rol].map(([,a,b],j)=>`<li><button aria-current="${i===j}"><b>${a}</b><span>${b}</span></button></li>`).join('');$$('#uitleg button').forEach((b,j)=>b.onclick=()=>uit(j));if(!ga)return;
 if(rol==='team'){const n=i<2?'kassa':'klanten';dicht();if(n!==blad||(stap!==0&&stap!==2)){blad=n;stap=0;clearTimeout(klokje)}teken()}else{dicht();teken(0)}
 const e=$('#'+H[rol][i][0]);if(e){R.scrollTo({top:e.offsetTop-R.offsetTop-70,behavior:stil?'auto':'smooth'});e.classList.add('puls')}
@@ -363,12 +348,12 @@ const kijkFilm=new IntersectionObserver(l=>film.classList.toggle('speelt',l[0].i
 const HULP=[
 ['Je winkel','Je winkel','Ik ontwerp alles en help mee met klussen.','<path d="M4 10l1.500-5h13L20 10M4 10a2.700 2.700 0 0 0 5.300 0 2.700 2.700 0 0 0 5.400 0A2.700 2.700 0 0 0 20 10M5.500 13v7h13v-7M10 20v-4h4v4"/>',[
 ['Nieuw logo en nieuwe borden','Buiten en binnen bij Geesterduin.'],['Batikfolie op de ramen','Mensen zien je al van ver, en je eten blijft zichtbaar.'],['Menubord en kaartjes','Goed leesbaar, met uitleg en hoe pittig het is.'],['Tas, sticker en schort','Je logo gaat mee naar huis met elke bestelling.'],['Plafond en vitrine in kleur','Alles in één stijl, met warm licht op je eten.']]],
-['Rotam Club','Je eigen app','Ik bouw hem en leg uit hoe hij werkt.','<rect x="7" y="2.500" width="10" height="19" rx="2.500"/><path d="M10.500 18.500h3"/>',[
-['Digitale spaarkaart','Punten, gratis snacks en een geheim cadeau.'],['Het is er weer','Klanten krijgen een seintje als hun lievelingsgerecht terug is.'],['We missen je','Een berichtje met een snack voor wie lang niet is geweest.'],['Verjaardag','Een kleine verrassing op de dag zelf.'],['Rotam-paspoort','Een stempel voor elk nieuw gerecht dat iemand proeft.'],['Digitale grabbelton','Na vijf bezoeken mag je iets uit de ton pakken.'],['Vooraf bestellen','De klant kiest een tijd en haalt het warm op.']]],
+['Spaarkaart','De spaarkaart: Rotam Club','Ik bouw hem als app en leg uit hoe hij werkt.','<rect x="7" y="2.500" width="10" height="19" rx="2.500"/><path d="M10.500 18.500h3"/>',[
+['Digitale spaarkaart','Tien stempels is een gratis snack. Plus af en toe een geheim cadeau.'],['Het is er weer','Klanten krijgen een seintje als hun lievelingsgerecht terug is.'],['We missen je','Een berichtje met een snack voor wie lang niet is geweest.'],['Verjaardag','Een kleine verrassing op de dag zelf.'],['Rotam-paspoort','Een stempel voor elk nieuw gerecht dat iemand proeft.'],['Digitale grabbelton','Na vijf bezoeken mag je iets uit de ton pakken.'],['Vooraf bestellen','De klant kiest een tijd en haalt het warm op.']]],
 ['Filmpjes','Filmpjes en social media','Ik film, monteer en plaats ze. Jij kookt.','<rect x="2.500" y="6.500" width="13" height="11" rx="2"/><path d="M15.500 11l6-3.500v9l-6-3.500"/>',[
 ['In de keuken bij Rotam','Je maakt een gerecht en vertelt erbij.'],['Vroeger bij ons thuis','Een herinnering bij een gerecht.'],['Het geheim van Rotam','Eén truc uit de keuken. Niet het hele recept.'],['Vraag het de chef','Je geeft antwoord op een vraag van een kijker.'],['Even proeven','Een klant proeft iets voor het eerst.'],['Het verhaal van de nieuwe toko','Een serie over het opknappen. Volgers denken mee.']]],
 ['Acties','Leuke acties','Ik bedenk ze en maak alles klaar. Jij kiest.','<path d="M3 10v4l4 .5L17 19V5L7 9.500zM7 14.500l1.500 5.500h2.500L10 15.500M20 9.500a3.500 3.500 0 0 1 0 5"/>',[
-['Keuze van de chef','Jij kiest elke dag één combinatie. Die staat op het bord en in de app.'],['De geheime kaart','Een familierecept dat alleen clubleden kunnen bestellen.'],['Gerecht van de week','Het filmpje, de app en de vitrine vertellen hetzelfde verhaal.'],['Dubbele punten','Op een rustige dinsdag, zodat het dan ook gezellig druk wordt.'],['Proeverij','Een avond waarop mensen van alles een hapje proeven.'],['Verrassingsmaaltijd','De klant zegt hoe pittig en wat hij niet eet. Jij bepaalt de rest.'],['Klant van de maand','Een vaste klant stelt zijn eigen bord samen. We filmen de eerste hap.']]],
+['Keuze van de chef','Jij kiest elke dag één combinatie. Die staat op het bord en in de app.'],['De geheime kaart','Een familierecept dat alleen clubleden kunnen bestellen.'],['Gerecht van de week','Het filmpje, de app en de vitrine vertellen hetzelfde verhaal.'],['Dubbele stempels','Op een rustige dinsdag, zodat het dan ook gezellig druk wordt.'],['Proeverij','Een avond waarop mensen van alles een hapje proeven.'],['Verrassingsmaaltijd','De klant zegt hoe pittig en wat hij niet eet. Jij bepaalt de rest.'],['Klant van de maand','Een vaste klant stelt zijn eigen bord samen. We filmen de eerste hap.']]],
 ['Nieuwe producten','Nieuwe producten','Ik help met het idee, het etiket en de verkoop.','<path d="M8 3h8v3H8zM7 6h10l1 4v9.500a1.500 1.500 0 0 1-1.500 1.500h-9A1.500 1.500 0 0 1 6 19.500V10zM6 11.500h12M6 17h12"/>',[
 ['Je eigen sambal','Een potje met jouw recept en jouw logo.'],['Satésaus of kruidenmix','Voor wie thuis ook een beetje Rotam wil.'],['Eten voor een groep','Schotels voor de sportclub, het kantoor of een feestje.']]],
 ['Weten wat werkt','Weten wat werkt','Ik zoek het uit. Jij krijgt het in een paar minuten te horen.','<path d="M4 20V4M4 20h16M8 16v-4M12.500 16V8M17 16v-6"/>',[
