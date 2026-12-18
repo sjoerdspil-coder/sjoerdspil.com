@@ -121,26 +121,30 @@ figure{margin:0}figcaption{margin-top:12px;font-size:16px}figcaption b{display:b
 #uitleg{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:4px;counter-reset:u}
 #uitleg li{position:relative;padding:12px 16px 12px 56px;border-radius:var(--r);counter-increment:u;transition:background .2s}#uitleg li::before{content:counter(u);position:absolute;left:14px;top:13px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--primary);color:var(--paper);font-weight:700;font-size:14px}
 #uitleg b{display:block;font:700 20px/1.2 var(--kop),Georgia,serif;margin-bottom:2px}#uitleg span{display:block;color:var(--ink);font-size:16px}#uitleg li:hover{background:#ffffff70}
-#podium{position:relative;height:740px;touch-action:pan-y;display:grid;place-items:center;cursor:grab;user-select:none;-webkit-user-select:none;outline-offset:6px}#podium.sleep{cursor:grabbing}
+#podium{position:relative;height:740px;perspective:1500px;touch-action:pan-y;display:grid;place-items:center;cursor:grab;user-select:none;-webkit-user-select:none;outline-offset:6px}#podium.sleep{cursor:grabbing}
 #podium::before{content:"";position:absolute;width:min(430px,100%);aspect-ratio:1;border-radius:50%;background:var(--folie,var(--primary));background-color:var(--primary);box-shadow:0 0 0 10px var(--paper)}
 [data-s="1"] #podium::before{--folie:repeating-conic-gradient(var(--primary) 0 25%,#fff 0 50%) 0 0/40px 40px}
 [data-s="2"] #podium::before{--folie:radial-gradient(circle,var(--accent) 0 18px,transparent 19px) 0 0/64px 64px}
 [data-s="3"] #podium::before{--folie:repeating-linear-gradient(90deg,var(--primary) 0 40px,#4a0a0f 40px 80px)}
 [data-s="4"] #podium::before{--folie:radial-gradient(circle,var(--highlight) 0 3px,transparent 4px) 0 0/26px 26px}
-#tel{position:relative;width:318px;height:668px;transform:scaleX(.966) skewY(-2deg)}#tel.plat .achter{display:none}
+#tel{position:relative;width:318px;height:668px;transform-style:preserve-3d;transform:rotateX(4deg) rotateY(-15deg)}#tel.plat{transform-style:flat}#tel.plat .laag,#tel.plat .achter{display:none}#tel.plat .voor{transform:none}
 #tel .laag{position:absolute;inset:0;border-radius:54px;background:#3d3a3c;pointer-events:none}
 .voor,.achter{position:absolute;inset:0;border-radius:54px}
-.voor{background:#131112;box-shadow:inset 0 0 0 2px #6b6668,inset 0 0 0 4px #1d1a1b,0 30px 60px #0003,0 0 0 3px #3d3a3c}
-.achter{pointer-events:none;background:linear-gradient(135deg,color-mix(in srgb,var(--primary) 80%,#fff),var(--primary) 50%);transform:scaleX(-1);display:grid;place-items:center;visibility:hidden;z-index:2}
+.voor{background:#131112;transform:translateZ(9px);box-shadow:inset 0 0 0 2px #6b6668,inset 0 0 0 4px #1d1a1b}
+.achter{pointer-events:none;background:linear-gradient(135deg,color-mix(in srgb,var(--primary) 80%,#fff),var(--primary) 50%);transform:translateZ(-9px) rotateY(180deg);display:grid;place-items:center;visibility:hidden}
 .achter img{width:170px;padding:18px;border-radius:28px;background:var(--paper);mix-blend-mode:normal}
 .achter::before{content:"";position:absolute;top:26px;left:26px;width:84px;height:84px;border-radius:26px;background:radial-gradient(circle at 28% 28%,#111 0 13px,#555 14px 16px,transparent 17px),radial-gradient(circle at 72% 72%,#111 0 13px,#555 14px 16px,transparent 17px),#0003}
 #tscherm{position:absolute;inset:11px;border-radius:44px;overflow:hidden;background:var(--paper);display:flex;flex-direction:column}
 .status{flex:none;height:40px;display:flex;justify-content:space-between;align-items:center;padding:4px 28px 0;font-weight:700;font-size:14px;color:var(--ink);position:relative}.status::before{content:"";position:absolute;left:50%;top:9px;width:84px;height:24px;margin-left:-42px;border-radius:20px;background:#131112}.status svg{width:24px}
 .vensters{flex:1;position:relative}.vensters iframe,#kassaplek{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--paper)}#kassaplek[hidden],.vensters iframe[hidden]{display:none}
 .laadkassa{position:absolute;inset:0;display:grid;place-items:center;padding:40px;text-align:center;font-size:15px;color:var(--primary)}#kassaplek iframe{position:relative;z-index:1}
+#schermfoto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;pointer-events:none}
+#live{position:absolute;left:50%;top:50%;width:296px;height:606px;margin:-283px 0 0 -148px;border-radius:0 0 44px 44px;overflow:hidden;visibility:hidden;z-index:3;background:var(--paper)}#podium.plat #live{visibility:visible}
+#live iframe,#kassaplek{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--paper)}#kassaplek[hidden],#live iframe[hidden]{display:none}
+.tiktip{position:absolute;left:50%;bottom:58px;transform:translateX(-50%);z-index:4;padding:8px 14px;border-radius:99px;background:#211b1be6;color:#fff;font-size:14px;font-weight:700;white-space:nowrap;pointer-events:none;transition:opacity .3s}#podium.plat .tiktip,#podium.gebruikt .tiktip{opacity:0}@media(hover:hover){.tiktip{display:none}}
 .draai{text-align:center;font-size:15px;font-weight:700;margin:4px auto 0}
 @media(max-width:900px){.appvak{display:flex;flex-direction:column;align-items:stretch}.appkop{text-align:center}.appkop p{margin-inline:auto}.telvak{order:1;margin:22px 0 10px}#uitleg{order:2}.appnoot{order:3}#podium{height:712px}}
-@media(max-width:360px){#tel{zoom:.9}}
+
 
 /* klant */
 .reis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px;position:relative}
@@ -284,8 +288,8 @@ figure{margin:0}figcaption{margin-top:12px;font-size:16px}figcaption b{display:b
 <ol id="uitleg"></ol>
 <div class="telvak"><div id="podium" tabindex="0" aria-label="Telefoon met de demo. Draai met de pijltjes links en rechts."><div id="tel">
 <div class="voor"><div id="tscherm"><div class="status"><span id="klok">09:30</span><svg viewBox="0 0 24 12" aria-hidden="true"><rect x=".5" y=".5" width="20" height="11" rx="3" fill="none" stroke="currentColor"/><rect x="2" y="2" width="14" height="8" rx="1.6" fill="currentColor"/><rect x="21.5" y="4" width="2" height="4" rx="1" fill="currentColor"/></svg></div>
-<div class="vensters"><iframe id="appframe" title="Spaarapp van Versteeg (demo)" loading="lazy" data-src="app/index.html?ingebed&amp;stijl=" src="about:blank"></iframe><div id="kassaplek" hidden><div class="laadkassa">Even laden. De telefoon leest straks zelf de bon, daarom duurt het even.</div></div></div></div></div>
-<div class="achter"><img data-img="merk" alt=""></div></div></div>
+<div class="vensters"><img id="schermfoto" data-img="scherm_app" src="img/scherm_app_3.webp" alt=""></div></div></div>
+<div class="achter"><img data-img="merk" alt=""></div></div><span class="tiktip">Tik op het scherm om de app te gebruiken</span><div id="live"><iframe id="appframe" title="Spaarapp van Versteeg (demo)" loading="lazy" data-src="app/index.html?ingebed&amp;stijl=" src="about:blank"></iframe><div id="kassaplek" hidden><div class="laadkassa">Even laden. De telefoon leest straks zelf de bon, daarom duurt het even.</div></div></div></div>
 <p class="draai">Veeg opzij om de telefoon te draaien. Op en neer scrollt gewoon in het scherm.</p></div>
 <p class="klein appnoot">Dit zijn werkende voorbeelden met een verzonnen klant. De app van de klant en de telefoon aan de toonbank zijn nog los van elkaar. Hoeveel punten, welke beloning en of jullie het echt willen, bepalen jullie.</p>
 </div></section>
@@ -455,7 +459,7 @@ $$('[data-schuif]').forEach(el=>{const r=el.querySelector('input');let aan=false
 $$('#autowissel .wisknop button').forEach(b=>b.onclick=()=>{const nu=b.dataset.w==='nu';$('#autowissel').classList.toggle('nu',nu);$$('#autowissel .wisknop button').forEach(x=>x.setAttribute('aria-pressed',x===b))})
 
 /* iframes laden */
-function laad(f){if(f.dataset.geladen)return;f.dataset.geladen=1;if(f.closest('#tel'))f.addEventListener('load',()=>koppel(f));f.src=f.dataset.src+stijl+(f.dataset.hash?'#'+f.dataset.hash:'')}
+function laad(f){if(f.dataset.geladen)return;f.dataset.geladen=1;if(f.closest('#live'))f.addEventListener('load',()=>koppel(f));f.src=f.dataset.src+stijl+(f.dataset.hash?'#'+f.dataset.hash:'')}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){laad(e.target);io.unobserve(e.target)}}),{rootMargin:'600px'})
 $$('#shop,#appframe').forEach(f=>io.observe(f))
 $$('#webshop .schakel button').forEach(b=>b.onclick=()=>{$('#shopvak').classList.toggle('tel',b.dataset.v==='tel');$$('#webshop .schakel button').forEach(x=>x.setAttribute('aria-pressed',x===b))})
@@ -466,17 +470,18 @@ let rol='app'
 function uit(){$('#uitleg').innerHTML=H[rol].map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')
  if(rol==='app')$$('#uitleg li').forEach((li,i)=>{li.style.cursor='pointer';li.onclick=()=>{const f=$('#appframe');laad(f);f.contentWindow?.postMessage({naar:H.app[i][2]},'*');houRecht()}})}
 function openKassa(){const k=$('#kassaplek');if(k.dataset.open)return;k.dataset.open=1;const f=document.createElement('iframe');f.id='kassaframe';f.title='Punten bijschrijven aan de toonbank (demo)';f.dataset.src='kassa/index.html?ingebed&stijl=';k.append(f);laad(f);f.addEventListener('mouseenter',houRecht)}
-function toon(r){rol=r;$('#appframe').hidden=r!=='app';$('#kassaplek').hidden=r!=='kassa';if(r==='kassa')openKassa();else laad($('#appframe'));uit()}
+function toon(r){rol=r;const sf=$('#schermfoto');sf.dataset.img='scherm_'+(r==='app'?'app':'kassa');sf.src='img/'+sf.dataset.img+'_'+stijl+'.webp';$('#appframe').hidden=r!=='app';$('#kassaplek').hidden=r!=='kassa';if(r==='kassa')openKassa();else laad($('#appframe'));uit()}
 function toonDuo(r,draaien=true){$$('.rolkeus button').forEach(b=>{const on=b.dataset.k===r;b.setAttribute('aria-selected',on);b.setAttribute('aria-pressed',on)});if(r===rol)return;if(!draaien||stil){toon(r);return}ruil=()=>toon(r);basis+=360;vast=1;start()}
 $$('.rolkeus button').forEach(b=>b.onclick=()=>toonDuo(b.dataset.k))
 const tel=$('#tel'),pod=$('#podium'),stil=matchMedia('(prefers-reduced-motion:reduce)').matches
+for(const i of[-8,-3,2,7])tel.insertAdjacentHTML('afterbegin',`<div class="laag" style="transform:translateZ(${i}px)"></div>`)
 let ry=-15,rx=4,basis=0,sleep=null,vast=0,bezig=0,over=0,ruil=null,zicht=0,mx=0,my=0,klikweg=0
 function sBegin(x,y,id){sleep={x,y,r:ry,aan:0,id}}
 function sMove(x,y){if(!sleep)return false;const dx=x-sleep.x,dy=y-sleep.y
  if(!sleep.aan){if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)*1.2){sleep.aan=1;vast=0;pod.classList.add('sleep')}else if(Math.abs(dy)>10){sleep=null;return false}}
  if(sleep?.aan){ry=Math.max(basis-80,Math.min(basis+80,sleep.r+dx*.45));rx+=(Math.max(-16,Math.min(16,-dy*.12))-rx)*.3;start();return true}return false}
-function sEnd(){if(sleep?.aan){klikweg=performance.now()+80;vast=0;start()}sleep=null;pod.classList.remove('sleep')}
-pod.addEventListener('pointerdown',e=>sBegin(e.screenX,e.screenY,e.pointerId))
+function sEnd(){if(sleep?.aan){klikweg=performance.now()+80;vast=(sleep.id==='t'||sleep.touch)?1:0;start()}sleep=null;pod.classList.remove('sleep')}
+pod.addEventListener('pointerdown',e=>{sBegin(e.screenX,e.screenY,e.pointerId);sleep.touch=e.pointerType!=='mouse'})
 addEventListener('pointermove',e=>{if(sleep&&e.pointerId===sleep.id&&sMove(e.screenX,e.screenY)){try{pod.setPointerCapture(e.pointerId)}catch{}}})
 addEventListener('pointerup',sEnd);addEventListener('pointercancel',sEnd)
 /* vegen op het scherm zelf: de app in de telefoon geeft het door */
@@ -487,17 +492,17 @@ function koppel(f){try{const d=f.contentDocument;if(!d||d.__gekoppeld)return;d._
  d.addEventListener('touchcancel',()=>{if(sleep?.id==='t')sEnd()},{capture:true})}catch{}}
 pod.addEventListener('click',e=>{if(performance.now()<klikweg){e.stopPropagation();e.preventDefault()}},true)
 pod.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const b=pod.getBoundingClientRect();mx=(e.clientX-b.left)/b.width-.5;my=(e.clientY-b.top)/b.height-.5;over=1;if(!vast)start()})
-pod.addEventListener('pointerleave',()=>{over=0;vast=0;start()})
-$('#appframe').addEventListener('mouseenter',houRecht)
+pod.addEventListener('pointerleave',e=>{if(e.pointerType!=='mouse')return;over=0;vast=0;start()})
+$('#tscherm').addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')houRecht()});$('#tscherm').addEventListener('pointerup',e=>{if(!sleep?.aan){pod.classList.add('gebruikt');houRecht()}});$('#live').addEventListener('mouseleave',()=>{vast=0;start()})
 addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement?.tagName==='IFRAME'&&pod.contains(document.activeElement))houRecht()}))
 pod.addEventListener('keydown',e=>{if(e.target!==pod)return;const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();ry+=d*14;vast=0;start()}})
 const achter=$('.achter'),voor=$('.voor')
 function draai(){if(!zicht||document.hidden){bezig=0;return}
  let rust=!sleep?.aan;if(rust){const dy=vast?0:over?mx*24:-15,dx=vast?0:over?-my*10:4,a=basis+dy-ry,b=dx-rx;rust=Math.abs(a)<.15&&Math.abs(b)<.15;ry=rust?basis+dy:ry+a*(Math.abs(a)>80?.08:.12);rx=rust?dx:rx+b*.1}
  if(ruil&&basis-ry<185){ruil();ruil=null}
- const z=Math.cos(ry*Math.PI/180)>0;achter.style.visibility=z?'hidden':'visible'
+ const z=Math.cos(ry*Math.PI/180)>0;achter.style.visibility=z?'hidden':'visible';voor.style.visibility=z?'visible':'hidden'
  const plat=rust&&vast&&!ruil;tel.classList.toggle('plat',plat);if(rust&&!ruil){ry-=basis;basis=0}
- const hk=ry*Math.PI/180,c=Math.cos(hk),sn=Math.sin(hk);tel.style.transform=plat?'none':`translateY(${(rx*1.5).toFixed(1)}px) scaleX(${(Math.sign(c)*Math.max(.03,Math.abs(c))).toFixed(3)}) skewY(${(sn*8).toFixed(2)}deg)`
+ pod.classList.toggle('plat',plat);tel.style.transform=plat?'none':`rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`
  if(rust||sleep?.aan)bezig=0;else requestAnimationFrame(draai)}
 function houRecht(){vast=1;start()}
 const start=()=>{if(!bezig&&zicht){bezig=1;requestAnimationFrame(draai)}}
