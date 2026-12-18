@@ -303,8 +303,8 @@ figure{margin:0}figcaption{margin-top:12px;font-size:16px}figcaption b{display:b
 </div>
 <p class="klein" style="margin-top:18px;opacity:.85;max-width:none">Eerlijk is eerlijk: de meeste mensen zien een filmpje en doen niets. Het gaat erom dat een deel vaker binnenkomt, en dat jullie kunnen zien welk deel dat is.</p>
 <div class="taartvak">
-<div><h3>En als de taart op is?</h3><p>Onder de taart ligt een onderlegger. Die zie je pas als het laatste puntje weg is. Daar staat een grapje op, en een vraag hoe het smaakte. Probeer maar: tik de puntjes weg.</p>
-<p class="klein" style="opacity:1;margin-top:14px">Iedereen krijgt dezelfde vraag, ook als het minder goed was. Er hoort geen beloning bij. Dat mag ook niet van Google.</p>
+<div><h3>Wie neemt het laatste stukje?</h3><p>Tik de taart maar op. Onder het laatste puntje wacht een verrassing.</p>
+<p class="klein" style="opacity:1;margin-top:14px">Op de onderlegger staat een grapje en de vraag hoe het smaakte. Gewoon eerlijk, zonder beloning.</p>
 <p id="taartteller">Nog 8 puntjes</p><button id="taartnog" hidden>Nog een taart</button></div>
 <div id="bord" role="group" aria-label="Taart om op te eten"><svg viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="194" fill="#fff" stroke="#0001" stroke-width="2"/><circle cx="200" cy="200" r="168" fill="var(--soft)" stroke="var(--highlight)" stroke-width="6" stroke-dasharray="2 12" stroke-linecap="round"/><g id="punten"></g></svg>
 <div class="boodschap"><span id="bodtekst"></span><div class="qr" aria-hidden="true"></div><small>Deel je ervaring op Google</small></div></div>
@@ -520,7 +520,7 @@ function taart(){const g=$('#punten'),N=8,R=160;let h=''
   h+=`<g class="punt" tabindex="0" role="button" aria-label="Eet puntje ${i+1}"><path d="M200 200L${p(R,a)}A${R} ${R} 0 0 1 ${p(R,b)}Z" fill="#fff8ee" stroke="#e3cfae" stroke-width="2.5"/><path d="M${p(R-6,a)}A${R-6} ${R-6} 0 0 1 ${p(R-6,b)}" fill="none" stroke="var(--highlight)" stroke-width="12"/><circle cx="${p(R-26,m).split(' ')[0]}" cy="${p(R-26,m).split(' ')[1]}" r="11" fill="var(--accent)"/><circle cx="${p(R-60,m).split(' ')[0]}" cy="${p(R-60,m).split(' ')[1]}" r="7" fill="#fff" stroke="#efe2cf"/></g>`}
  g.innerHTML=h;$('#bord').classList.remove('op');$('#taartnog').hidden=true;$('#bodtekst').textContent=boodschappen[bi++%boodschappen.length];telPunten()
  $$('#punten .punt').forEach(p=>{const eet=()=>{p.classList.add('weg');p.setAttribute('aria-hidden','true');telPunten()};p.onclick=eet;p.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();eet()}}})}
-function telPunten(){const n=$$('#punten .punt:not(.weg)').length;$('#taartteller').textContent=n?(n===1?'Nog 1 puntje. Wie durft?':'Nog '+n+' puntjes'):'Op! Kijk wat er op de onderlegger staat.';if(!n){$('#bord').classList.add('op');$('#taartnog').hidden=false}}
+function telPunten(){const n=$$('#punten .punt:not(.weg)').length;$('#taartteller').textContent=n?(n===1?'Nog 1 puntje. Wie durft?':'Nog '+n+' puntjes'):'Op! Kijk eens wat eronder lag.';if(!n){$('#bord').classList.add('op');$('#taartnog').hidden=false}}
 $('#taartnog').onclick=taart;taart()
 
 /* film draaiboek */
