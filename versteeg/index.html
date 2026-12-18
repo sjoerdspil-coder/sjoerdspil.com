@@ -121,13 +121,13 @@ figure{margin:0}figcaption{margin-top:12px;font-size:16px}figcaption b{display:b
 #uitleg{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:4px;counter-reset:u}
 #uitleg li{position:relative;padding:12px 16px 12px 56px;border-radius:var(--r);counter-increment:u;transition:background .2s}#uitleg li::before{content:counter(u);position:absolute;left:14px;top:13px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--primary);color:var(--paper);font-weight:700;font-size:14px}
 #uitleg b{display:block;font:700 20px/1.2 var(--kop),Georgia,serif;margin-bottom:2px}#uitleg span{display:block;color:var(--ink);font-size:16px}#uitleg li:hover{background:#ffffff70}
-#podium{position:relative;height:740px;perspective:1500px;touch-action:pan-y;display:grid;place-items:center;cursor:grab;user-select:none;-webkit-user-select:none;outline-offset:6px}#podium.sleep{cursor:grabbing}
+#podium{position:relative;height:740px;touch-action:pan-y;display:grid;place-items:center;cursor:grab;user-select:none;-webkit-user-select:none;outline-offset:6px}#podium.sleep{cursor:grabbing}
 #podium::before{content:"";position:absolute;width:min(430px,100%);aspect-ratio:1;border-radius:50%;background:var(--folie,var(--primary));background-color:var(--primary);box-shadow:0 0 0 10px var(--paper)}
 [data-s="1"] #podium::before{--folie:repeating-conic-gradient(var(--primary) 0 25%,#fff 0 50%) 0 0/40px 40px}
 [data-s="2"] #podium::before{--folie:radial-gradient(circle,var(--accent) 0 18px,transparent 19px) 0 0/64px 64px}
 [data-s="3"] #podium::before{--folie:repeating-linear-gradient(90deg,var(--primary) 0 40px,#4a0a0f 40px 80px)}
 [data-s="4"] #podium::before{--folie:radial-gradient(circle,var(--highlight) 0 3px,transparent 4px) 0 0/26px 26px}
-#tel{position:relative;width:318px;height:668px;transform:rotateX(4deg) rotateY(-15deg)}#tel.plat .achter{display:none}
+#tel{position:relative;width:318px;height:668px;transform:scaleX(.966) skewY(-2deg)}#tel.plat .achter{display:none}
 #tel .laag{position:absolute;inset:0;border-radius:54px;background:#3d3a3c;pointer-events:none}
 .voor,.achter{position:absolute;inset:0;border-radius:54px}
 .voor{background:#131112;box-shadow:inset 0 0 0 2px #6b6668,inset 0 0 0 4px #1d1a1b,0 30px 60px #0003,0 0 0 3px #3d3a3c}
@@ -497,7 +497,7 @@ function draai(){if(!zicht||document.hidden){bezig=0;return}
  if(ruil&&basis-ry<185){ruil();ruil=null}
  const z=Math.cos(ry*Math.PI/180)>0;achter.style.visibility=z?'hidden':'visible'
  const plat=rust&&vast&&!ruil;tel.classList.toggle('plat',plat);if(rust&&!ruil){ry-=basis;basis=0}
- tel.style.transform=plat?'none':`rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`
+ const hk=ry*Math.PI/180,c=Math.cos(hk),sn=Math.sin(hk);tel.style.transform=plat?'none':`translateY(${(rx*1.5).toFixed(1)}px) scaleX(${(Math.sign(c)*Math.max(.03,Math.abs(c))).toFixed(3)}) skewY(${(sn*8).toFixed(2)}deg)`
  if(rust||sleep?.aan)bezig=0;else requestAnimationFrame(draai)}
 function houRecht(){vast=1;start()}
 const start=()=>{if(!bezig&&zicht){bezig=1;requestAnimationFrame(draai)}}
