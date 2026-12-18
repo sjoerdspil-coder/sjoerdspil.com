@@ -51,7 +51,7 @@ main{margin-left:var(--rail);overflow-x:clip}
 #stijlen{display:grid;gap:10px}
 #stijlen button{display:grid;gap:8px;padding:12px 12px 9px;border-radius:16px;background:var(--p);text-align:left;box-shadow:inset 0 0 0 1px #0000000f;transition:transform .25s,box-shadow .25s}
 #stijlen button:hover{transform:translateX(4px)}#stijlen button[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--c)}
-#stijlen img{height:clamp(34px,5.6vh,48px);width:100%;object-fit:contain;object-position:left;mix-blend-mode:darken}
+#stijlen img{height:clamp(34px,5.6vh,48px);width:100%;object-fit:contain;object-position:left }
 #stijlen span{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700;color:var(--c)}
 #stijlen i{display:flex}#stijlen i u{width:14px;height:14px;border-radius:50%;margin-left:-4px;border:2px solid var(--p)}
 #rail nav{margin-top:auto;display:grid}#rail nav a{text-decoration:none;padding:6px 4px;font-size:15px;font-weight:700;color:var(--primary)}#rail nav a:hover{text-decoration:underline}
@@ -68,9 +68,9 @@ main{margin-left:var(--rail);overflow-x:clip}
 /* top */
 #top{padding:clamp(28px,5vw,60px) clamp(18px,5vw,76px) 34px;text-align:center}
 #top .van{font-weight:700;color:var(--primary)}
-#groot{width:min(430px,80%);height:auto;margin:clamp(10px,2vw,22px) auto 6px;mix-blend-mode:darken}
+#groot{width:min(430px,80%);height:auto;margin:clamp(10px,2vw,22px) auto 6px }
 #zin{font:700 clamp(23px,2.7vw,34px)/1.2 var(--kop),Georgia,serif;color:var(--primary);max-width:26ch;margin:auto}
-#top .hint{margin:14px auto 0;font-size:16px}#top .voor{font-size:19px;margin:18px auto 0;max-width:52ch}
+#top .hint{margin:14px auto 0;font-size:16px}#top .intro{font-size:19px;margin:18px auto 0;max-width:52ch}
 #kort{margin-top:26px}#kort p{font-weight:700;margin:0 auto 10px}#kort div{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 #kort a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px 8px 12px;border-radius:99px;background:var(--highlight);color:var(--primary);font-weight:700;font-size:16px;text-decoration:none;transition:transform .2s}#kort a:hover{transform:translateY(-2px)}
 .mob{display:none}@media(max-width:900px){.mob{display:inline}.desk{display:none}}
@@ -116,7 +116,7 @@ figure{margin:0}figcaption{margin-top:12px;font-size:16px}figcaption b{display:b
 
 /* app + kassa: 3D telefoon */
 .appvak{display:grid;grid-template-columns:1fr minmax(0,440px);grid-template-areas:"kop tel" "uit tel" "noot tel";gap:0 clamp(24px,5vw,64px);align-items:start}
-.appkop{grid-area:kop}.telvak{grid-area:tel}#uitleg{grid-area:uit}.appnoot{grid-area:noot;margin-top:20px}
+.appkop{grid-area:kop}.telvak{grid-area:tel;position:relative}#uitleg{grid-area:uit}.appnoot{grid-area:noot;margin-top:20px}
 .rolkeus{display:inline-flex;margin-top:26px;background:#ffffff80}
 #uitleg{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:4px;counter-reset:u}
 #uitleg li{position:relative;padding:12px 16px 12px 56px;border-radius:var(--r);counter-increment:u;transition:background .2s}#uitleg li::before{content:counter(u);position:absolute;left:14px;top:13px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--primary);color:var(--paper);font-weight:700;font-size:14px}
@@ -132,18 +132,18 @@ figure{margin:0}figcaption{margin-top:12px;font-size:16px}figcaption b{display:b
 .voor,.achter{position:absolute;inset:0;border-radius:54px}
 .voor{background:#131112;transform:translateZ(9px);box-shadow:inset 0 0 0 2px #6b6668,inset 0 0 0 4px #1d1a1b}
 .achter{pointer-events:none;background:linear-gradient(135deg,color-mix(in srgb,var(--primary) 80%,#fff),var(--primary) 50%);transform:translateZ(-9px) rotateY(180deg);display:grid;place-items:center;visibility:hidden}
-.achter img{width:170px;padding:18px;border-radius:28px;background:var(--paper);mix-blend-mode:normal}
+.achter img{width:170px;padding:18px;border-radius:28px;background:var(--paper) }
 .achter::before{content:"";position:absolute;top:26px;left:26px;width:84px;height:84px;border-radius:26px;background:radial-gradient(circle at 28% 28%,#111 0 13px,#555 14px 16px,transparent 17px),radial-gradient(circle at 72% 72%,#111 0 13px,#555 14px 16px,transparent 17px),#0003}
 #tscherm{position:absolute;inset:11px;border-radius:44px;overflow:hidden;background:var(--paper);display:flex;flex-direction:column}
 .status{flex:none;height:40px;display:flex;justify-content:space-between;align-items:center;padding:4px 28px 0;font-weight:700;font-size:14px;color:var(--ink);position:relative}.status::before{content:"";position:absolute;left:50%;top:9px;width:84px;height:24px;margin-left:-42px;border-radius:20px;background:#131112}.status svg{width:24px}
 .vensters{flex:1;position:relative}.vensters iframe,#kassaplek{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--paper)}#kassaplek[hidden],.vensters iframe[hidden]{display:none}
 .laadkassa{position:absolute;inset:0;display:grid;place-items:center;padding:40px;text-align:center;font-size:15px;color:var(--primary)}#kassaplek iframe{position:relative;z-index:1}
 #schermfoto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;pointer-events:none}
-#live{position:absolute;left:50%;top:50%;width:296px;height:606px;margin:-283px 0 0 -148px;border-radius:0 0 44px 44px;overflow:hidden;visibility:hidden;z-index:3;background:var(--paper)}#podium.plat #live{visibility:visible}
+#live{position:absolute;left:50%;top:87px;width:296px;height:606px;margin-left:-148px;border-radius:0 0 44px 44px;overflow:hidden;visibility:hidden;z-index:3;background:var(--paper)}.telvak.plat #live{visibility:visible}
 #live iframe,#kassaplek{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--paper)}#kassaplek[hidden],#live iframe[hidden]{display:none}
 .tiktip{position:absolute;left:50%;bottom:58px;transform:translateX(-50%);z-index:4;padding:8px 14px;border-radius:99px;background:#211b1be6;color:#fff;font-size:14px;font-weight:700;white-space:nowrap;pointer-events:none;transition:opacity .3s}#podium.plat .tiktip,#podium.gebruikt .tiktip{opacity:0}@media(hover:hover){.tiktip{display:none}}
 .draai{text-align:center;font-size:15px;font-weight:700;margin:4px auto 0}
-@media(max-width:900px){.appvak{display:flex;flex-direction:column;align-items:stretch}.appkop{text-align:center}.appkop p{margin-inline:auto}.telvak{order:1;margin:22px 0 10px}#uitleg{order:2}.appnoot{order:3}#podium{height:712px}}
+@media(max-width:900px){#live{top:73px}.appvak{display:flex;flex-direction:column;align-items:stretch}.appkop{text-align:center}.appkop p{margin-inline:auto}.telvak{order:1;margin:22px 0 10px}#uitleg{order:2}.appnoot{order:3}#podium{height:712px}}
 
 
 /* klant */
@@ -245,7 +245,7 @@ figure{margin:0}figcaption{margin-top:12px;font-size:16px}figcaption b{display:b
 <p class="van">Voor Sander en Valentina, van Sjoerd uit Castricum</p>
 <img id="groot" alt="Versteeg logo" src="img/logo_3.webp" width="1288" height="983">
 <p id="zin"></p>
-<p class="voor">Jullie bakken al jaren wat Uitgeest op tafel zet. Ik heb alvast uitgewerkt hoe meer mensen dat kunnen zien, bestellen en terugkomen.</p>
+<p class="intro">Jullie bakken al jaren wat Uitgeest op tafel zet. Ik heb alvast uitgewerkt hoe meer mensen dat kunnen zien, bestellen en terugkomen.</p>
 <p class="hint"><span class="desk">Klik links op een ander logo en de hele pagina verandert mee: gevel, auto, webshop en app.</span><span class="mob">Tik onderaan op een ander logo en de hele pagina verandert mee.</span></p>
 <div id="kort"><p>Wat ik heb voorbereid</p><div>
 <a href="#winkel"><svg class="ic" viewBox="0 0 24 24"><path d="M3 10l2-6h14l2 6M4 10v10h16V10M9 20v-6h6v6"/></svg>De winkel</a>
@@ -289,7 +289,7 @@ figure{margin:0}figcaption{margin-top:12px;font-size:16px}figcaption b{display:b
 <div class="telvak"><div id="podium" tabindex="0" aria-label="Telefoon met de demo. Draai met de pijltjes links en rechts."><div id="tel">
 <div class="voor"><div id="tscherm"><div class="status"><span id="klok">09:30</span><svg viewBox="0 0 24 12" aria-hidden="true"><rect x=".5" y=".5" width="20" height="11" rx="3" fill="none" stroke="currentColor"/><rect x="2" y="2" width="14" height="8" rx="1.6" fill="currentColor"/><rect x="21.5" y="4" width="2" height="4" rx="1" fill="currentColor"/></svg></div>
 <div class="vensters"><img id="schermfoto" data-img="scherm_app" src="img/scherm_app_3.webp" alt=""></div></div></div>
-<div class="achter"><img data-img="merk" alt=""></div></div><span class="tiktip">Tik op het scherm om de app te gebruiken</span><div id="live"><iframe id="appframe" title="Spaarapp van Versteeg (demo)" loading="lazy" data-src="app/index.html?ingebed&amp;stijl=" src="about:blank"></iframe><div id="kassaplek" hidden><div class="laadkassa">Even laden. De telefoon leest straks zelf de bon, daarom duurt het even.</div></div></div></div>
+<div class="achter"><img data-img="merk" alt=""></div></div><span class="tiktip">Tik op het scherm om de app te gebruiken</span></div><div id="live"><iframe id="appframe" title="Spaarapp van Versteeg (demo)" loading="lazy" data-src="app/index.html?ingebed&amp;stijl=" src="about:blank"></iframe><div id="kassaplek" hidden><div class="laadkassa">Even laden. De telefoon leest straks zelf de bon, daarom duurt het even.</div></div></div>
 <p class="draai">Veeg opzij om de telefoon te draaien. Op en neer scrollt gewoon in het scherm.</p></div>
 <p class="klein appnoot">Dit zijn werkende voorbeelden met een verzonnen klant. De app van de klant en de telefoon aan de toonbank zijn nog los van elkaar. Hoeveel punten, welke beloning en of jullie het echt willen, bepalen jullie.</p>
 </div></section>
@@ -492,7 +492,7 @@ function koppel(f){try{const d=f.contentDocument;if(!d||d.__gekoppeld)return;d._
  d.addEventListener('touchcancel',()=>{if(sleep?.id==='t')sEnd()},{capture:true})}catch{}}
 pod.addEventListener('click',e=>{if(performance.now()<klikweg){e.stopPropagation();e.preventDefault()}},true)
 pod.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const b=pod.getBoundingClientRect();mx=(e.clientX-b.left)/b.width-.5;my=(e.clientY-b.top)/b.height-.5;over=1;if(!vast)start()})
-pod.addEventListener('pointerleave',e=>{if(e.pointerType!=='mouse')return;over=0;vast=0;start()})
+pod.addEventListener('pointerleave',e=>{if(e.pointerType!=='mouse'||e.relatedTarget?.closest?.('#live'))return;over=0;vast=0;start()})
 $('#tscherm').addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')houRecht()});$('#tscherm').addEventListener('pointerup',e=>{if(!sleep?.aan){pod.classList.add('gebruikt');houRecht()}});$('#live').addEventListener('mouseleave',()=>{vast=0;start()})
 addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement?.tagName==='IFRAME'&&pod.contains(document.activeElement))houRecht()}))
 pod.addEventListener('keydown',e=>{if(e.target!==pod)return;const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();ry+=d*14;vast=0;start()}})
@@ -502,7 +502,7 @@ function draai(){if(!zicht||document.hidden){bezig=0;return}
  if(ruil&&basis-ry<185){ruil();ruil=null}
  const z=Math.cos(ry*Math.PI/180)>0;achter.style.visibility=z?'hidden':'visible';voor.style.visibility=z?'visible':'hidden'
  const plat=rust&&vast&&!ruil;tel.classList.toggle('plat',plat);if(rust&&!ruil){ry-=basis;basis=0}
- pod.classList.toggle('plat',plat);tel.style.transform=plat?'none':`rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`
+ pod.classList.toggle('plat',plat);$('.telvak').classList.toggle('plat',plat);tel.style.transform=plat?'none':`rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`
  if(rust||sleep?.aan)bezig=0;else requestAnimationFrame(draai)}
 function houRecht(){vast=1;start()}
 const start=()=>{if(!bezig&&zicht){bezig=1;requestAnimationFrame(draai)}}
