@@ -176,6 +176,7 @@ figure{margin:0}figcaption{margin-top:12px;font-size:16px}figcaption b{display:b
 .film h3+p{margin-top:6px}.film h3{color:var(--primary)}.film .blok+.blok{margin-top:34px}
 @media(max-width:900px){.film{grid-template-columns:1fr}.serie{grid-template-columns:1fr}.weken{grid-template-columns:1fr 1fr}}
 
+#reel{max-width:360px;width:100%;margin:auto}#reel iframe{display:block;width:100%;height:640px;border:0;border-radius:var(--r);background:#fff;box-shadow:0 14px 34px #0003}#reel p{font-size:15px;margin-top:12px}#reel a{color:var(--primary);font-weight:700}
 /* ideeen */
 .groepen{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px;align-items:start}
 .groep{border-radius:var(--r);background:#ffffff12;padding:20px 22px}
@@ -201,12 +202,11 @@ figure{margin:0}figcaption{margin-top:12px;font-size:16px}figcaption b{display:b
 .wie img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r);box-shadow:0 10px 26px #0003}
 .wie .lead+p{margin-top:14px}
 .recept{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(18px,4vw,48px);align-items:center;margin-top:48px;padding:clamp(20px,3vw,36px);border-radius:calc(var(--r) + 6px);background:var(--primary);color:var(--paper)}
-#kom{width:100%;max-width:340px;margin:auto;display:block}
-#kom .vul{transition:transform .5s cubic-bezier(.2,1.4,.4,1)}
+#kom{width:100%;max-width:280px;margin:auto;display:block}#kom.wip{animation:wip .4s}@keyframes wip{40%{transform:rotate(-3deg) scale(1.03)}80%{transform:rotate(2deg)}}.spik{animation:val .5s cubic-bezier(.5,0,.8,.6) both}@keyframes val{from{transform:translateY(-150px)}}
 #rzin{min-height:3em;margin:10px auto 0;max-width:24em;font-size:17px;text-align:center}
 #ingr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-#ingr button{display:flex;align-items:center;gap:10px;min-height:58px;padding:8px 12px;border-radius:14px;background:#ffffff1c;font-weight:700;font-size:15px;line-height:1.2;text-align:left;transition:transform .15s,opacity .2s}
-#ingr button:active{transform:scale(.94)}#ingr button span{font-size:26px;flex:none}#ingr button[aria-pressed=true]{opacity:.35}
+#ingr button{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 14px;border-radius:14px;background:#ffffff1c;font-weight:700;font-size:15px;line-height:1.2;text-align:left;transition:transform .15s,opacity .2s}#ingr button i{flex:none;width:14px;height:14px;border-radius:50%;background:var(--k)}
+#ingr button:active{transform:scale(.94)}#ingr button[aria-pressed=true]{opacity:.35}
 #etiket{display:none;background:#fff;color:var(--ink);border-radius:8px;padding:22px 24px;transform:rotate(-1.5deg);box-shadow:0 10px 26px #0005;gap:6px;font-size:16px;border-top:9px solid var(--accent);margin-top:14px}
 .klaar #etiket{display:grid;animation:plak .5s cubic-bezier(.2,1.5,.4,1)}.klaar #ingr{display:none}
 @keyframes plak{0%{transform:scale(1.6) rotate(9deg);opacity:0}}
@@ -294,7 +294,7 @@ figure{margin:0}figcaption{margin-top:12px;font-size:16px}figcaption b{display:b
 <p class="deel"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7"/></svg>Deel 4: hoe het samenkomt</p>
 <div class="kopstuk"><h2>Eén klant, van filmpje tot taart</h2><p class="lead">Stel: Femke woont in Uitgeest en kent jullie wel, maar loopt meestal door naar de supermarkt. Zo zou ze in een jaar een vaste klant kunnen worden. Femke is verzonnen.</p></div>
 <div class="reis">
-<div><em>Dinsdagavond</em><b>Ze ziet een filmpje</b><p>Op Instagram ziet ze hoe Sander molenkoeken maakt. Ze vindt het leuk en scrolt verder. Meer gebeurt er niet.</p><button data-naar="film">Bekijk het draaiboek</button></div>
+<div><em>Dinsdagavond</em><b>Ze ziet een filmpje</b><p>Op Instagram ziet ze hoe Sander molenkoeken maakt. Ze vindt het leuk en scrolt verder. Meer gebeurt er niet.</p><button data-naar="film">Bekijk een voorbeeld</button></div>
 <div><em>Zaterdag</em><b>Ze herkent de koek</b><p>Op het stoepbord staat de molenkoek van de week. Ze stapt binnen en koopt een zakje. Bij de toonbank ziet ze het bordje met de spaarapp en zet hem op haar telefoon.</p><button data-naar="app" data-app="start">Bekijk de app</button></div>
 <div><em>Een week later</em><b>Ze laat iets klaarleggen</b><p>In de app staat de kruidcake van de week. Ze reserveert er een voor zondag, voor bij haar moeder. Bij het ophalen rekent ze af zoals altijd en wordt haar pas gescand.</p><button data-naar="app" data-kassa>Probeer het scannen</button></div>
 <div><em>Na twee maanden</em><b>Ze komt vaker</b><p>Bijna elke zaterdag haalt ze iets voor bij de koffie. Na twee maanden heeft ze zo’n € 100 besteed. Dat is € 2,50 korting en twee gratis molenkoeken. Eén koek wisselt ze in aan de toonbank, de timer laat ze aan Valentina zien.</p><button data-naar="app" data-app="pas">Bekijk de pas</button></div>
@@ -315,8 +315,7 @@ figure{margin:0}figcaption{margin-top:12px;font-size:16px}figcaption b{display:b
 <p class="deel"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>Deel 5: filmpjes</p>
 <div class="kopstuk"><h2>Sander bakt, ik vraag door</h2><p class="lead">Korte filmpjes laten zien hoeveel vakwerk erin zit. Ik kom met de camera als het jullie uitkomt, stel een vraag en jullie werken gewoon door. Jullie bepalen wat er online komt.</p></div>
 <div class="film">
-<div><div id="scherm"><img data-prod="1" alt="Molen de Kat-koeken"><span class="tijd" id="stijd">0–5 sec</span><span class="ondt">Aflevering 1</span><div class="bal" id="sbal"></div><div class="stap" id="sstap"></div></div>
-<p class="wat" style="color:var(--primary)">Zo zou aflevering 1 lopen. Een draaiboek, nog geen echte opname.</p></div>
+<div id="reel"><iframe src="https://www.instagram.com/reel/DcoWaVOMsiP/embed/" title="Voorbeeld: reel van een bakker op Instagram" loading="lazy" scrolling="no" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe><p>Zo kan het eruitzien. Dit is een filmpje van een andere bakker. <a href="https://www.instagram.com/reel/DcoWaVOMsiP/" target="_blank" rel="noopener">Bekijk het op Instagram</a></p></div>
 <div>
 <div class="blok"><h3>Drie vaste momenten per week</h3><p>Ik film twee keer per maand. Daar maak ik elke week drie berichten van, steeds op dezelfde dag, zodat mensen het herkennen.</p>
 <div class="serie"><div><small>Dinsdag</small><b>Aan de werkbank</b><p>Het filmpje begint midden in het werk: deeg kneden, uitsteken, de oven in. Eén vakvraag, één persoonlijke.</p></div><div><small>Donderdag</small><b>De smaak van de week</b><p>Een mooie foto van de doorsnede, de prijs en wanneer je hem kunt ophalen.</p></div><div><small>Vrijdag</small><b>Voor wie is die doos?</b><p>Valentina laat in tien seconden zien wat ze inpakt voor opa, een nieuwe buur of kantoor.</p></div></div></div>
@@ -356,7 +355,7 @@ figure{margin:0}figcaption{margin-top:12px;font-size:16px}figcaption b{display:b
 <p class="lead">Ik woon in Castricum en ben marketingmanager bij een familiebedrijf in Heiloo. Daar doe ik de webwinkels in Nederland, Duitsland en Frankrijk: advertenties, klanten die terugkomen, de webshops, automatisering en de marge.</p>
 <p>Marketing is eigenlijk simpel: zorgen dat mensen je kennen, bij je kopen en terugkomen. De webshop en de spaarapp op deze pagina heb ik zelf gebouwd, met hulp van AI.</p></div></div>
 <div class="recept" id="receptvak">
-<div><svg id="kom" viewBox="0 0 400 300" aria-hidden="true"><ellipse cx="200" cy="120" rx="168" ry="34" fill="#ffffff22"/><g class="vul" id="vul" style="transform:translateY(60px)"><ellipse cx="200" cy="124" rx="150" ry="26" fill="var(--highlight)"/></g><path d="M32 120 Q40 268 200 270 Q360 268 368 120 Z" fill="#fff"/><path d="M32 120 Q40 268 200 270 Q360 268 368 120" fill="none" stroke="var(--highlight)" stroke-width="6"/><ellipse cx="200" cy="120" rx="168" ry="34" fill="none" stroke="#fff" stroke-width="8"/><path d="M300 40 L250 150" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="M300 40 L320 0" stroke="#d9b26b" stroke-width="14" stroke-linecap="round"/></svg>
+<div><svg id="kom" viewBox="0 0 400 260" aria-hidden="true"><ellipse cx="200" cy="112" rx="160" ry="30" fill="#00000040"/><ellipse cx="200" cy="118" rx="146" ry="22" fill="#f3dfb8"/><g id="spikkels"></g><path d="M318 22 L250 120" stroke="#c99a5b" stroke-width="12" stroke-linecap="round"/><path d="M40 112 Q46 246 200 250 Q354 246 360 112 Z" fill="var(--paper)"/><path d="M62 170 Q200 205 338 170" fill="none" stroke="var(--accent)" stroke-width="9" stroke-linecap="round"/><path d="M80 200 Q200 226 320 200" fill="none" stroke="var(--highlight)" stroke-width="5" stroke-linecap="round"/><ellipse cx="200" cy="112" rx="160" ry="30" fill="none" stroke="var(--paper)" stroke-width="10"/></svg>
 <p id="rzin">Tik op een ingrediënt en gooi het in de kom.</p></div>
 <div><h3>Het recept van Sjoerd</h3>
 <div id="ingr"></div>
@@ -523,23 +522,22 @@ function taart(){const g=$('#punten'),N=8,R=160;let h=''
 function telPunten(){const n=$$('#punten .punt:not(.weg)').length;$('#taartteller').textContent=n?(n===1?'Nog 1 puntje. Wie durft?':'Nog '+n+' puntjes'):'Op! Kijk eens wat eronder lag.';if(!n){$('#bord').classList.add('op');$('#taartnog').hidden=false}}
 $('#taartnog').onclick=taart;taart()
 
-/* film draaiboek */
-const scenes=[['0–5 sec','Sanders handen in het deeg. Ik vraag: “Wat doe jij als eerste?”'],['5–15 sec','Het deeg wordt uitgerold en de molen erin gestoken. “Waar let jij op?”'],['15–28 sec','De bakplaat gaat de oven in en komt er goudbruin uit. “Wanneer weet je dat hij goed is?”'],['28–40 sec','Valentina pakt een zakje in. “Molen de Kat-koeken. Laat een zakje klaarleggen.”']]
-let si=0;$('#sstap').innerHTML=scenes.map(()=>'<i></i>').join('')
-function scene(){const [t,x]=scenes[si];$('#stijd').textContent=t;$('#sbal').textContent=x;$$('#sstap i').forEach((e,i)=>e.classList.toggle('aan',i<=si));$('#scherm').classList.toggle('zoom',si%2===1);si=(si+1)%scenes.length}
-scene();setInterval(scene,4200)
-
+/* filmpje van Instagram: hoogte volgt de speler */
+addEventListener('message',e=>{if(e.origin!=='https://www.instagram.com')return;try{const d=typeof e.data==='string'?JSON.parse(e.data):e.data,h=+d?.details?.height;if(d?.type==='MEASURE'&&h>300&&h<1400)$('#reel iframe').style.height=h+'px'}catch{}})
 /* ideeen */
 const hartSvg='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21l-8-8a5 5 0 017-7l1 1 1-1a5 5 0 017 7z"/></svg>'
 $('#groepen').innerHTML=groepen.map(([t,s,ic,l])=>`<div class="groep"><div><span class="bol"><svg class="ic" viewBox="0 0 24 24">${ic}</svg></span><div><h3>${t}</h3><span>${s}</span></div></div>${l.map(([a,b])=>`<button aria-pressed="false" data-idee="${a}"><b>${a}</b><small>${b}</small>${hartSvg}</button>`).join('')}</div>`).join('')
 $$('[data-idee]').forEach(b=>b.onclick=()=>{const k=b.dataset.idee;hart.has(k)?hart.delete(k):hart.add(k);b.setAttribute('aria-pressed',hart.has(k));werkBij()})
 
 /* recept */
-const ingr=[['📈','Marketingmanager','Marketingmanager bij een familiebedrijf in Heiloo.'],['🌍','Webwinkels in 3 landen','Nederland, Duitsland en Frankrijk.'],['📣','Advertenties','Weten wanneer je moet stoppen is net zo belangrijk.'],['🔁','Klanten die terugkomen','Een vaste klant is goud waard.'],['🤖','Bouwt met AI','Deze hele pagina, de webshop en de app.'],['⛳','Golfwinkel in Uitgeest','Website aangepast, ruim anderhalf keer zoveel kopers.']]
+const ingr=[['#e0b03c','Marketeer','Marketingmanager bij een familiebedrijf in Heiloo.'],['#5aa0d8','Webshops in 3 landen','Nederland, Duitsland en Frankrijk.'],['#e2574c','Advertenties','Weten wanneer je moet stoppen is net zo belangrijk.'],['#7cc17a','Vaste klanten','Een klant die terugkomt is goud waard.'],['#b48ad8','Bouwt met AI','Deze hele pagina, de webshop en de app.'],['#f08ab0','Golfwinkel Uitgeest','Website aangepast, ruim anderhalf keer zoveel kopers.']]
 let erin=0
-function recept(){erin=0;$('#receptvak').classList.remove('klaar');$('#vul').style.transform='translateY(60px)';$('#rzin').textContent='Tik op een ingrediënt en gooi het in de kom.'
- $('#ingr').innerHTML=ingr.map(([e,t],i)=>`<button data-i="${i}" aria-pressed="false"><span aria-hidden="true">${e}</span>${t}</button>`).join('')
- $$('#ingr button').forEach(b=>b.onclick=()=>{if(b.getAttribute('aria-pressed')==='true')return;b.setAttribute('aria-pressed','true');erin++;$('#rzin').textContent=ingr[b.dataset.i][2];$('#vul').style.transform=`translateY(${60-erin*10}px)`;if(erin===ingr.length)setTimeout(()=>$('#receptvak').classList.add('klaar'),700)})}
+function recept(){erin=0;$('#receptvak').classList.remove('klaar');$('#spikkels').innerHTML='';$('#rzin').textContent='Tik op een ingrediënt en gooi het in de kom.'
+ $('#ingr').innerHTML=ingr.map(([k,t],i)=>`<button data-i="${i}" aria-pressed="false" style="--k:${k}"><i></i>${t}</button>`).join('')
+ $$('#ingr button').forEach(b=>b.onclick=()=>{if(b.getAttribute('aria-pressed')==='true')return;b.setAttribute('aria-pressed','true');const [k,,z]=ingr[b.dataset.i];erin++;$('#rzin').textContent=z
+  let h='';for(let j=0;j<5;j++){const x=95+Math.random()*210,y=108+Math.random()*20;h+=`<circle class="spik" cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${(4+Math.random()*3).toFixed(1)}" fill="${k}" style="animation-delay:${j*60}ms"/>`}
+  $('#spikkels').insertAdjacentHTML('beforeend',h);const kom=$('#kom');kom.classList.remove('wip');void kom.offsetWidth;setTimeout(()=>kom.classList.add('wip'),350)
+  if(erin===ingr.length)setTimeout(()=>$('#receptvak').classList.add('klaar'),900)})}
 $('#rweer').onclick=recept;recept()
 
 /* slot */
