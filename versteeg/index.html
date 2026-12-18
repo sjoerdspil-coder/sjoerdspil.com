@@ -143,7 +143,7 @@ figure{margin:0}figcaption{margin-top:12px;font-size:16px}figcaption b{display:b
 @media(max-width:360px){#tel{zoom:.9}}
 
 /* klant */
-.reis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:8px;position:relative}
+.reis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px;position:relative}
 .reis>div{position:relative;padding:20px 18px 18px;border-radius:var(--r);background:#ffffff14;display:flex;flex-direction:column;gap:8px}
 .reis em{font-style:normal;font-size:13px;font-weight:700;color:var(--highlight);letter-spacing:.04em;text-transform:uppercase}
 .reis b{font:700 20px/1.2 var(--kop),Georgia,serif}.reis p{font-size:15px;opacity:.9}
@@ -159,7 +159,7 @@ figure{margin:0}figcaption{margin-top:12px;font-size:16px}figcaption b{display:b
 #bord .boodschap small{font:700 12px/1.3 DM,sans-serif;color:var(--ink)}
 #bord .qr{width:46px;height:46px;background:conic-gradient(from 90deg,#000 25%,#fff 0 50%,#000 0 75%,#fff 0) 0 0/11.5px 11.5px;border:4px solid #fff;outline:2px solid #000}
 #taartteller{font-weight:700;color:var(--primary);margin-top:16px}#taartnog{margin-top:8px;font-size:15px;text-decoration:underline;text-underline-offset:4px;font-weight:700;color:var(--primary)}
-@media(max-width:1000px){.reis{grid-template-columns:1fr 1fr}.reis>div:last-child{grid-column:1/-1}}
+@media(max-width:1000px){.reis{grid-template-columns:1fr 1fr}}
 @media(max-width:720px){.reis,.taartvak{grid-template-columns:1fr}}
 
 /* video */
@@ -292,14 +292,16 @@ figure{margin:0}figcaption{margin-top:12px;font-size:16px}figcaption b{display:b
 
 <section class="band donker" id="klant"><div class="in">
 <p class="deel"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7"/></svg>Deel 4: hoe het samenkomt</p>
-<div class="kopstuk"><h2>Eén klant, van filmpje tot taart</h2><p class="lead">Stel: Femke uit Uitgeest kent jullie wel, maar komt er eigenlijk nooit. Zo zou ze stap voor stap een vaste klant kunnen worden. Femke is verzonnen.</p></div>
+<div class="kopstuk"><h2>Eén klant, van filmpje tot taart</h2><p class="lead">Stel: Femke woont in Uitgeest en kent jullie wel, maar loopt meestal door naar de supermarkt. Zo zou ze in een jaar een vaste klant kunnen worden. Femke is verzonnen.</p></div>
 <div class="reis">
-<div><em>Dinsdag</em><b>Ze ziet hoe de koek gemaakt wordt</b><p>Sander laat zien hoe een molenkoek ontstaat, van deeg tot bakplaat. Femke ziet het 's avonds op Instagram.</p><button data-naar="film">Bekijk het draaiboek</button></div>
-<div><em>Woensdag</em><b>Ze laat een zakje klaarleggen</b><p>In de app reserveert ze een zakje molenkoeken voor zaterdag.</p><button data-naar="app" data-app="product-1">Open de molenkoek</button></div>
-<div><em>Zaterdag</em><b>Ze haalt het op</b><p>Ze rekent af zoals altijd. Daarna maakt Valentina een foto van de bon en scant ze de pas.</p><button data-naar="app" data-kassa>Probeer het scannen</button></div>
-<div><em>Daarna</em><b>Ze komt vaker</b><p>Na een paar keer staat ze op € 87,50. Met een bon van € 12,50 erbij heeft ze 10 punten en haar tweede gratis molenkoek.</p><button data-naar="app" data-app="pas">Bekijk de pas</button></div>
-<div><em>Weken later</em><b>Ze bestelt een taart</b><p>Slagroomtaart voor acht, met een naam erop. Volgend jaar krijgt ze een seintje.</p><button data-naar="webshop">Bestel een taart</button></div>
+<div><em>Dinsdagavond</em><b>Ze ziet een filmpje</b><p>Op Instagram ziet ze hoe Sander molenkoeken maakt. Ze vindt het leuk en scrolt verder. Meer gebeurt er niet.</p><button data-naar="film">Bekijk het draaiboek</button></div>
+<div><em>Zaterdag</em><b>Ze herkent de koek</b><p>Op het stoepbord staat de molenkoek van de week. Ze stapt binnen en koopt een zakje. Bij de toonbank ziet ze het bordje met de spaarapp en zet hem op haar telefoon.</p><button data-naar="app" data-app="start">Bekijk de app</button></div>
+<div><em>Een week later</em><b>Ze laat iets klaarleggen</b><p>In de app staat de kruidcake van de week. Ze reserveert er een voor zondag, voor bij haar moeder. Bij het ophalen rekent ze af zoals altijd en wordt haar pas gescand.</p><button data-naar="app" data-kassa>Probeer het scannen</button></div>
+<div><em>Na twee maanden</em><b>Ze komt vaker</b><p>Af en toe iets voor het weekend. Ze staat op € 87,50. Met een bon van € 12,50 heeft ze 10 punten en haar tweede gratis molenkoek. Die wisselt ze aan de toonbank in, met de timer in beeld.</p><button data-naar="app" data-app="pas">Bekijk de pas</button></div>
+<div><em>In het voorjaar</em><b>Ze bestelt een taart</b><p>Haar dochter wordt acht. Ze bestelt online een slagroomtaart voor acht personen, met haar naam erop, en haalt hem zaterdag op.</p><button data-naar="webshop">Bestel een taart</button></div>
+<div><em>Een jaar later</em><b>Ze krijgt een seintje</b><p>Tien dagen voor de volgende verjaardag: “Vorig jaar een slagroomtaart voor acht personen. Weer zo een?” Alleen omdat ze daar zelf voor koos.</p><button data-naar="ideeen">Bekijk de ideeën</button></div>
 </div>
+<p class="klein" style="margin-top:18px;opacity:.85;max-width:none">Eerlijk is eerlijk: de meeste mensen zien een filmpje en doen niets. Het gaat erom dat een deel vaker binnenkomt, en dat jullie kunnen zien welk deel dat is.</p>
 <div class="taartvak">
 <div><h3>En als de taart op is?</h3><p>Onder de taart ligt een onderlegger. Die zie je pas als het laatste puntje weg is. Daar staat een grapje op, en een vraag hoe het smaakte. Probeer maar: tik de puntjes weg.</p>
 <p class="klein" style="opacity:1;margin-top:14px">Iedereen krijgt dezelfde vraag, ook als het minder goed was. Er hoort geen beloning bij. Dat mag ook niet van Google.</p>
@@ -459,7 +461,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){laad(e
 $$('#shop,#appframe').forEach(f=>io.observe(f))
 $$('#webshop .schakel button').forEach(b=>b.onclick=()=>{$('#shopvak').classList.toggle('tel',b.dataset.v==='tel');$$('#webshop .schakel button').forEach(x=>x.setAttribute('aria-pressed',x===b))})
 /* 3D telefoon */
-const H={app:[['Open Mijn pas','Daar staan de punten, de QR-code en hoe ver de volgende molenkoek is.','pas'],['Bestel iets in Shop','Kies een taart, gebruik je punten in de mand en kies een afhaalmoment.','shop'],['Kijk bij Bestellingen','Daar bestel je met één tik hetzelfde opnieuw.','orders']],
+const H={app:[['Open Mijn pas','Daar staan de punten en de QR-code. Wissel je koek in: er verschijnt eerst een waarschuwing, daarna loopt 2 minuten een timer.','pas'],['Bestel iets in Shop','Kies een taart, gebruik je punten in de mand en kies een afhaalmoment.','shop'],['Kijk bij Bestellingen','Daar bestel je met één tik hetzelfde opnieuw.','orders']],
 kassa:[['Gebruik voorbeeldbon','In het echt maak je een foto van de kassabon. De telefoon leest bonnummer en totaal.'],['Naar klantpas, gebruik demopas','In het echt scan je de QR-code uit de app van de klant.'],['Bon definitief bijschrijven','De voorbeeldklant had € 87,50 besteed. Met € 12,50 erbij heeft ze 10 punten en twee molenkoeken.']]}
 let rol='app'
 function uit(){$('#uitleg').innerHTML=H[rol].map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')

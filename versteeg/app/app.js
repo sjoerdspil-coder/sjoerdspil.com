@@ -79,16 +79,22 @@ function orders(done=false){let list=done?s.orders.slice(0,1):s.orders
 function pass(){return `<h1>Mijn klantenkaart</h1><div class="box center"><span class="eyebrow">Laat je pas scannen</span>${qr()}<b>VS-1975-042</b><div class="small muted">Demopas · ${esc(s.name)}</div></div>${progress()}<h2 class="section">Aan de kassa</h2>
  ${pair(s.points+' punten',euro(s.points*25))}${s.points?btn('Korting inwisselen','redeem(false)'):''}
  ${s.gifts?btn('1 gratis molenkoek inwisselen ('+s.gifts+')','redeem(true)','btn alt'):''}
- <p class="fine">Activeer pas bij de kassa. In de shop kun je deze beloningen ook in je mand gebruiken.</p>
+ <p class="fine">Wissel pas in als je aan de toonbank staat. Er loopt dan 2 minuten een timer. In de shop kun je je beloningen ook in je mand gebruiken.</p>
  <details class="box"><summary>Hoe werkt sparen?</summary><p>Per € 10 krijg je 1 punt. Elk punt is € 0,25 korting bij je volgende aankoop. Bij elke € 50 krijg je ook een gratis molenkoek. Het bedrag na korting telt mee. Restbedragen blijven staan.</p></details>
  ${btn('Test een kassabon van € 12,50','receipt()','btn alt')}${s.events.map(e=>'<div class="line small">'+e+'</div>').join('')}`}
 function receipt(){ask('Kassabon simuleren?','Voeg € 12,50 aan winkelaankopen toe aan deze demopas.',()=>{credit(1250);s.events.unshift('Testbon · € 12,50 · '+new Date().toLocaleString('nl-NL'));render(false);toast('Bon verwerkt')})}
+let tik
 function redeem(cookie){let label=cookie?'1 gratis molenkoek':euro(s.points*25)+' korting'
- ask('Nu inwisselen?',label+' wordt meteen van je pas gehaald. Dit kun je niet terugdraaien.',()=>{
+ ask('Sta je aan de toonbank?','Laat dit pas zien als je aan de beurt bent. Na het inwisselen loopt er een timer van 2 minuten. In die tijd laat je je scherm aan de medewerker zien. Daarna is '+label+' gebruikt en van je pas af. Dit kun je niet terugdraaien.',()=>{
  if(cookie)s.gifts--;else s.points=0
  let time=new Date().toLocaleString('nl-NL');s.events.unshift(label+' ingewisseld · '+time);render(false)
- let d=$('dialog');d.innerHTML='<span class="eyebrow">Demo · ingewisseld</span><h2>'+label+'</h2><p>'+time+'</p>VS-1975-042'+btn('Sluiten','this.closest(\'dialog\').close()');d.showModal()
- },'Ja, inwisselen')}
+ bon(label)},'Ja, nu inwisselen')}
+function bon(label){clearInterval(tik);const d=$('dialog'),eind=Date.now()+120000
+ d.className='bon';d.innerHTML='<span class="eyebrow">Laat dit zien aan de medewerker</span><div class="bonring"><b id="bontijd">2:00</b><small>nog geldig</small></div><h2>'+label+'</h2><p class="bonklok" id="bonklok"></p><div class="small muted">Pas VS-1975-042 · '+esc(s.name)+'</div>'+btn('Klaar, de medewerker heeft het gezien','sluitBon()','btn alt')
+ d.oncancel=e=>e.preventDefault()
+ const zet=()=>{const r=Math.max(0,eind-Date.now()),sec=Math.ceil(r/1000);$('#bontijd').textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');d.style.setProperty('--rest',(r/1200).toFixed(1));$('#bonklok').textContent=new Date().toLocaleTimeString('nl-NL');if(!r){clearInterval(tik);d.classList.add('op');$('#bontijd').textContent='0:00';d.querySelector('.bonring small').textContent='verlopen'}}
+ zet();tik=setInterval(zet,250);d.showModal()}
+function sluitBon(){clearInterval(tik);const d=$('dialog');d.className='';d.oncancel=null;d.close();toast('Beloning gebruikt')}
 function profile(){return '<h1>Mijn profiel</h1><label class="field">Voornaam<input maxlength="20" id="name" value="'+esc(s.name)+'"></label>'+btn('Opslaan','renameUser()')+surveyLink()+'<h2 class="section">Favorieten</h2>'+grid(s.fav)+'<div class="box"><h3>Over deze demo</h3><p>Wissel via het palet bovenin tussen de vier huisstijlen. Je pas en mand blijven hetzelfde.</p><p>Alle gegevens blijven in deze browser indien opslag beschikbaar is. Er is geen verbinding met de bakkerij.</p></div>'+btn('Demo opnieuw beginnen','resetApp()','btn alt')}
 function renameUser(){s.name=$('#name').value.trim()||'Sjoerd';save();toast('Opgeslagen')}
 function resetApp(){ask('Demo herstellen?','Je lokale profiel, bestellingen en beloningen worden teruggezet.',()=>{s=fresh();use=gift=false;slot=0;filter='Alles';save();go('start')})}
