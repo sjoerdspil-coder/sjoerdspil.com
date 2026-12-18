@@ -158,10 +158,10 @@ figure{margin:0}figcaption{margin-top:12px;font-size:16px}figcaption b{display:b
 
 /* klant */
 .reis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px;position:relative}
-.reis>div{position:relative;padding:20px 18px 18px;border-radius:var(--r);background:#ffffff14;display:flex;flex-direction:column;gap:8px}
-.reis em{font-style:normal;font-size:13px;font-weight:700;color:var(--highlight);letter-spacing:.04em;text-transform:uppercase}
-.reis b{font:700 20px/1.2 var(--kop),Georgia,serif}.reis p{font-size:15px;opacity:.9}
-.reis button{margin-top:auto;align-self:start;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:4px;color:var(--highlight);padding:6px 0}
+.reis>div{position:relative;padding:20px 18px 18px;border-radius:var(--r);background:var(--paper);color:var(--ink);box-shadow:0 6px 18px #0000000f;display:flex;flex-direction:column;gap:8px}
+.reis em{font-style:normal;font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.04em;text-transform:uppercase}
+.reis b{font:700 20px/1.2 var(--kop),Georgia,serif;color:var(--primary)}.reis p{font-size:15px;opacity:.9}
+.reis button{margin-top:auto;align-self:start;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:4px;color:var(--primary);padding:6px 0}
 @media(max-width:1000px){.reis{grid-template-columns:1fr 1fr}}
 @media(max-width:720px){.reis{grid-template-columns:1fr}}
 
@@ -305,16 +305,16 @@ figure{margin:0}figcaption{margin-top:12px;font-size:16px}figcaption b{display:b
 </div></div>
 </div></section>
 
-<section class="band donker" id="klant"><div class="in">
+<section class="band licht" id="klant"><div class="in">
 <p class="deel"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7"/></svg>Deel 5: hoe het samenkomt</p>
-<div class="kopstuk"><h2>Eén klant, van filmpje tot taart</h2><p class="lead">Femke (verzonnen) kent jullie wel, maar loopt meestal door naar de supermarkt. Zo wordt ze in een jaar vaste klant.</p></div>
+<div class="kopstuk"><h2>Eén klant, van filmpje tot taart</h2><p class="lead">Femke (verzonnen) kent jullie wel, maar loopt meestal door naar de supermarkt. In een jaar wordt ze vaste klant, met alles van hierboven.</p></div>
 <div class="reis">
 <div><em>Dinsdagavond</em><b>Ze ziet een filmpje</b><p>Sander maakt molenkoeken op Instagram. Leuk, ze scrolt verder.</p><button data-naar="film">Bekijk een voorbeeld</button></div>
 <div><em>Zaterdag</em><b>Ze herkent de koek</b><p>De molenkoek staat op het stoepbord. Ze koopt een zakje en zet de spaarapp op haar telefoon.</p><button data-naar="app" data-app="start">Bekijk de app</button></div>
 <div><em>Een week later</em><b>Ze laat iets klaarleggen</b><p>Ze reserveert de kruidcake van de week voor bij haar moeder. Bij het ophalen wordt haar pas gescand.</p><button data-naar="app" data-kassa>Probeer het scannen</button></div>
 <div><em>Na twee maanden</em><b>Ze komt vaker</b><p>Bijna elke zaterdag iets voor bij de koffie. Na € 100: € 2,50 korting en twee gratis molenkoeken.</p><button data-naar="app" data-app="pas">Bekijk de pas</button></div>
 <div><em>In het voorjaar</em><b>Ze bestelt een taart</b><p>Haar dochter wordt acht. Ze bestelt online een taart met naam en zet de verjaardag in de app.</p><button data-naar="webshop">Bestel een taart</button></div>
-<div><em>Een jaar later</em><b>Ze krijgt een seintje</b><p>“Vorig jaar een slagroomtaart voor acht. Weer zo een?” Eén tik en hij staat klaar.</p><button data-naar="ideeen">Bekijk de ideeën</button></div>
+<div><em>Een jaar later</em><b>Ze krijgt een seintje</b><p>“Vorig jaar een slagroomtaart voor acht. Weer zo een?” Eén tik en hij staat klaar.</p><button data-naar="app" data-app="momenten">Bekijk Momenten</button></div>
 </div>
 
 </div></section>
