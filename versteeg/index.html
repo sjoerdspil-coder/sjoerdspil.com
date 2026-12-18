@@ -106,7 +106,8 @@ figure{margin:0}figcaption{margin-top:12px;font-size:16px}figcaption b{display:b
 
 .pak{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:26px}
 .pak figure{display:grid;gap:4px;padding:0 0 18px;border-radius:var(--r);background:radial-gradient(ellipse at 50% 72%,#ffffff24,#ffffff08 70%)}
-.pak canvas{width:100%;height:380px;display:block;cursor:grab;outline-offset:-4px;opacity:0;transition:opacity .6s}.pak.klaar canvas{opacity:1}
+.pak figure{position:relative}.tikhint{position:absolute;left:50%;top:18px;transform:translateX(-50%);z-index:2;padding:8px 16px 8px 34px;border-radius:99px;background:var(--paper);color:var(--primary);font-weight:700;font-size:14px;white-space:nowrap;pointer-events:none;box-shadow:0 6px 16px #0003;transition:opacity .4s}.tikhint::before{content:"";position:absolute;left:13px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--accent);animation:tikpuls 1.4s ease-out infinite}@keyframes tikpuls{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 60%,transparent)}100%{box-shadow:0 0 0 12px transparent}}.pak figure.gebruikt .tikhint{opacity:0}
+.pak canvas{width:100%;height:380px;display:block;cursor:pointer;outline-offset:-4px;opacity:0;transition:opacity .6s}.pak.klaar canvas{opacity:1}
 .pak figcaption{text-align:center;margin:0}.pak figcaption b{display:block;font-size:17px}.pak figcaption span{font-size:14px;opacity:.8}
 @media(max-width:720px){.pak{grid-template-columns:1fr}.pak canvas{height:330px}}
 /* webshop */
@@ -276,8 +277,8 @@ figure{margin:0}figcaption{margin-top:12px;font-size:16px}figcaption b{display:b
 </div>
 <div class="klus"><h3>Ook op de doos</h3><p>Dezelfde stijl op de taartdoos en het koekzakje, met een tekstje op een plek waar je het niet verwacht. Probeer maar.</p></div>
 <div class="pak">
-<figure><canvas id="doos3d" tabindex="0" role="button" aria-label="Taartdoos. Tik om open of dicht te doen, sleep om te draaien."></canvas><figcaption><b>De taartdoos</b><span>Tik om hem open te doen · sleep om te draaien</span></figcaption></figure>
-<figure><canvas id="zak3d" tabindex="0" role="button" aria-label="Koekzakje. Tik om om te draaien, sleep om te draaien."></canvas><figcaption><b>Het koekzakje</b><span>Tik om hem om te draaien · sleep om te draaien</span></figcaption></figure>
+<figure><span class="tikhint">Tik op de doos</span><canvas id="doos3d" tabindex="0" role="button" aria-label="Taartdoos. Tik om open of dicht te doen, sleep om te draaien."></canvas><figcaption><b>De taartdoos</b><span>Tik om hem open te doen · sleep om te draaien</span></figcaption></figure>
+<figure><span class="tikhint">Tik op het zakje</span><canvas id="zak3d" tabindex="0" role="button" aria-label="Koekzakje. Tik om om te draaien, sleep om te draaien."></canvas><figcaption><b>Het koekzakje</b><span>Tik om hem om te draaien · sleep om te draaien</span></figcaption></figure>
 </div>
 </div></section>
 

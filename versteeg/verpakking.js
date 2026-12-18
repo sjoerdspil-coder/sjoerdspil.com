@@ -53,14 +53,14 @@ function maakScene(canvas, camPos, kijk) {
   const cam = new THREE.PerspectiveCamera(28, 1, .1, 60); cam.position.set(...camPos); cam.lookAt(...kijk)
   scene.add(new THREE.HemisphereLight(0xfff6ea, 0x8a7a66, .55))
   const zon = new THREE.DirectionalLight(0xfff1de, 2.1); zon.position.set(3.5, 7, 4.5); zon.castShadow = true
-  zon.shadow.mapSize.set(1024, 1024); zon.shadow.radius = 6; zon.shadow.bias = -.0006
+  zon.shadow.mapSize.set(2048, 2048); zon.shadow.radius = 5; zon.shadow.bias = -.0004; zon.shadow.normalBias = .025
   Object.assign(zon.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: 1, far: 20 }); scene.add(zon)
   const vul = new THREE.DirectionalLight(0xdfe8ff, .45); vul.position.set(-4, 2.5, 2); scene.add(vul)
   const vloer = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMaterial({ opacity: .3 }))
   vloer.rotation.x = -Math.PI / 2; vloer.position.y = -.004; vloer.receiveShadow = true; scene.add(vloer)
   function maat() { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix() }
   new ResizeObserver(maat).observe(canvas); maat()
-  return { renderer, scene, cam, vloer }
+  return { renderer, scene, cam, vloer, zon }
 }
 function lus(canvas, stap) {
   let zicht = false, id = 0, vorige = 0
@@ -127,14 +127,14 @@ async function taartdoos(canvas, onschrift) {
   const achter = wand(new THREE.BoxGeometry(W, H, t), [], [0, 0, -D / 2 + t / 2])
   const rechts = wand(new THREE.BoxGeometry(t, H, D - 2 * t), [], [W / 2 - t / 2, 0, 0])
   const links = wand(new THREE.BoxGeometry(t, H, D - 2 * t), [], [-W / 2 + t / 2, 0, 0])
-  wand(new THREE.BoxGeometry(W, t, D), [rand, rand, kraft, kraft, rand, rand], [0, -H / 2 + t / 2, 0])
+  wand(new THREE.BoxGeometry(W - 2 * t - .002, t, D - 2 * t - .002), [rand, rand, kraft, kraft, rand, rand], [0, -H / 2 + t / 2 + .001, 0])
   // deksel
-  const scharnier = new THREE.Group(); scharnier.position.set(0, H / 2 + .004, -D / 2 - .012); doos.add(scharnier)
+  const scharnier = new THREE.Group(); scharnier.position.set(0, H / 2 + .006, -D / 2 - .012); doos.add(scharnier)
   const LW = W + .05, LD = D + .05
   const top = new THREE.Mesh(new THREE.BoxGeometry(LW, t, LD), []); top.position.set(0, t / 2, LD / 2 - .013); top.castShadow = top.receiveShadow = true; scharnier.add(top)
-  const lipV = new THREE.Mesh(new THREE.BoxGeometry(LW, L, t), []); lipV.position.set(0, -L / 2 + t, LD - .013); lipV.castShadow = true; scharnier.add(lipV)
-  const lipR = new THREE.Mesh(new THREE.BoxGeometry(t, L, LD), []); lipR.position.set(LW / 2 - t / 2, -L / 2 + t, LD / 2 - .013); scharnier.add(lipR)
-  const lipL = new THREE.Mesh(new THREE.BoxGeometry(t, L, LD), []); lipL.position.set(-LW / 2 + t / 2, -L / 2 + t, LD / 2 - .013); scharnier.add(lipL)
+  const lipV = new THREE.Mesh(new THREE.BoxGeometry(LW, L, t), []); lipV.position.set(0, -L / 2 - .001, LD - .013 - t / 2); lipV.castShadow = true; scharnier.add(lipV)
+  const lipR = new THREE.Mesh(new THREE.BoxGeometry(t, L, LD - 2 * t - .004), []); lipR.position.set(LW / 2 - t / 2, -L / 2 - .001, LD / 2 - .013); scharnier.add(lipR)
+  const lipL = new THREE.Mesh(new THREE.BoxGeometry(t, L, LD - 2 * t - .004), []); lipL.position.set(-LW / 2 + t / 2, -L / 2 - .001, LD / 2 - .013); scharnier.add(lipL)
   function kleed() {
     voor.material = [rand, rand, rand, rand, delen.voor, kraft]; achter.material = [rand, rand, rand, rand, kraft, delen.achter]
     rechts.material = [delen.zij, kraft, rand, rand, rand, rand]; links.material = [kraft, delen.zij, rand, rand, rand, rand]
@@ -166,13 +166,13 @@ async function taartdoos(canvas, onschrift) {
   for (let i = 0; i < 45; i++) { const r = Math.random() * .42, a = Math.random() * 7; const c = new THREE.Mesh(new THREE.BoxGeometry(.09, .012, .025), choc); c.position.set(Math.cos(a) * r, .54 + Math.random() * .02, Math.sin(a) * r); c.rotation.set(Math.random() * .6, Math.random() * 3, Math.random() * .6); taart.add(c) }
 
   // interactie
-  let open = false, t0 = -9, van = 0, naar = 0
-  const st = sleepDraai(canvas, () => { open = !open; van = scharnier.rotation.x; naar = open ? -1.95 : 0; t0 = performance.now() / 1000; onschrift(open); start() })
+  let open = false, t0 = -9, van = 0, naar = 0, gebruikt = false
+  const st = sleepDraai(canvas, () => { gebruikt = true; canvas.closest('figure').classList.add('gebruikt'); open = !open; van = scharnier.rotation.x; naar = open ? -1.95 : 0; t0 = performance.now() / 1000; onschrift(open); start() })
   const start = lus(canvas, (dt, tijd) => {
-    const p = Math.min(1, (tijd - t0) / 1.25); scharnier.rotation.x = van + (naar - van) * (open ? veer(p) : easeOut(p))
+    const p = Math.min(1, (tijd - t0) / 1.25), fase = tijd % 3.6, gluur = !gebruikt && !stil && fase < .7 ? Math.sin(fase / .7 * Math.PI) * .16 : 0; scharnier.rotation.x = van + (naar - van) * (open ? veer(p) : easeOut(p)) - gluur
     st.nu += (st.doel - st.nu) * .12
     doos.rotation.y = .22 + st.nu + (stil ? 0 : Math.sin(tijd * .5) * .06)
-    taart.visible = open || p < 1
+    taart.visible = open || p < 1 || gluur > 0
     renderer.render(scene, cam)
   })
   addEventListener('stijlwissel', async () => { await textures(); kleed() })
@@ -220,7 +220,7 @@ async function koekzakje(canvas, onschrift) {
     kg.globalCompositeOperation = 'destination-out'; kg.beginPath(); kg.moveTo(0, 0); for (let x = 0; x <= 700; x += 20) kg.lineTo(x, x % 40 ? 0 : 16); kg.lineTo(700, 0); kg.closePath(); kg.fill()
     kg.beginPath(); kg.moveTo(0, 120); for (let x = 0; x <= 700; x += 20) kg.lineTo(x, x % 40 ? 120 : 104); kg.lineTo(700, 120); kg.closePath(); kg.fill()
     voorMat?.map.dispose(); achterMat?.map.dispose(); sealMat?.map.dispose()
-    const film = m => new THREE.MeshPhysicalMaterial({ map: m, roughness: .42, clearcoat: .55, clearcoatRoughness: .25, side: THREE.FrontSide })
+    const film = m => new THREE.MeshPhysicalMaterial({ map: m, roughness: .5, clearcoat: .3, clearcoatRoughness: .35, side: THREE.FrontSide })
     voorMat = film(tex(fc, renderer)); achterMat = film(tex(bc, renderer))
     sealMat = new THREE.MeshPhysicalMaterial({ map: tex(kc, renderer), roughness: .4, clearcoat: .5, transparent: true, alphaTest: .5, side: THREE.DoubleSide })
   }
@@ -244,9 +244,11 @@ async function koekzakje(canvas, onschrift) {
       kruimels.push({ m, v: new THREE.Vector3((Math.random() - .5) * 1.2, -Math.random() * .5, (Math.random() - .3) * 1.1), w: (Math.random() - .5) * 12, s })
     }
   }
-  let toestand = 0, t0 = -9, gestrooid = 0, weg = -1
+  let toestand = 0, t0 = -9, gestrooid = 0, weg = -1, gebruikt = false, zoom = 0
+  const camBasis = cam.position.clone(), kijkBasis = new THREE.Vector3(0, 1.55, 0), camDoel = new THREE.Vector3(), kijkDoel = new THREE.Vector3(), kijk = new THREE.Vector3()
   const st = sleepDraai(canvas, () => {
     const nu = performance.now() / 1000; if (nu - t0 < 1.2) return
+    gebruikt = true; canvas.closest('figure').classList.add('gebruikt')
     toestand = toestand ? 0 : 1; t0 = nu; gestrooid = 0; onschrift(!!toestand); if (!toestand) weg = nu; start()
   })
   const start = lus(canvas, (dt, tijd) => {
@@ -257,8 +259,15 @@ async function koekzakje(canvas, onschrift) {
       else { const q = p - .9; rz = Math.PI + Math.sin(q * 16) * .2 * Math.exp(-q * 1.6); py = .35 + Math.abs(Math.sin(q * 16)) * .08 * Math.exp(-q * 1.6) }
       if (p > .95 && gestrooid < 3 && p > .95 + gestrooid * .35) { strooi(); gestrooid++ }
     } else if (p < 1) { const q = easeOut(Math.min(1, p / .9)); rz = Math.PI * (1 - q); py = .35 * (1 - q) + Math.sin(q * Math.PI) * .3 }
-    zak.rotation.z = rz; zak.position.y = BH / 2 + .14 + py
-    st.nu += (st.doel - st.nu) * .12; zak.rotation.y = st.nu + (stil ? 0 : Math.sin(tijd * .6) * .12); zak.rotation.x = stil ? 0 : Math.sin(tijd * .45) * .03
+    const fase = tijd % 3.6, hup = !gebruikt && !stil && fase < .5 ? Math.sin(fase / .5 * Math.PI) * .12 : 0
+    zak.rotation.z = rz + (hup ? Math.sin(fase / .5 * Math.PI * 2) * .05 : 0); zak.position.y = BH / 2 + .14 + py + hup
+    // na het strooien inzoomen op de omgekeerde tekst
+    const zoomDoel = toestand && p > 2.5 ? 1 : 0; zoom += (zoomDoel - zoom) * Math.min(1, dt * 2.2); const z = zoom * zoom * (3 - 2 * zoom), los = 1 - z
+    st.nu += (st.doel - st.nu) * .12; if (z > .01) st.doel *= .9
+    zak.rotation.y = (st.nu + (stil ? 0 : Math.sin(tijd * .6) * .12)) * los; zak.rotation.x = stil ? 0 : Math.sin(tijd * .45) * .03 * los
+    const tekstY = zak.position.y + BH / 2 - BH * .09
+    camDoel.set(0, tekstY + .25, 4.1); kijkDoel.set(0, tekstY, 0)
+    cam.position.lerpVectors(camBasis, camDoel, z); kijk.lerpVectors(kijkBasis, kijkDoel, z); cam.lookAt(kijk)
     for (const k of kruimels) {
       if (k.rust) continue
       k.v.y -= 9.8 * dt; k.m.position.addScaledVector(k.v, dt); k.m.rotation.x += k.w * dt; k.m.rotation.z += k.w * dt * .7
