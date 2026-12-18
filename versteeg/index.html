@@ -333,13 +333,6 @@ figure{margin:0}figcaption{margin-top:12px;font-size:16px}figcaption b{display:b
 <div><h2>Hoi, ik ben Sjoerd</h2>
 <p class="lead">Ik woon in Castricum en ben marketingmanager bij een familiebedrijf in Heiloo, met webwinkels in Nederland, Duitsland en Frankrijk.</p>
 <p>Marketing is simpel: zorgen dat mensen je kennen, kopen en terugkomen. Alles op deze pagina heb ik zelf gebouwd, met AI.</p></div></div>
-<div class="recept" id="receptvak">
-<div><svg id="kom" viewBox="0 0 400 260" aria-hidden="true"><ellipse cx="200" cy="112" rx="160" ry="30" fill="#00000040"/><ellipse cx="200" cy="118" rx="146" ry="22" fill="#f3dfb8"/><g id="spikkels"></g><path d="M318 22 L250 120" stroke="#c99a5b" stroke-width="12" stroke-linecap="round"/><path d="M40 112 Q46 246 200 250 Q354 246 360 112 Z" fill="var(--paper)"/><path d="M62 170 Q200 205 338 170" fill="none" stroke="var(--accent)" stroke-width="9" stroke-linecap="round"/><path d="M80 200 Q200 226 320 200" fill="none" stroke="var(--highlight)" stroke-width="5" stroke-linecap="round"/><ellipse cx="200" cy="112" rx="160" ry="30" fill="none" stroke="var(--paper)" stroke-width="10"/></svg>
-<p id="rzin">Tik op een ingrediënt en gooi het in de kom.</p></div>
-<div><h3>Het recept van Sjoerd</h3>
-<div id="ingr"></div>
-<div id="etiket"><b>Sjoerd, vers van de plaat</b><span>Pakt aan, bouwt zelf en praat niet moeilijk.</span><div><u>Komt uit</u>Castricum</div><div><u>Baktijd</u>12 jaar werken</div><div><u>Serveren met</u>een kop koffie en iets lekkers</div><button id="rweer">Nog een keer</button></div>
-</div></div>
 <h3 style="margin-top:44px;font-size:clamp(26px,3vw,34px)">Dit kan ik voor jullie doen</h3>
 <div class="kan">
 <div><b>Nieuwe klanten halen</b><p>Ik had een eigen social-mediabedrijf. Ik weet hoe je de buurt bereikt.</p></div>
@@ -498,16 +491,6 @@ const hartSvg='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21l-8-8a
 $('#groepen').innerHTML=groepen.map(([t,s,ic,l])=>`<div class="groep"><div><span class="bol"><svg class="ic" viewBox="0 0 24 24">${ic}</svg></span><div><h3>${t}</h3><span>${s}</span></div></div>${l.map(([a,b])=>`<button aria-pressed="false" data-idee="${a}"><b>${a}</b><small>${b}</small>${hartSvg}</button>`).join('')}</div>`).join('')
 $$('[data-idee]').forEach(b=>b.onclick=()=>{const k=b.dataset.idee;hart.has(k)?hart.delete(k):hart.add(k);b.setAttribute('aria-pressed',hart.has(k));werkBij()})
 
-/* recept */
-const ingr=[['#e0b03c','Marketeer','Marketingmanager bij een familiebedrijf in Heiloo.'],['#5aa0d8','Webshops in 3 landen','Nederland, Duitsland en Frankrijk.'],['#e2574c','Advertenties','Weten wanneer je moet stoppen is net zo belangrijk.'],['#7cc17a','Vaste klanten','Een klant die terugkomt is goud waard.'],['#b48ad8','Bouwt met AI','Deze hele pagina, de webshop en de app.'],['#f08ab0','Golfwinkel Uitgeest','Website aangepast, ruim anderhalf keer zoveel kopers.']]
-let erin=0
-function recept(){erin=0;$('#receptvak').classList.remove('klaar');$('#spikkels').innerHTML='';$('#rzin').textContent='Tik op een ingrediënt en gooi het in de kom.'
- $('#ingr').innerHTML=ingr.map(([k,t],i)=>`<button data-i="${i}" aria-pressed="false" style="--k:${k}"><i></i>${t}</button>`).join('')
- $$('#ingr button').forEach(b=>b.onclick=()=>{if(b.getAttribute('aria-pressed')==='true')return;b.setAttribute('aria-pressed','true');const [k,,z]=ingr[b.dataset.i];erin++;$('#rzin').textContent=z
-  let h='';for(let j=0;j<5;j++){const x=95+Math.random()*210,y=108+Math.random()*20;h+=`<circle class="spik" cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${(4+Math.random()*3).toFixed(1)}" fill="${k}" style="animation-delay:${j*60}ms"/>`}
-  $('#spikkels').insertAdjacentHTML('beforeend',h);const kom=$('#kom');kom.classList.remove('wip');void kom.offsetWidth;setTimeout(()=>kom.classList.add('wip'),350)
-  if(erin===ingr.length)setTimeout(()=>$('#receptvak').classList.add('klaar'),900)})}
-$('#rweer').onclick=recept;recept()
 
 /* slot */
 $('#kiesstijl').innerHTML=stijlen.map(s=>`<button aria-pressed="false">${s.naam}</button>`).join('')
