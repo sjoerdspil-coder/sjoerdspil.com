@@ -1,6 +1,6 @@
 // Realistische 3D-taartdoos en koekzakje (three.js). Teksten en kleuren volgen de gekozen huisstijl.
 import * as THREE from 'three'
-import { RoomEnvironment } from './lib/RoomEnvironment.js'
+import { RoomEnvironment } from './lib/RoomEnvironment.js?v=12181342'
 
 const stil = matchMedia('(prefers-reduced-motion:reduce)').matches
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim()
@@ -262,11 +262,11 @@ async function koekzakje(canvas, onschrift) {
     const fase = tijd % 3.6, hup = !gebruikt && !stil && fase < .5 ? Math.sin(fase / .5 * Math.PI) * .12 : 0
     zak.rotation.z = rz + (hup ? Math.sin(fase / .5 * Math.PI * 2) * .05 : 0); zak.position.y = BH / 2 + .14 + py + hup
     // na het strooien inzoomen op de omgekeerde tekst
-    const zoomDoel = toestand && p > 2.5 ? 1 : 0; zoom += (zoomDoel - zoom) * Math.min(1, dt * 2.2); const z = zoom * zoom * (3 - 2 * zoom), los = 1 - z
+    const zoomDoel = toestand && p > 2.4 ? 1 : 0; zoom += (zoomDoel - zoom) * Math.min(1, dt * 2.6); const z = zoom * zoom * (3 - 2 * zoom), los = 1 - z
     st.nu += (st.doel - st.nu) * .12; if (z > .01) st.doel *= .9
     zak.rotation.y = st.nu * los; zak.rotation.x = 0
     const tekstY = zak.position.y + BH / 2 - BH * .09
-    camDoel.set(0, tekstY + .25, 4.1); kijkDoel.set(0, tekstY, 0)
+    camDoel.set(0, tekstY + .12, 3.0 / Math.min(1.15, Math.max(.75, cam.aspect))); kijkDoel.set(0, tekstY, 0)
     cam.position.lerpVectors(camBasis, camDoel, z); kijk.lerpVectors(kijkBasis, kijkDoel, z); cam.lookAt(kijk)
     for (const k of kruimels) {
       if (k.rust) continue
