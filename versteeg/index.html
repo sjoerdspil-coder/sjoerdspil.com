@@ -97,9 +97,33 @@ figure{margin:0}figcaption{margin-top:12px;font-size:16px}figcaption b{display:b
 .wisknop{position:absolute;top:14px;left:14px;z-index:3;display:flex;padding:4px;border-radius:99px;background:#fffffff0;box-shadow:0 3px 12px #0003}
 .wisknop button{padding:7px 14px;border-radius:99px;font-weight:700;font-size:14px;color:var(--primary)}.wisknop button[aria-pressed=true]{background:var(--primary);color:#fff}
 .klus{display:grid;grid-template-columns:auto 1fr;gap:8px 30px;align-items:center;margin-top:40px;padding-top:30px;border-top:1px solid color-mix(in srgb,var(--paper) 30%,transparent)}.klus h3{color:var(--highlight);font-size:clamp(26px,3vw,36px)}
-.doos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}.doos div{padding:20px 22px;border-radius:6px;background:var(--paper);color:var(--primary);outline:2px dashed color-mix(in srgb,var(--primary) 45%,transparent);outline-offset:-9px;box-shadow:0 6px 16px #0003;transform:rotate(-.6deg)}.doos div:nth-child(2){transform:rotate(.5deg)}.doos small{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin-bottom:6px}.doos b{font:700 22px/1.25 var(--kop),Georgia,serif}
-@media(max-width:720px){.paar,.klus,.doos{grid-template-columns:1fr}.paar{gap:30px}}
 
+@media(max-width:720px){.paar,.klus{grid-template-columns:1fr}.paar{gap:30px}}
+
+.pak{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:26px}
+.pak figure{display:grid;justify-items:center;gap:14px;padding:26px 16px 20px;border-radius:var(--r);background:#ffffff12}
+.pak figcaption{text-align:center;margin:0;font-size:15px;opacity:.9}.pak figcaption b{display:block;font-size:18px;opacity:1}
+.doosje{position:relative;width:260px;height:330px;perspective:900px}
+.doosje .taart{position:absolute;left:30px;right:30px;bottom:52px;height:120px;display:grid;place-items:end center}.doosje .taart img{width:190px;height:120px;object-fit:cover;border-radius:50% 50% 12px 12px/30% 30% 12px 12px}
+.doosje .bak{position:absolute;left:10px;right:10px;bottom:0;height:62px;border-radius:0 0 8px 8px;background:var(--paper);box-shadow:inset 0 -10px 0 color-mix(in srgb,var(--primary) 18%,transparent),0 10px 20px #0004}
+.doosje .deksel{position:absolute;left:0;right:0;top:150px;height:132px;transform-origin:50% 0;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,1.4,.5,1)}
+.doosje.open .deksel{transform:rotateX(155deg)}
+.deksel .buiten,.deksel .binnen{position:absolute;inset:0;border-radius:8px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center;align-content:center;gap:10px;padding:16px;text-align:center}
+.deksel .buiten{background:var(--paper);color:var(--primary);border-top:14px solid var(--primary);box-shadow:0 8px 18px #0003}.deksel .buiten img{width:140px}.deksel .buiten b{font:700 19px/1.15 var(--kop),Georgia,serif}
+.deksel .binnen{background:color-mix(in srgb,var(--paper) 85%,#c8a87a);color:var(--primary);transform:rotateX(180deg)}.deksel .binnen b{font:700 22px/1.2 var(--kop),Georgia,serif;max-width:12ch}
+.zakje{position:relative;width:170px;height:250px;display:grid;place-items:center}
+.zak{position:relative;width:150px;height:220px;border-radius:6px 6px 14px 14px;background:var(--paper);color:var(--primary);display:grid;justify-items:center;align-content:start;gap:8px;padding:34px 12px 0;box-shadow:0 10px 20px #0004;clip-path:polygon(4% 0,96% 0,100% 100%,0 100%);transition:transform .25s}
+.zak .vouw{position:absolute;left:0;right:0;top:0;height:22px;background:var(--primary);background-image:repeating-linear-gradient(90deg,#fff3 0 2px,transparent 2px 10px)}
+.zak img{width:118px;margin-top:6px}.zak b{font:700 16px/1.15 var(--kop),Georgia,serif}
+.zak .onder{position:absolute;left:10px;right:10px;bottom:12px;font:700 13px/1.25 var(--kop),Georgia,serif;transform:rotate(180deg);opacity:.85}
+.zakje.leeg .zak{animation:schud 1.3s ease-in-out forwards}
+@keyframes schud{0%{transform:rotate(0)}25%{transform:rotate(170deg)}35%{transform:rotate(195deg)}45%{transform:rotate(165deg)}55%{transform:rotate(192deg)}65%{transform:rotate(170deg)}100%{transform:rotate(180deg)}}
+.kruimels{position:absolute;left:50%;bottom:8px;width:60px;margin-left:-30px;height:10px;pointer-events:none}
+.kruimels i{position:absolute;top:0;width:7px;height:6px;border-radius:40%;background:#d6a35c;opacity:0}
+.kruimels i:nth-child(odd){width:5px;height:5px;background:#b9823f}
+.zakje.leeg .kruimels i{animation:val2 1s ease-in forwards}
+@keyframes val2{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--dx),300px) rotate(200deg)}}
+@media(max-width:720px){.pak{grid-template-columns:1fr}}
 /* webshop */
 .browser{margin-top:6px;border-radius:calc(var(--r) * .7);overflow:hidden;background:#fff;box-shadow:0 18px 50px #0003;border:1px solid #0001}
 .browser .balk{display:flex;align-items:center;gap:12px;padding:10px 14px;background:#f1eeea;border-bottom:1px solid #0001}
@@ -265,8 +289,11 @@ figure{margin:0}figcaption{margin-top:12px;font-size:16px}figcaption b{display:b
 <figure><div class="wissel" id="autowissel"><img class="oud" src="img/auto_nu.webp" alt="De auto van Versteeg nu" width="1400" height="1050"><img class="nieuw" data-img="auto" alt="De auto in de nieuwe stijl (AI-ontwerp)" width="1400" height="934"><div class="wisknop"><button aria-pressed="false" data-w="nu">Nu</button><button aria-pressed="true" data-w="st">Straks</button></div><em class="tag nu">Nu</em><em class="tag st">Straks · AI-ontwerp</em></div>
 <figcaption><b>De achterkant</b>Wissel met de knop tussen nu en straks.</figcaption></figure>
 </div>
-<div class="klus"><h3>Ook op de doos</h3><p>Dezelfde stijl op taartdozen en koekzakjes, met een tekstje erop gedrukt. Bijvoorbeeld:</p></div>
-<div class="doos"><div><small>Gedrukt op de taartdoos</small><b>“Wat Uitgeest op tafel zet”</b></div><div><small>Binnenkant van het deksel</small><b>“Wie mag het eerste stukje?”</b></div><div><small>Onderop het koekzakje</small><b>“Nog even de kruimels eruit schudden.”</b></div></div>
+<div class="klus"><h3>Ook op de doos</h3><p>Dezelfde stijl op de taartdoos en het koekzakje, met een tekstje op een plek waar je het niet verwacht. Probeer maar.</p></div>
+<div class="pak">
+<figure><button class="doosje" aria-label="Doe de taartdoos open of dicht"><span class="taart"><img src="shop/assets/1-foto.webp" alt=""></span><span class="deksel"><span class="buiten"><img data-img="merk" alt=""><b>Wat Uitgeest op tafel zet</b></span><span class="binnen"><b>Wie mag het eerste stukje?</b></span></span><span class="bak"></span></button><figcaption><b>De taartdoos</b>Tik om hem open te doen</figcaption></figure>
+<figure><button class="zakje" aria-label="Schud het koekzakje leeg"><span class="zak"><span class="vouw"></span><img data-img="merk" alt=""><b>Molen de Kat-koeken</b><span class="onder">Nog even de kruimels eruit schudden.</span></span><span class="kruimels" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button><figcaption><b>Het koekzakje</b>Tik om hem leeg te schudden</figcaption></figure>
+</div>
 </div></section>
 
 <section class="band" id="webshop"><div class="in">
@@ -446,6 +473,10 @@ function zet(n,eerste){
  try{localStorage.versteegStijl=n}catch{}
 }
 
+/* verpakking */
+$('.doosje').onclick=e=>{const d=e.currentTarget;d.classList.toggle('open');d.nextElementSibling.lastChild.textContent=d.classList.contains('open')?'Tik om hem dicht te doen':'Tik om hem open te doen'}
+$$('.kruimels i').forEach((k,i)=>{k.style.left=(i*8)+'px';k.style.setProperty('--dx',((i-3.5)*9)+'px');k.style.animationDelay=(0.35+i*0.07)+'s'})
+$('.zakje').onclick=e=>{const z=e.currentTarget;if(z.classList.contains('leeg')){z.classList.remove('leeg');z.nextElementSibling.lastChild.textContent='Tik om hem leeg te schudden'}else{z.classList.add('leeg');z.nextElementSibling.lastChild.textContent='Tik om hem terug te zetten'}}
 /* schuif */
 $$('[data-schuif]').forEach(el=>{const r=el.querySelector('input');let aan=false
  const z=x=>{const b=el.getBoundingClientRect();const v=Math.max(0,Math.min(100,(x-b.left)/b.width*100));el.style.setProperty('--x',v);r.value=v}
