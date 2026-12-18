@@ -127,11 +127,11 @@ figure{margin:0}figcaption{margin-top:12px;font-size:16px}figcaption b{display:b
 [data-s="2"] #podium::before{--folie:radial-gradient(circle,var(--accent) 0 18px,transparent 19px) 0 0/64px 64px}
 [data-s="3"] #podium::before{--folie:repeating-linear-gradient(90deg,var(--primary) 0 40px,#4a0a0f 40px 80px)}
 [data-s="4"] #podium::before{--folie:radial-gradient(circle,var(--highlight) 0 3px,transparent 4px) 0 0/26px 26px}
-#tel{position:relative;width:318px;height:668px;transform-style:preserve-3d;transform:rotateX(4deg) rotateY(-15deg)}#tel.plat{transform-style:flat}#tel.plat .laag,#tel.plat .achter{display:none}#tel.plat .voor{transform:none}
+#tel{position:relative;width:318px;height:668px;transform:rotateX(4deg) rotateY(-15deg)}#tel.plat .achter{display:none}
 #tel .laag{position:absolute;inset:0;border-radius:54px;background:#3d3a3c;pointer-events:none}
 .voor,.achter{position:absolute;inset:0;border-radius:54px}
-.voor{background:#131112;transform:translateZ(9px);box-shadow:inset 0 0 0 2px #6b6668,inset 0 0 0 4px #1d1a1b,0 30px 60px #0003}
-.achter{pointer-events:none;background:linear-gradient(135deg,color-mix(in srgb,var(--primary) 80%,#fff),var(--primary) 50%);transform:translateZ(-9px) rotateY(180deg);display:grid;place-items:center;visibility:hidden}
+.voor{background:#131112;box-shadow:inset 0 0 0 2px #6b6668,inset 0 0 0 4px #1d1a1b,0 30px 60px #0003,0 0 0 3px #3d3a3c}
+.achter{pointer-events:none;background:linear-gradient(135deg,color-mix(in srgb,var(--primary) 80%,#fff),var(--primary) 50%);transform:scaleX(-1);display:grid;place-items:center;visibility:hidden;z-index:2}
 .achter img{width:170px;padding:18px;border-radius:28px;background:var(--paper);mix-blend-mode:normal}
 .achter::before{content:"";position:absolute;top:26px;left:26px;width:84px;height:84px;border-radius:26px;background:radial-gradient(circle at 28% 28%,#111 0 13px,#555 14px 16px,transparent 17px),radial-gradient(circle at 72% 72%,#111 0 13px,#555 14px 16px,transparent 17px),#0003}
 #tscherm{position:absolute;inset:11px;border-radius:44px;overflow:hidden;background:var(--paper);display:flex;flex-direction:column}
@@ -255,12 +255,12 @@ figure{margin:0}figcaption{margin-top:12px;font-size:16px}figcaption b{display:b
 
 <section class="band donker" id="winkel"><div class="in">
 <p class="deel"><svg viewBox="0 0 24 24"><path d="M3 10l2-6h14l2 6M4 10v10h16V10M9 20v-6h6v6"/></svg>Deel 1: jullie winkel</p>
-<div class="kopstuk"><h2>Zelfde Versteeg, nieuw jasje</h2><p class="lead">Jullie gebak is al goed. Ik wil dat iemand die nog nooit binnen is geweest dat van buitenaf al ziet. Schuif heen en weer tussen nu en straks.</p></div>
+<div class="kopstuk"><h2>Zelfde Versteeg, nieuw jasje</h2><p class="lead">Jullie gebak is goed. Ik wil dat iemand die nog nooit binnen is geweest dat van buitenaf al ziet. Schuif heen en weer tussen nu en straks.</p></div>
 <figure><div class="schuif" data-schuif><img src="img/gevel_nu.webp" alt="De winkel van Versteeg nu" width="1519" height="1036"><img class="na" data-img="gevel" alt="De winkel van Versteeg in de nieuwe stijl (AI-ontwerp)" width="1519" height="1036"><span class="lijn"></span><em class="tag nu">Nu</em><em class="tag st">Straks · AI-ontwerp</em><input type="range" min="0" max="100" value="50" aria-label="Schuif tussen nu en straks"></div>
 <figcaption><b>Aan de Prinses Beatrixlaan</b>Een nieuw bord, stickers op de ruit en een stoepbord in dezelfde stijl. De viswinkel en de buren blijven gewoon zoals ze zijn.</figcaption></figure>
 <div class="paar">
 <figure><div class="schuif" data-schuif><img src="img/gevel_nu.webp" alt="De winkel en auto nu" width="1519" height="1036"><img class="na" data-img="gevelauto" alt="Winkel en auto in de nieuwe stijl (AI-ontwerp)" width="1519" height="1036"><span class="lijn"></span><em class="tag nu">Nu</em><em class="tag st">Straks · AI</em><input type="range" min="0" max="100" value="50" aria-label="Schuif tussen nu en straks"></div>
-<figcaption><b>Met de auto ervoor</b>De bezorgauto rijdt door het hele dorp. Dat is reclame die toch al rondrijdt.</figcaption></figure>
+<figcaption><b>Met de auto ervoor</b>Jullie auto rijdt toch al door het dorp. Zo is hij meteen reclame.</figcaption></figure>
 <figure><div class="wissel" id="autowissel"><img class="oud" src="img/auto_nu.webp" alt="De auto van Versteeg nu" width="1400" height="1050"><img class="nieuw" data-img="auto" alt="De auto in de nieuwe stijl (AI-ontwerp)" width="1400" height="934"><div class="wisknop"><button aria-pressed="false" data-w="nu">Nu</button><button aria-pressed="true" data-w="st">Straks</button></div><em class="tag nu">Nu</em><em class="tag st">Straks · AI-ontwerp</em></div>
 <figcaption><b>De achterkant</b>Een andere hoek dan de foto van nu, daarom een knop in plaats van een schuif.</figcaption></figure>
 </div>
@@ -279,7 +279,7 @@ figure{margin:0}figcaption{margin-top:12px;font-size:16px}figcaption b{display:b
 
 <section class="band licht" id="app"><div class="in appvak">
 <div class="appkop"><p class="deel"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Deel 3: jullie eigen spaarapp</p>
-<h2>Een spaarpas in de app, gescand aan de toonbank</h2><p class="lead">Klanten sparen bij elke aankoop. Per € 10 een punt, dat is € 0,25 korting. Per € 50 kiezen ze een gratis molenkoek. Afrekenen gaat gewoon via jullie eigen kassa. Daarna maak je met een telefoon een foto van de bon en scan je de pas. Meer niet.</p>
+<h2>Een spaarpas in de app, gescand aan de toonbank</h2><p class="lead">Klanten sparen bij elke aankoop. Per € 10 een punt, dat is € 0,25 korting. Per € 50 krijgen ze een gratis molenkoek. Afrekenen gaat gewoon via jullie eigen kassa. Daarna maak je met een telefoon een foto van de bon en scan je de pas. Meer niet.</p>
 <div class="schakel rolkeus" role="tablist" aria-label="Kies wat de telefoon laat zien"><button role="tab" aria-selected="true" aria-pressed="true" data-k="app">Klant</button><button role="tab" aria-selected="false" aria-pressed="false" data-k="kassa">Medewerker</button></div></div>
 <ol id="uitleg"></ol>
 <div class="telvak"><div id="podium" tabindex="0" aria-label="Telefoon met de demo. Draai met de pijltjes links en rechts."><div id="tel">
@@ -296,8 +296,8 @@ figure{margin:0}figcaption{margin-top:12px;font-size:16px}figcaption b{display:b
 <div class="reis">
 <div><em>Dinsdag</em><b>Ze ziet hoe de koek gemaakt wordt</b><p>Sander laat zien hoe een molenkoek ontstaat, van deeg tot bakplaat. Femke ziet het 's avonds op Instagram.</p><button data-naar="film">Bekijk het draaiboek</button></div>
 <div><em>Woensdag</em><b>Ze laat een zakje klaarleggen</b><p>In de app reserveert ze een zakje molenkoeken voor zaterdag.</p><button data-naar="app" data-app="product-1">Open de molenkoek</button></div>
-<div><em>Zaterdag</em><b>Ze haalt het op</b><p>Valentina maakt een foto van de bon en scant de pas. Klaar.</p><button data-naar="app" data-kassa>Probeer het scannen</button></div>
-<div><em>Daarna</em><b>Ze spaart</b><p>Met € 12,50 erbij heeft ze 10 punten en een tweede gratis molenkoek.</p><button data-naar="app" data-app="pas">Bekijk de pas</button></div>
+<div><em>Zaterdag</em><b>Ze haalt het op</b><p>Ze rekent af zoals altijd. Daarna maakt Valentina een foto van de bon en scant ze de pas.</p><button data-naar="app" data-kassa>Probeer het scannen</button></div>
+<div><em>Daarna</em><b>Ze komt vaker</b><p>Na een paar keer staat ze op € 87,50. Met een bon van € 12,50 erbij heeft ze 10 punten en haar tweede gratis molenkoek.</p><button data-naar="app" data-app="pas">Bekijk de pas</button></div>
 <div><em>Weken later</em><b>Ze bestelt een taart</b><p>Slagroomtaart voor acht, met een naam erop. Volgend jaar krijgt ze een seintje.</p><button data-naar="webshop">Bestel een taart</button></div>
 </div>
 <div class="taartvak">
@@ -313,10 +313,10 @@ figure{margin:0}figcaption{margin-top:12px;font-size:16px}figcaption b{display:b
 <p class="deel"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>Deel 5: filmpjes</p>
 <div class="kopstuk"><h2>Sander bakt, ik vraag door</h2><p class="lead">Korte filmpjes laten zien hoeveel vakwerk erin zit. Ik kom met de camera als het jullie uitkomt, stel een vraag en jullie werken gewoon door. Jullie bepalen wat er online komt.</p></div>
 <div class="film">
-<div><div id="scherm"><img data-prod="1" alt="Molen de Kat-koeken"><span class="tijd" id="stijd">0–3 sec</span><span class="ondt">Aflevering 1</span><div class="bal" id="sbal"></div><div class="stap" id="sstap"></div></div>
+<div><div id="scherm"><img data-prod="1" alt="Molen de Kat-koeken"><span class="tijd" id="stijd">0–5 sec</span><span class="ondt">Aflevering 1</span><div class="bal" id="sbal"></div><div class="stap" id="sstap"></div></div>
 <p class="wat" style="color:var(--primary)">Zo zou aflevering 1 lopen. Een draaiboek, nog geen echte opname.</p></div>
 <div>
-<div class="blok"><h3>Drie vaste momenten per week</h3><p>Steeds hetzelfde ritme, zodat mensen het herkennen.</p>
+<div class="blok"><h3>Drie vaste momenten per week</h3><p>Ik film twee keer per maand. Daar maak ik elke week drie berichten van, steeds op dezelfde dag, zodat mensen het herkennen.</p>
 <div class="serie"><div><small>Dinsdag</small><b>Aan de werkbank</b><p>Het filmpje begint midden in het werk: deeg kneden, uitsteken, de oven in. Eén vakvraag, één persoonlijke.</p></div><div><small>Donderdag</small><b>De smaak van de week</b><p>Een mooie foto van de doorsnede, de prijs en wanneer je hem kunt ophalen.</p></div><div><small>Vrijdag</small><b>Voor wie is die doos?</b><p>Valentina laat in tien seconden zien wat ze inpakt voor opa, een nieuwe buur of kantoor.</p></div></div></div>
 <div class="blok"><h3>Vier weken, vier producten</h3><p>We beginnen met wat jullie al maken. Eerst vraag ik hoeveel jullie kunnen bakken.</p>
 <div class="weken"><div><img data-prod="1" alt=""><div><small>Week 1</small><b>Molen de Kat-koeken</b><p>Zo wordt hij gemaakt.</p></div></div><div><img data-prod="0" alt=""><div><small>Week 2</small><b>Uitgeester kruidcake</b><p>Een stukje Uitgeest om mee te nemen.</p></div></div><div><img data-prod="2" alt=""><div><small>Week 3</small><b>Wienercafé</b><p>Uitgelegd voor wie hem nooit proefde.</p></div></div><div><img data-prod="3" alt=""><div><small>Week 4</small><b>Uitgeest kiest</b><p>Klanten stemmen op de volgende.</p></div></div></div></div>
@@ -336,12 +336,12 @@ figure{margin:0}figcaption{margin-top:12px;font-size:16px}figcaption b{display:b
 <div class="rekensom"><div><b>€ 70</b><span>advertenties in Uitgeest, 7 dagen</span></div><div><b>€ 3,50</b><span>wat een extra bon na kosten oplevert (voorbeeld)</span></div><div><b>20</b><span>extra bonnen nodig om quitte te spelen</span></div></div>
 <p>Is iets uitverkocht of loopt het afhalen vast? Dan stoppen we direct. Op tijd stoppen is net zo veel waard als opschalen.</p>
 </div></details>
-<details><summary>Elke week de cijfers, zonder extra werk voor jullie</summary><div class="inh">
+<details><summary>Elke week de cijfers, met zo min mogelijk werk voor jullie</summary><div class="inh">
 <p>Jullie geven me een export uit de kassa, de inkoop en de uren. Ik maak er elke week een kort overzicht van: omzet, aantal bonnen, gemiddelde bon, inkoop, verpakking, personeel, advertenties, wat weggegooid werd en wat er overblijft. Schattingen zet ik er apart bij.</p>
 </div></details>
 <details><summary>In welke volgorde</summary><div class="inh"><div class="fasen">
-<div><b>Dag 1 tot 30</b>Kennismaken, cijfers op een rij, wat jullie kunnen bakken, vier weekproducten.</div>
-<div><b>Dag 31 tot 60</b>Een tweede proef, reserveren en eerlijke reviews vragen.</div>
+<div><b>Dag 1 tot 30</b>Kennismaken, cijfers op een rij, wat jullie kunnen bakken, vier weekproducten om te laten klaarleggen.</div>
+<div><b>Dag 31 tot 60</b>Een tweede proef en eerlijke reviews vragen.</div>
 <div><b>Dag 61 tot 90</b>Samen kiezen: de app aan jullie kassa koppelen, meer budget of de nieuwe gevel. Op basis van wat het oplevert.</div></div>
 <p class="klein">Dit is een voorstel. Er ligt nog niets vast, ook geen kosten.</p></div></details>
 </div>
@@ -372,7 +372,7 @@ figure{margin:0}figcaption{margin-top:12px;font-size:16px}figcaption b{display:b
 <section class="band" id="koffie"><div class="in">
 <div class="slot"><div>
 <p class="deel"><svg viewBox="0 0 24 24"><path d="M4 9h13v5a6 6 0 01-6 6h-1a6 6 0 01-6-6zM17 11h2a2 2 0 010 4h-2M8 3v3M12 3v3"/></svg>Tot slot</p>
-<h2>Zin in koffie? Dan neem ik iets lekkers mee. Of jullie.</h2>
+<h2>Zin in koffie? Het gebak laat ik aan jullie over.</h2>
 <p class="lead">Wat je hier ziet is een eerste idee. Zo zou het kunnen, maar het hoeft niet precies zo. Eerst wil ik jullie verhaal horen.</p>
 <h3>We drinken gewoon koffie</h3><p>Op een rustig moment, niet in de drukte. Hoe zijn jullie hier begonnen? Wat wilden jullie bij de overname absoluut houden?</p>
 <h3>Jullie vertellen, ik luister</h3><p>Wat vinden jullie mooi, wat juist niet, en hoeveel kunnen jullie eigenlijk extra bakken? Over prijs en samenwerking praten we later.</p>
@@ -469,7 +469,6 @@ function toon(r){rol=r;$('#appframe').hidden=r!=='app';$('#kassaplek').hidden=r!
 function toonDuo(r,draaien=true){$$('.rolkeus button').forEach(b=>{const on=b.dataset.k===r;b.setAttribute('aria-selected',on);b.setAttribute('aria-pressed',on)});if(r===rol)return;if(!draaien||stil){toon(r);return}ruil=()=>toon(r);basis+=360;vast=1;start()}
 $$('.rolkeus button').forEach(b=>b.onclick=()=>toonDuo(b.dataset.k))
 const tel=$('#tel'),pod=$('#podium'),stil=matchMedia('(prefers-reduced-motion:reduce)').matches
-for(const i of[-8,-3,2,7])tel.insertAdjacentHTML('afterbegin',`<div class="laag" style="transform:translateZ(${i}px)"></div>`)
 let ry=-15,rx=4,basis=0,sleep=null,vast=0,bezig=0,over=0,ruil=null,zicht=0,mx=0,my=0,klikweg=0
 pod.addEventListener('pointerdown',e=>{sleep={x:e.clientX,y:e.clientY,r:ry,aan:0,id:e.pointerId}})
 addEventListener('pointermove',e=>{if(sleep&&e.pointerId===sleep.id){const dx=e.clientX-sleep.x,dy=e.clientY-sleep.y;if(!sleep.aan&&Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)){sleep.aan=1;vast=0;pod.classList.add('sleep');try{pod.setPointerCapture(e.pointerId)}catch{}}if(sleep.aan){ry=Math.max(basis-80,Math.min(basis+80,sleep.r+dx*.45));rx+=(Math.max(-16,Math.min(16,-dy*.12))-rx)*.3;start()}}})
@@ -484,7 +483,7 @@ const achter=$('.achter'),voor=$('.voor')
 function draai(){if(!zicht||document.hidden){bezig=0;return}
  let rust=!sleep?.aan;if(rust){const dy=vast?0:over?mx*24:-15,dx=vast?0:over?-my*10:4,a=basis+dy-ry,b=dx-rx;rust=Math.abs(a)<.15&&Math.abs(b)<.15;ry=rust?basis+dy:ry+a*(Math.abs(a)>80?.08:.12);rx=rust?dx:rx+b*.1}
  if(ruil&&basis-ry<185){ruil();ruil=null}
- const z=Math.cos(ry*Math.PI/180)>0;achter.style.visibility=z?'hidden':'visible';voor.style.visibility=z?'visible':'hidden'
+ const z=Math.cos(ry*Math.PI/180)>0;achter.style.visibility=z?'hidden':'visible'
  const plat=rust&&vast&&!ruil;tel.classList.toggle('plat',plat);if(rust&&!ruil){ry-=basis;basis=0}
  tel.style.transform=plat?'none':`rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`
  if(rust||sleep?.aan)bezig=0;else requestAnimationFrame(draai)}
@@ -512,7 +511,7 @@ function telPunten(){const n=$$('#punten .punt:not(.weg)').length;$('#taarttelle
 $('#taartnog').onclick=taart;taart()
 
 /* film draaiboek */
-const scenes=[['0–5 sec','Sanders handen in het deeg. Ik vraag: “Wat gaat erin?”'],['5–15 sec','Het deeg wordt uitgerold en de molen erin gestoken. “Waar let jij op?”'],['15–28 sec','De bakplaat gaat de oven in en komt er goudbruin uit. “Wanneer weet je dat hij goed is?”'],['28–40 sec','Valentina pakt een zakje in. “Molen de Kat-koeken. Laat een zakje klaarleggen.”']]
+const scenes=[['0–5 sec','Sanders handen in het deeg. Ik vraag: “Wat doe jij als eerste?”'],['5–15 sec','Het deeg wordt uitgerold en de molen erin gestoken. “Waar let jij op?”'],['15–28 sec','De bakplaat gaat de oven in en komt er goudbruin uit. “Wanneer weet je dat hij goed is?”'],['28–40 sec','Valentina pakt een zakje in. “Molen de Kat-koeken. Laat een zakje klaarleggen.”']]
 let si=0;$('#sstap').innerHTML=scenes.map(()=>'<i></i>').join('')
 function scene(){const [t,x]=scenes[si];$('#stijd').textContent=t;$('#sbal').textContent=x;$$('#sstap i').forEach((e,i)=>e.classList.toggle('aan',i<=si));$('#scherm').classList.toggle('zoom',si%2===1);si=(si+1)%scenes.length}
 scene();setInterval(scene,4200)

@@ -1,9 +1,9 @@
 const $=q=>document.querySelector(q), euro=n=>(n/100).toLocaleString('nl-NL',{style:'currency',currency:'EUR'}),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 const asset=n=>typeof assets==='undefined'?'assets/'+n:assets[n],img=(n,t=s.theme)=>asset(t+'-'+n+'.webp'),pic=i=>img(products[i][2],products[i][5]||s.theme)
-const fresh=()=>({theme:3,name:'Sjoerd',points:8,total:8750,gifts:1,fav:[],cart:[],orders:[],events:[]})
+const fresh=()=>({theme:3,name:'Femke',points:8,total:8750,gifts:1,fav:[],cart:[],orders:[],events:[]})
 let s=fresh(),filter='Alles',use=false,gift=false,timer,slot=0
-try{s=JSON.parse(localStorage.versteegClub1)||s}catch{}
-function save(){try{localStorage.versteegClub1=JSON.stringify(s)}catch{}}
+try{s=JSON.parse(localStorage.versteegClub2)||s}catch{}
+function save(){try{localStorage.versteegClub2=JSON.stringify(s)}catch{}}
 const paths={start:'M3 10L12 3 21 10V21H15V14H9V21H3Z',shop:'M4 8H20L21 21H3ZM8 10V6A4 4 0 0 1 16 6V10',pas:'M2 5H22V19H2ZM2 10H22M6 15H10',orders:'M5 3L8 5 12 3 16 5 19 3V21L16 19 12 21 8 19 5 21ZM9 10H15M9 14H13',profiel:'M16 7A4 4 0 1 1 8 7A4 4 0 1 1 16 7M4 21C4 11 20 11 20 21',heart:'M12 21L3 12C-2 5 7 0 12 7C17 0 26 5 21 12Z',gift:'M4 12V21H20V12M2 8H22V12H2ZM12 8V21M12 8Q3 8 6 3Q10 0 12 8Q14 0 18 3Q21 8 12 8',arrow:'M3 12H21M14 5L21 12 14 19',plus:'M4 12H20M12 4V20',style:'M12 2A10 10 0 1 0 12 22Q16 22 14 18Q12 15 18 15Q23 15 22 10Q20 2 12 2ZM7 9h1M12 6h1M17 9h1M6 14h1'}
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>'
 const link=(id,label,cls='btn')=>`<a href="#${id}" class="${cls}">${label} ${icon('arrow')}</a>`,btn=(label,fn,cls='btn')=>`<button class="${cls}" onclick="${fn}">${label}</button>`
