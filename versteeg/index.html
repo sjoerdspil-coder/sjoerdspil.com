@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="nl" data-s="3">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Versteeg, wat Uitgeest op tafel zet</title>
+<meta name="claude:search" content="Interactief voorstel voor een banketbakkerij. Kies uit vier huisstijlen en de hele pagina, gevel, auto, webshop, klantenapp en kassa kleuren mee. Met een schuif tussen nu en straks, een werkende demowebshop, een spaarpas-app, een taart om op te eten en ideeën om aan te tikken voor een WhatsApp-bericht.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Een idee voor jullie bakkerij, van Sjoerd uit Castricum.">
+<meta property="og:title" content="Versteeg, wat Uitgeest op tafel zet">
+<meta property="og:description" content="Een idee voor jullie bakkerij, van Sjoerd uit Castricum.">
+<meta property="og:image" content="https://sjoerdspil.com/versteeg/voorbeeld.jpg">
+<meta property="og:url" content="https://sjoerdspil.com/versteeg/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/Fraunces_700Bold.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:F;font-weight:700;font-display:swap;src:url(fonts/Fraunces_700Bold.ttf)}
+@font-face{font-family:DM;font-weight:400;font-display:swap;src:url(fonts/DMSans_400Regular.ttf)}
+@font-face{font-family:DM;font-weight:700;font-display:swap;src:url(fonts/DMSans_700Bold.ttf)}
+:root{color-scheme:light;--rail:250px;--r:22px;--kop:F;--ink:#231a17}
+[data-s="1"]{--primary:#032575;--accent:#cf1018;--paper:#fdf6e9;--highlight:#ffd97a;--soft:#e9eefb;--r:24px}
+[data-s="2"]{--primary:#56200d;--accent:#c92217;--paper:#fde5d4;--highlight:#ffc7a6;--soft:#fff3ea;--r:28px;--kop:DM}
+[data-s="3"]{--primary:#600e13;--accent:#b52632;--paper:#fdf1da;--highlight:#f2d6a2;--soft:#fff8ec;--r:8px}
+[data-s="4"]{--primary:#073621;--accent:#9a7128;--paper:#f8e9d3;--highlight:#e9cf8c;--soft:#fbf4e6;--r:16px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:12px;overflow-x:clip;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 DM,system-ui,sans-serif;overflow-x:clip;transition:background .4s}
+h1,h2,h3,h4,p{margin:0}h2,h3,h4{font-family:var(--kop),Georgia,serif;font-weight:700;line-height:1.08;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:clamp(32px,4.4vw,52px)}h3{font-size:23px}p{max-width:62ch;text-wrap:pretty}img{display:block;max-width:100%}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:inherit}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+main{margin-left:var(--rail);overflow-x:clip}
+.band{padding:clamp(48px,6vw,92px) clamp(18px,5vw,76px)}.in{max-width:1120px;margin:auto}
+.donker{background:var(--primary);color:var(--paper)}.licht{background:var(--highlight);color:var(--primary)}.wit{background:var(--soft)}
+.lead{font-size:clamp(18px,1.6vw,21px);margin-top:16px}.klein{font-size:14px;opacity:.82}
+.deel{display:inline-flex;align-items:center;gap:9px;margin-bottom:18px;padding:7px 18px 7px 12px;border-radius:99px;background:var(--highlight);color:var(--primary);font-weight:700;font-size:16px}
+.licht .deel{background:var(--primary);color:var(--paper)}.deel svg,.ic{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.kopstuk{display:grid;grid-template-columns:1.1fr 1fr;gap:18px 56px;align-items:end;margin-bottom:36px}.kopstuk .lead{margin:0}
+.ai{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--accent);color:#fff;vertical-align:middle;letter-spacing:.02em}
+.knop{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:10px 22px;border-radius:99px;background:var(--primary);color:var(--paper);font-weight:700;text-decoration:none;transition:transform .2s}.knop:hover{transform:translateY(-2px)}
+.donker .knop{background:var(--highlight);color:var(--primary)}.knop.licht2{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+@media(max-width:900px){main{margin:0 0 86px}}
+@media(max-width:720px){.kopstuk{grid-template-columns:1fr;margin-bottom:26px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* rail */
+#rail{position:fixed;z-index:30;inset:0 auto 0 0;width:var(--rail);background:#fff;padding:22px 16px;display:flex;flex-direction:column;gap:10px;overflow:auto;box-shadow:1px 0 0 #0001,8px 0 30px #0000000a}
+#rail>b{font-size:15px;padding:0 4px}
+#stijlen{display:grid;gap:10px}
+#stijlen button{display:grid;gap:8px;padding:12px 12px 9px;border-radius:16px;background:var(--p);text-align:left;box-shadow:inset 0 0 0 1px #0000000f;transition:transform .25s,box-shadow .25s}
+#stijlen button:hover{transform:translateX(4px)}#stijlen button[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--c)}
+#stijlen img{height:clamp(34px,5.6vh,48px);width:100%;object-fit:contain;object-position:left;mix-blend-mode:darken}
+#stijlen span{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700;color:var(--c)}
+#stijlen i{display:flex}#stijlen i u{width:14px;height:14px;border-radius:50%;margin-left:-4px;border:2px solid var(--p)}
+#rail nav{margin-top:auto;display:grid}#rail nav a{text-decoration:none;padding:6px 4px;font-size:15px;font-weight:700;color:var(--primary)}#rail nav a:hover{text-decoration:underline}
+#rail .knop{margin-top:6px;min-height:44px;font-size:15px}
+@media(max-height:760px){#rail{gap:6px;padding-block:12px}#stijlen{gap:6px}#stijlen button{padding:8px 10px 6px;gap:4px}#rail nav a{padding:3px 4px}}
+@media(max-width:900px){
+#rail{inset:auto 0 0 0;width:auto;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -1px 0 #0001,0 -8px 30px #0002;overflow:visible}
+#rail>b,#rail nav,#rail>.knop{display:none}
+#stijlen{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#stijlen button,#stijlen button:hover{padding:6px 3px 5px;gap:2px;border-radius:13px;transform:none;justify-items:center}
+#stijlen button[aria-pressed=true]{transform:translateY(-7px);box-shadow:inset 0 0 0 3px var(--c),0 6px 14px #0003}
+#stijlen img{height:30px;object-position:center}#stijlen span{font-size:12px;justify-content:center;white-space:nowrap}#stijlen i{display:none}}
+
+/* top */
+#top{padding:clamp(28px,5vw,60px) clamp(18px,5vw,76px) 34px;text-align:center}
+#top .van{font-weight:700;color:var(--primary)}
+#groot{width:min(430px,80%);height:auto;margin:clamp(10px,2vw,22px) auto 6px;mix-blend-mode:darken}
+#zin{font:700 clamp(23px,2.7vw,34px)/1.2 var(--kop),Georgia,serif;color:var(--primary);max-width:26ch;margin:auto}
+#top .hint{margin:14px auto 0;font-size:16px}#top .voor{font-size:19px;margin:18px auto 0;max-width:52ch}
+#kort{margin-top:26px}#kort p{font-weight:700;margin:0 auto 10px}#kort div{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+#kort a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px 8px 12px;border-radius:99px;background:var(--highlight);color:var(--primary);font-weight:700;font-size:16px;text-decoration:none;transition:transform .2s}#kort a:hover{transform:translateY(-2px)}
+.mob{display:none}@media(max-width:900px){.mob{display:inline}.desk{display:none}}
+.folie{height:clamp(56px,7vw,84px);background:var(--folie);background-color:var(--primary)}
+[data-s="1"] .folie{--folie:repeating-conic-gradient(var(--primary) 0 25%,#fff 0 50%) 0 0/28px 28px}
+[data-s="2"] .folie{--folie:radial-gradient(circle at 50% 0,var(--paper) 0 27px,transparent 28px) 0 0/62px 100% repeat-x,linear-gradient(var(--accent),var(--accent))}
+[data-s="3"] .folie{--folie:linear-gradient(transparent 46%,var(--accent) 46% 54%,transparent 54%),repeating-linear-gradient(90deg,var(--primary) 0 40px,#4a0a0f 40px 80px)}
+[data-s="4"] .folie{--folie:radial-gradient(circle at 50% 0,var(--paper) 0 16px,var(--highlight) 17px 21px,transparent 22px) 0 0/44px 100% repeat-x}
+
+/* winkel */
+.schuif{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:1519/1036;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none;box-shadow:0 10px 28px #0004;--x:50}
+.schuif img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.schuif .na{clip-path:inset(0 0 0 calc(var(--x)*1%))}
+.schuif .lijn{position:absolute;top:0;bottom:0;left:calc(var(--x)*1%);width:4px;margin-left:-2px;background:#fff;pointer-events:none}
+.schuif .lijn::after{content:"‹ ›";position:absolute;top:50%;left:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:#fff;color:var(--primary);display:grid;place-items:center;font:700 22px/1 DM;letter-spacing:4px;box-shadow:0 4px 16px #0006}
+.tag{position:absolute;bottom:14px;font-style:normal;font-weight:700;font-size:14px;padding:5px 12px;border-radius:99px;background:#fff;color:var(--primary);pointer-events:none;z-index:2}
+.tag.nu{left:14px;background:#211b1bd9;color:#fff}.tag.st{right:14px}
+.schuif input{position:absolute;opacity:0;inset:auto 0 0 0;height:1px;pointer-events:none}.schuif:has(input:focus-visible){outline:3px solid var(--highlight);outline-offset:4px}
+figure{margin:0}figcaption{margin-top:12px;font-size:16px}figcaption b{display:block;font-size:19px}
+.paar{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.4vw,30px);margin-top:34px}
+.wissel{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:1519/1036;box-shadow:0 10px 28px #0004;background:#000}
+.wissel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s}.wissel .oud{opacity:0}.wissel.nu .oud{opacity:1}.wissel.nu .nieuw{opacity:0}
+.wissel .tag.st{display:block}.wissel.nu .tag.st{display:none}.wissel .tag.nu{display:none}.wissel.nu .tag.nu{display:block}
+.wisknop{position:absolute;top:14px;left:14px;z-index:3;display:flex;padding:4px;border-radius:99px;background:#fffffff0;box-shadow:0 3px 12px #0003}
+.wisknop button{padding:7px 14px;border-radius:99px;font-weight:700;font-size:14px;color:var(--primary)}.wisknop button[aria-pressed=true]{background:var(--primary);color:#fff}
+.klus{display:grid;grid-template-columns:auto 1fr;gap:8px 30px;align-items:center;margin-top:40px;padding-top:30px;border-top:1px solid color-mix(in srgb,var(--paper) 30%,transparent)}.klus h3{color:var(--highlight);font-size:clamp(26px,3vw,36px)}
+.doos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}.doos div{padding:18px 20px;border-radius:var(--r);background:#ffffff14}.doos small{display:block;font-size:13px;opacity:.75;margin-bottom:4px}.doos b{font:700 20px/1.25 var(--kop),Georgia,serif}
+@media(max-width:720px){.paar,.klus,.doos{grid-template-columns:1fr}.paar{gap:30px}}
+
+/* webshop */
+.browser{margin-top:6px;border-radius:calc(var(--r) * .7);overflow:hidden;background:#fff;box-shadow:0 18px 50px #0003;border:1px solid #0001}
+.browser .balk{display:flex;align-items:center;gap:12px;padding:10px 14px;background:#f1eeea;border-bottom:1px solid #0001}
+.browser .balk i{width:11px;height:11px;border-radius:50%;background:#d8d2cc;flex:none}.browser .balk span{flex:1;padding:5px 12px;border-radius:99px;background:#fff;font-size:13px;color:#6b625c;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.schakel{display:flex;padding:4px;border-radius:99px;background:var(--soft);box-shadow:inset 0 0 0 1px #0000000d}
+.schakel button{padding:8px 16px;border-radius:99px;font-weight:700;font-size:15px;color:var(--primary);white-space:nowrap}.schakel button[aria-pressed=true]{background:var(--primary);color:var(--paper)}
+#shopvak{position:relative;height:min(78vh,760px);display:flex;justify-content:center;background:#f6f3ef;transition:padding .3s}
+#shopvak iframe{width:100%;height:100%;border:0;background:#fff;transition:width .35s,border-radius .35s,box-shadow .35s}
+#shopvak.tel{padding:22px 0}#shopvak.tel iframe{width:390px;max-width:100%;border-radius:34px;box-shadow:0 0 0 10px #1d1b1b,0 18px 40px #0005}
+.doen{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px;counter-reset:d}
+.doen div{position:relative;padding:18px 20px 18px 58px;border-radius:var(--r);background:var(--soft);counter-increment:d}.doen div::before{content:counter(d);position:absolute;left:16px;top:16px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--primary);color:var(--paper);font-weight:700;font-size:15px}
+.doen b{display:block;color:var(--primary)}
+@media(max-width:900px){.doen{grid-template-columns:1fr}#shopvak{height:640px}}
+
+/* app + kassa */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,60px);align-items:start}
+.tel{--w:330px}
+.toestel{position:relative;width:min(var(--w),100%);margin:auto;aspect-ratio:9/18.6;border-radius:46px;background:#1d1b1b;padding:11px;box-shadow:0 24px 50px #0004}
+.toestel::before{content:"";position:absolute;top:19px;left:50%;width:92px;height:24px;margin-left:-46px;border-radius:20px;background:#1d1b1b;z-index:2}
+.toestel iframe,.toestel .dicht{width:100%;height:100%;border:0;border-radius:36px;background:#fff;display:block}
+.toestel .dicht{display:grid;place-items:center;align-content:center;gap:14px;padding:30px;text-align:center;background:var(--paper);color:var(--primary)}
+.toestel .dicht img{width:72%;mix-blend-mode:darken}.toestel .dicht p{font-size:15px}
+.zij h3{margin-bottom:6px;color:var(--primary)}.zij .doen{grid-template-columns:1fr;margin-top:14px}.zij .doen div{background:#ffffffa8}
+.regel{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.regel span{padding:6px 12px;border-radius:99px;background:#ffffffa8;font-size:14px;font-weight:700}
+.wat{text-align:center;margin-top:14px;font-size:15px;font-weight:700}
+.duokeuze{display:none;justify-content:center;margin-bottom:22px}
+@media(max-width:900px){.duo{grid-template-columns:1fr}.duokeuze{display:flex}.duo[data-k=app] .kassa,.duo[data-k=kassa] .app{display:none}}
+
+/* klant */
+.reis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:8px;position:relative}
+.reis>div{position:relative;padding:20px 18px 18px;border-radius:var(--r);background:#ffffff14;display:flex;flex-direction:column;gap:8px}
+.reis em{font-style:normal;font-size:13px;font-weight:700;color:var(--highlight);letter-spacing:.04em;text-transform:uppercase}
+.reis b{font:700 20px/1.2 var(--kop),Georgia,serif}.reis p{font-size:15px;opacity:.9}
+.reis button{margin-top:auto;align-self:start;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:4px;color:var(--highlight);padding:6px 0}
+.taartvak{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(24px,5vw,64px);align-items:center;margin-top:54px;padding:clamp(22px,3vw,40px);border-radius:calc(var(--r) + 6px);background:var(--paper);color:var(--ink)}
+.taartvak h3{font-size:clamp(26px,3vw,34px);color:var(--primary)}.taartvak p{margin-top:10px}
+#bord{position:relative;width:min(400px,100%);aspect-ratio:1;margin:auto}
+#bord svg{width:100%;height:100%;display:block}
+#bord .punt{cursor:pointer;transition:transform .35s,opacity .35s;transform-origin:200px 200px}
+#bord .punt:hover{filter:brightness(1.06)}#bord .punt:focus{outline:none}#bord .punt:focus-visible path:first-child{stroke:var(--accent);stroke-width:4}#bord .punt.weg{opacity:0;transform:scale(1.5);pointer-events:none}
+#bord .boodschap{position:absolute;inset:17%;display:grid;place-items:center;align-content:center;gap:8px;text-align:center;font:700 clamp(13px,1.4vw,16px)/1.3 var(--kop),Georgia,serif;color:var(--primary);opacity:0;transition:opacity .6s .2s;pointer-events:none}
+#bord.op .boodschap{opacity:1;pointer-events:auto}
+#bord .boodschap small{font:700 12px/1.3 DM,sans-serif;color:var(--ink)}
+#bord .qr{width:46px;height:46px;background:conic-gradient(from 90deg,#000 25%,#fff 0 50%,#000 0 75%,#fff 0) 0 0/11.5px 11.5px;border:4px solid #fff;outline:2px solid #000}
+#taartteller{font-weight:700;color:var(--primary);margin-top:16px}#taartnog{margin-top:8px;font-size:15px;text-decoration:underline;text-underline-offset:4px;font-weight:700;color:var(--primary)}
+@media(max-width:1000px){.reis{grid-template-columns:1fr 1fr}.reis>div:last-child{grid-column:1/-1}}
+@media(max-width:720px){.reis,.taartvak{grid-template-columns:1fr}}
+
+/* video */
+.film{display:grid;grid-template-columns:330px 1fr;gap:clamp(24px,5vw,64px);align-items:start}
+#scherm{position:relative;width:min(330px,100%);aspect-ratio:9/16;border-radius:var(--r);overflow:hidden;background:#1d1b1b;box-shadow:0 18px 40px #0004;margin:auto}
+#scherm img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 4s ease-out,opacity .5s}
+#scherm.zoom img{transform:scale(1.08)}
+#scherm .bal{position:absolute;left:14px;right:14px;bottom:62px;padding:12px 14px;border-radius:14px;background:#000000b3;color:#fff;font-size:16px;line-height:1.35}
+#scherm .tijd{position:absolute;top:14px;left:14px;padding:4px 10px;border-radius:99px;background:#fff;color:var(--primary);font-weight:700;font-size:13px}
+#scherm .stap{position:absolute;left:14px;right:14px;bottom:20px;display:flex;gap:6px}#scherm .stap i{flex:1;height:4px;border-radius:2px;background:#ffffff59}#scherm .stap i.aan{background:#fff}
+#scherm .ondt{position:absolute;top:14px;right:14px;padding:4px 10px;border-radius:99px;background:#000000a6;color:#fff;font-size:12px}
+.serie{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}.serie div{padding:16px 18px;border-radius:var(--r);background:var(--soft)}.serie small{display:block;font-weight:700;color:var(--accent);font-size:13px;text-transform:uppercase;letter-spacing:.05em}.serie b{display:block;font:700 19px/1.2 var(--kop),Georgia,serif;color:var(--primary);margin:2px 0 6px}.serie p{font-size:15px}
+.weken{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}.weken div{border-radius:var(--r);overflow:hidden;background:#fff;box-shadow:0 4px 14px #0001}.weken img{width:100%;aspect-ratio:16/10;object-fit:cover}.weken div>div{padding:12px 14px 16px;box-shadow:none;border-radius:0}.weken small{font-weight:700;font-size:13px;color:var(--accent)}.weken b{display:block;color:var(--primary);line-height:1.25}.weken p{font-size:14px;margin-top:4px}
+.film h3+p{margin-top:6px}.film h3{color:var(--primary)}.film .blok+.blok{margin-top:34px}
+@media(max-width:900px){.film{grid-template-columns:1fr}.serie{grid-template-columns:1fr}.weken{grid-template-columns:1fr 1fr}}
+
+/* ideeen */
+.groepen{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px;align-items:start}
+.groep{border-radius:var(--r);background:#ffffff12;padding:20px 22px}
+.groep>div:first-child{display:flex;gap:14px;align-items:center;margin-bottom:10px}
+.groep .bol{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--highlight);color:var(--primary)}
+.groep h3{color:var(--highlight)}.groep span{font-size:14px;opacity:.85}
+.groep button{display:grid;grid-template-columns:1fr auto;gap:2px 14px;width:100%;text-align:left;padding:11px 0;border-top:1px solid #ffffff1a;align-items:center}
+.groep button b{font-size:16px}.groep button small{grid-column:1;font-size:14px;opacity:.85;line-height:1.4}
+.groep button svg{grid-row:1/3;grid-column:2;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;transition:transform .2s}
+.groep button[aria-pressed=true] svg{fill:var(--highlight);stroke:var(--highlight);transform:scale(1.15)}
+#telhart{margin-top:22px;font-weight:700}
+.diep{margin-top:40px;display:grid;gap:12px}
+.diep details{border-radius:var(--r);background:var(--paper);color:var(--ink)}
+.diep summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;font:700 20px/1.25 var(--kop),Georgia,serif;color:var(--primary)}
+.diep summary::-webkit-details-marker{display:none}.diep summary::after{content:"+";font:700 26px DM;transition:transform .2s}.diep details[open] summary::after{transform:rotate(45deg)}
+.diep .inh{padding:0 22px 22px;display:grid;gap:12px}.diep .inh p{font-size:16px}
+.rekensom{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.rekensom div{padding:14px;border-radius:14px;background:var(--soft);text-align:center}.rekensom b{display:block;font:700 28px/1.1 var(--kop),Georgia,serif;color:var(--primary)}.rekensom span{font-size:14px}
+.fasen{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.fasen div{padding:14px 16px;border-radius:14px;background:var(--soft);font-size:15px}.fasen b{display:block;color:var(--primary)}
+@media(max-width:720px){.groepen,.rekensom,.fasen{grid-template-columns:1fr}}
+
+/* wie */
+.wie{display:grid;grid-template-columns:minmax(220px,330px) 1fr;gap:clamp(26px,5vw,64px);align-items:center}
+.wie img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r);box-shadow:0 10px 26px #0003}
+.wie .lead+p{margin-top:14px}
+.recept{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(18px,4vw,48px);align-items:center;margin-top:48px;padding:clamp(20px,3vw,36px);border-radius:calc(var(--r) + 6px);background:var(--primary);color:var(--paper)}
+#kom{width:100%;max-width:340px;margin:auto;display:block}
+#kom .vul{transition:transform .5s cubic-bezier(.2,1.4,.4,1)}
+#rzin{min-height:3em;margin:10px auto 0;max-width:24em;font-size:17px;text-align:center}
+#ingr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+#ingr button{display:flex;align-items:center;gap:10px;min-height:58px;padding:8px 12px;border-radius:14px;background:#ffffff1c;font-weight:700;font-size:15px;line-height:1.2;text-align:left;transition:transform .15s,opacity .2s}
+#ingr button:active{transform:scale(.94)}#ingr button span{font-size:26px;flex:none}#ingr button[aria-pressed=true]{opacity:.35}
+#etiket{display:none;background:#fff;color:var(--ink);border-radius:8px;padding:22px 24px;transform:rotate(-1.5deg);box-shadow:0 10px 26px #0005;gap:6px;font-size:16px;border-top:9px solid var(--accent);margin-top:14px}
+.klaar #etiket{display:grid;animation:plak .5s cubic-bezier(.2,1.5,.4,1)}.klaar #ingr{display:none}
+@keyframes plak{0%{transform:scale(1.6) rotate(9deg);opacity:0}}
+#etiket b{font:700 28px/1.15 var(--kop),Georgia,serif;color:var(--primary)}#etiket div{display:flex;gap:10px;padding-top:6px;border-top:1px solid #0002}#etiket u{flex:0 0 108px;text-decoration:none;font-weight:700;color:var(--primary)}
+#etiket button{justify-self:start;margin-top:6px;font-weight:700;color:var(--primary);text-decoration:underline;text-underline-offset:4px}
+.kan{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:22px}.kan div{background:var(--paper);border-radius:var(--r);padding:20px 22px}.kan b{display:block;font:700 21px/1.2 var(--kop),Georgia,serif;margin-bottom:6px}.kan p{color:var(--ink);font-size:16px}
+@media(max-width:760px){.wie,.kan,.recept{grid-template-columns:1fr}.wie img{max-width:300px}}
+
+/* slot */
+.slot{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,5vw,64px);align-items:start}
+.slot h3{color:var(--primary);margin-top:24px}.slot h3+p{margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips button{min-height:42px;padding:8px 16px;border-radius:99px;background:#fff;box-shadow:inset 0 0 0 1.5px #0002;font-weight:700;font-size:15px;color:var(--primary)}
+.chips button[aria-pressed=true]{background:var(--primary);color:var(--paper);box-shadow:none}
+#gekozen{margin-top:12px;font-size:15px}#gekozen li{margin:2px 0}
+.bericht{margin-top:30px;padding:clamp(20px,3vw,32px);border-radius:calc(var(--r) + 6px);background:var(--highlight);color:var(--primary)}
+.bericht label{font-weight:700;display:block;margin-bottom:8px}
+#tekst{width:100%;min-height:210px;padding:16px;border:0;border-radius:14px;font:16px/1.5 DM,sans-serif;color:var(--ink);background:#fff;resize:vertical}
+.bericht .rij{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:14px}.bericht .rij small{font-size:14px}
+.eind{padding:30px clamp(18px,5vw,76px) 40px;background:var(--primary);color:var(--paper);font-size:14px;text-align:center}.eind p{margin:auto;max-width:80ch}
+@media(max-width:760px){.slot{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<aside id="rail" aria-label="Huisstijlen"><b>Kies een stijl</b><div id="stijlen"></div>
+<nav aria-label="Onderdelen"><a href="#winkel">De winkel</a><a href="#webshop">De webshop</a><a href="#app">App en kassa</a><a href="#klant">Eén klant</a><a href="#film">De filmpjes</a><a href="#ideeen">Waar ik mee help</a><a href="#wie">Wie ik ben</a></nav>
+<a class="knop" href="#koffie">Koffie drinken?</a></aside>
+
+<main>
+<header id="top">
+<p class="van">Voor Sander en Valentina, van Sjoerd uit Castricum</p>
+<img id="groot" alt="Versteeg logo" src="img/logo_3.webp" width="1288" height="983">
+<p id="zin"></p>
+<p class="voor">Jullie bakken al jaren wat Uitgeest op tafel zet. Ik heb alvast uitgewerkt hoe meer mensen dat kunnen zien, bestellen en terugkomen.</p>
+<p class="hint"><span class="desk">Klik links op een ander logo en de hele pagina verandert mee: gevel, auto, webshop en app.</span><span class="mob">Tik onderaan op een ander logo en de hele pagina verandert mee.</span></p>
+<div id="kort"><p>Wat ik heb voorbereid</p><div>
+<a href="#winkel"><svg class="ic" viewBox="0 0 24 24"><path d="M3 10l2-6h14l2 6M4 10v10h16V10M9 20v-6h6v6"/></svg>De winkel</a>
+<a href="#webshop"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8"/></svg>Webshop</a>
+<a href="#app"><svg class="ic" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>App en kassa</a>
+<a href="#film"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>Filmpjes</a>
+<a href="#ideeen"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21l-8-8a5 5 0 017-7l1 1 1-1a5 5 0 017 7z"/></svg>Ideeën</a>
+</div></div>
+</header>
+<div class="folie" aria-hidden="true"></div>
+
+<section class="band donker" id="winkel"><div class="in">
+<p class="deel"><svg viewBox="0 0 24 24"><path d="M3 10l2-6h14l2 6M4 10v10h16V10M9 20v-6h6v6"/></svg>Deel 1: jullie winkel</p>
+<div class="kopstuk"><h2>Zelfde Versteeg, nieuw jasje</h2><p class="lead">Jullie gebak is al goed. Ik wil dat iemand die nog nooit binnen is geweest dat van buitenaf al ziet. Schuif heen en weer tussen nu en straks.</p></div>
+<figure><div class="schuif" data-schuif><img src="img/gevel_nu.webp" alt="De winkel van Versteeg nu" width="1519" height="1036"><img class="na" data-img="gevel" alt="De winkel van Versteeg in de nieuwe stijl (AI-ontwerp)" width="1519" height="1036"><span class="lijn"></span><em class="tag nu">Nu</em><em class="tag st">Straks · AI-ontwerp</em><input type="range" min="0" max="100" value="50" aria-label="Schuif tussen nu en straks"></div>
+<figcaption><b>Aan de Prinses Beatrixlaan</b>Een nieuw bord, stickers op de ruit en een stoepbord in dezelfde stijl. De viswinkel en de buren blijven gewoon zoals ze zijn.</figcaption></figure>
+<div class="paar">
+<figure><div class="schuif" data-schuif><img src="img/gevel_nu.webp" alt="De winkel en auto nu" width="1519" height="1036"><img class="na" data-img="gevelauto" alt="Winkel en auto in de nieuwe stijl (AI-ontwerp)" width="1519" height="1036"><span class="lijn"></span><em class="tag nu">Nu</em><em class="tag st">Straks · AI</em><input type="range" min="0" max="100" value="50" aria-label="Schuif tussen nu en straks"></div>
+<figcaption><b>Met de auto ervoor</b>De bezorgauto rijdt door het hele dorp. Dat is reclame die toch al rondrijdt.</figcaption></figure>
+<figure><div class="wissel" id="autowissel"><img class="oud" src="img/auto_nu.webp" alt="De auto van Versteeg nu" width="1400" height="1050"><img class="nieuw" data-img="auto" alt="De auto in de nieuwe stijl (AI-ontwerp)" width="1400" height="934"><div class="wisknop"><button aria-pressed="false" data-w="nu">Nu</button><button aria-pressed="true" data-w="st">Straks</button></div><em class="tag nu">Nu</em><em class="tag st">Straks · AI-ontwerp</em></div>
+<figcaption><b>De achterkant</b>Een andere hoek dan de foto van nu, daarom een knop in plaats van een schuif.</figcaption></figure>
+</div>
+<div class="klus"><h3>Ook op de doos</h3><p>Dezelfde stijl komt terug op taartdozen, koekzakjes en de wikkel van de Uitgeester kruidcake. Met een grapje op een plek waar je het niet verwacht.</p></div>
+<div class="doos"><div><small>Buiten op de taartdoos</small><b>Wat Uitgeest op tafel zet</b></div><div><small>Onder het deksel</small><b>Wie mag het eerste stukje?</b></div><div><small>Op het koekzakje</small><b>Nog even de kruimels eruit schudden.</b></div></div>
+</div></section>
+
+<section class="band" id="webshop"><div class="in">
+<p class="deel"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8"/></svg>Deel 2: de webshop</p>
+<div class="kopstuk"><h2>Kies zelf maar een taart</h2><p class="lead">Dit is een werkende webshop, alleen nog met voorbeeldprijzen. Zoek een taart uit, zet er een naam op en kies wanneer je hem ophaalt. Kijk ook even hoe het op een telefoon werkt.</p></div>
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:12px"><div class="schakel" role="group" aria-label="Weergave"><button aria-pressed="true" data-v="pc">Computer</button><button aria-pressed="false" data-v="tel">Telefoon</button></div><span class="klein">Er wordt niets echt besteld of betaald.</span></div>
+<div class="browser"><div class="balk"><i></i><i></i><i></i><span>banketbakkerijversteeg.nl · voorbeeld</span></div>
+<div id="shopvak"><iframe id="shop" title="Webshop van Versteeg (demo)" loading="lazy" data-src="shop/index.html?ingebed&stijl=" src="about:blank"></iframe></div></div>
+<div class="doen"><div><b>Kies Taarten</b>Bovenin het menu, of via de knop op de grote foto.</div><div><b>Maak hem persoonlijk</b>Aantal personen en een tekst voor op de taart.</div><div><b>Kies een afhaalmoment</b>En rond de proefbestelling af. Je ziet meteen de bevestiging.</div></div>
+</div></section>
+
+<section class="band licht" id="app"><div class="in">
+<p class="deel"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Deel 3: jullie eigen app en kassa</p>
+<div class="kopstuk"><h2>Een spaarpas in de app, gescand aan de toonbank</h2><p class="lead">Klanten sparen bij elke aankoop. Per € 10 een punt, dat is € 0,25 korting. Per € 50 kiezen ze een gratis molenkoek. Aan de toonbank maak je een foto van de bon en scan je de pas. Meer niet.</p></div>
+<div class="duokeuze"><div class="schakel" role="group" aria-label="Kies demo"><button aria-pressed="true" data-k="app">Klantenapp</button><button aria-pressed="false" data-k="kassa">Kassa</button></div></div>
+<div class="duo" data-k="app">
+<div class="app"><div class="toestel"><iframe id="appframe" title="Klantenapp van Versteeg (demo)" loading="lazy" data-src="app/index.html?ingebed&stijl=" src="about:blank"></iframe></div>
+<p class="wat">De app van de klant. Tik maar rond.</p>
+<div class="zij" style="margin-top:22px"><h3>Probeer dit</h3><div class="doen"><div><b>Open Mijn pas</b>Daar staan de punten, de QR-code en hoe ver de volgende koek is.</div><div><b>Bestel iets in Shop</b>Gebruik je punten in de mand en kies een afhaalmoment.</div><div><b>Kijk bij Bestellingen</b>Daar bestel je met één tik hetzelfde opnieuw.</div></div></div></div>
+<div class="kassa"><div class="toestel"><div class="dicht" id="kassadicht"><img data-img="merk" alt=""><b>Kassa voor de medewerker</b><p>Een losse telefoon bij de toonbank. Hij leest de bon zelf, dus het eerste keer laden duurt even.</p><button class="knop" id="kassaopen">Open de kassa</button></div></div>
+<p class="wat">De telefoon achter de toonbank.</p>
+<div class="zij" style="margin-top:22px"><h3>Zo werkt het</h3><div class="doen"><div><b>Gebruik voorbeeldbon</b>In het echt maak je een foto van de kassabon. De app leest bonnummer en totaal.</div><div><b>Naar klantpas, gebruik demopas</b>In het echt scan je de QR-code uit de app van de klant.</div><div><b>Bon definitief bijschrijven</b>De voorbeeldklant had € 87,50 besteed. Met € 12,50 erbij heeft ze 10 punten en twee molenkoeken.</div></div>
+<div class="regel"><span>Elke bon maar één keer</span><span>Geen namen of foto's bewaard</span></div></div></div>
+</div>
+<p class="klein" style="margin-top:28px;max-width:none">Dit zijn werkende voorbeelden met een verzonnen klant. App en kassa zijn nog los van elkaar. Hoeveel punten, welke beloning en of jullie het echt willen, bepalen jullie.</p>
+</div></section>
+
+<section class="band donker" id="klant"><div class="in">
+<p class="deel"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7"/></svg>Deel 4: hoe het samenkomt</p>
+<div class="kopstuk"><h2>Eén klant, van filmpje tot taart</h2><p class="lead">Stel: Femke uit Uitgeest kent jullie wel, maar komt er eigenlijk nooit. Zo zou ze stap voor stap een vaste klant kunnen worden. Femke is verzonnen.</p></div>
+<div class="reis">
+<div><em>Dinsdag</em><b>Ze ziet een koek breken</b><p>Sander breekt een molenkoek voor de microfoon. Femke ziet het 's avonds op Instagram.</p><button data-naar="film">Bekijk het draaiboek</button></div>
+<div><em>Woensdag</em><b>Ze laat een zakje klaarleggen</b><p>In de app reserveert ze een zakje molenkoeken voor zaterdag.</p><button data-naar="app" data-app="product-1">Open de molenkoek</button></div>
+<div><em>Zaterdag</em><b>Ze haalt het op</b><p>Valentina maakt een foto van de bon en scant de pas. Klaar.</p><button data-naar="app" data-kassa>Probeer de kassa</button></div>
+<div><em>Daarna</em><b>Ze spaart</b><p>Met € 12,50 erbij heeft ze 10 punten en een tweede gratis molenkoek.</p><button data-naar="app" data-app="pas">Bekijk de pas</button></div>
+<div><em>Weken later</em><b>Ze bestelt een taart</b><p>Slagroomtaart voor acht, met een naam erop. Volgend jaar krijgt ze een seintje.</p><button data-naar="webshop">Bestel een taart</button></div>
+</div>
+<div class="taartvak">
+<div><h3>En als de taart op is?</h3><p>Onder de taart ligt een onderlegger. Die zie je pas als het laatste puntje weg is. Daar staat een grapje op, en een vraag hoe het smaakte. Probeer maar: tik de puntjes weg.</p>
+<p class="klein" style="opacity:1;margin-top:14px">Iedereen krijgt dezelfde vraag, ook als het minder goed was. Er hoort geen beloning bij. Dat mag ook niet van Google.</p>
+<p id="taartteller">Nog 8 puntjes</p><button id="taartnog" hidden>Nog een taart</button></div>
+<div id="bord" role="group" aria-label="Taart om op te eten"><svg viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="194" fill="#fff" stroke="#0001" stroke-width="2"/><circle cx="200" cy="200" r="168" fill="var(--soft)" stroke="var(--highlight)" stroke-width="6" stroke-dasharray="2 12" stroke-linecap="round"/><g id="punten"></g></svg>
+<div class="boodschap"><span id="bodtekst"></span><div class="qr" aria-hidden="true"></div><small>Deel je ervaring op Google</small></div></div>
+</div>
+</div></section>
+
+<section class="band" id="film"><div class="in">
+<p class="deel"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>Deel 5: filmpjes</p>
+<div class="kopstuk"><h2>Sander bakt, ik vraag door</h2><p class="lead">Korte filmpjes laten zien hoeveel vakwerk erin zit. Ik kom met de camera als het jullie uitkomt, stel een vraag en jullie werken gewoon door. Jullie bepalen wat er online komt.</p></div>
+<div class="film">
+<div><div id="scherm"><img data-prod="1" alt="Molen de Kat-koeken"><span class="tijd" id="stijd">0–3 sec</span><span class="ondt">Aflevering 1</span><div class="bal" id="sbal"></div><div class="stap" id="sstap"></div></div>
+<p class="wat" style="color:var(--primary)">Zo zou aflevering 1 lopen. Een draaiboek, nog geen echte opname.</p></div>
+<div>
+<div class="blok"><h3>Drie vaste momenten per week</h3><p>Steeds hetzelfde ritme, zodat mensen het herkennen.</p>
+<div class="serie"><div><small>Dinsdag</small><b>Aan de werkbank</b><p>Het filmpje begint midden in het werk. Je hoort de koek breken. Eén vakvraag, één persoonlijke.</p></div><div><small>Donderdag</small><b>De smaak van de week</b><p>Een mooie foto van de doorsnede, de prijs en wanneer je hem kunt ophalen.</p></div><div><small>Vrijdag</small><b>Voor wie is die doos?</b><p>Valentina laat in tien seconden zien wat ze inpakt voor opa, een nieuwe buur of kantoor.</p></div></div></div>
+<div class="blok"><h3>Vier weken, vier producten</h3><p>We beginnen met wat jullie al maken. Eerst vraag ik hoeveel jullie kunnen bakken.</p>
+<div class="weken"><div><img data-prod="1" alt=""><div><small>Week 1</small><b>Molen de Kat-koeken</b><p>De breuktest.</p></div></div><div><img data-prod="0" alt=""><div><small>Week 2</small><b>Uitgeester kruidcake</b><p>Een stukje Uitgeest om mee te nemen.</p></div></div><div><img data-prod="2" alt=""><div><small>Week 3</small><b>Wienercafé</b><p>Uitgelegd voor wie hem nooit proefde.</p></div></div><div><img data-prod="3" alt=""><div><small>Week 4</small><b>Uitgeest kiest</b><p>Klanten stemmen op de volgende.</p></div></div></div></div>
+</div></div>
+</div></section>
+
+<div class="folie" aria-hidden="true"></div>
+<section class="band donker" id="ideeen"><div class="in">
+<p class="deel"><svg viewBox="0 0 24 24"><path d="M12 21l-8-8a5 5 0 017-7l1 1 1-1a5 5 0 017 7z"/></svg>Deel 6: waar ik mee help</p>
+<h2>Kies waar jullie over willen praten</h2><p class="lead">Het hoeft niet allemaal, en zeker niet tegelijk. Tik op het hartje bij wat jullie leuk lijkt. Het komt straks vanzelf in jullie berichtje.</p>
+<div class="groepen" id="groepen"></div>
+<p id="telhart">Nog niets aangetikt.</p>
+<div class="diep">
+<details><summary>Hoe ik bijhoud of het iets oplevert</summary><div class="inh">
+<p>Eerst noteren we vier gewone weken: bonnen, omzet, verkochte stuks, wat over bleef en hoe laat iets op was. Dan weten we wat normaal is. Een klik of een reservering is nog geen omzet. Alleen een betaalde bon telt.</p>
+<p>Pas als een week goed werkt, zetten we een klein advertentiebudget in. Een rekenvoorbeeld:</p>
+<div class="rekensom"><div><b>€ 70</b><span>advertenties in Uitgeest, 7 dagen</span></div><div><b>€ 3,50</b><span>wat een extra bon na kosten oplevert (voorbeeld)</span></div><div><b>20</b><span>extra bonnen nodig om quitte te spelen</span></div></div>
+<p>Is iets uitverkocht of loopt het afhalen vast? Dan stoppen we direct. Op tijd stoppen is net zo veel waard als opschalen.</p>
+</div></details>
+<details><summary>Elke week de cijfers, zonder extra werk voor jullie</summary><div class="inh">
+<p>Jullie geven me een export uit de kassa, de inkoop en de uren. Ik maak er elke week een kort overzicht van: omzet, aantal bonnen, gemiddelde bon, inkoop, verpakking, personeel, advertenties, wat weggegooid werd en wat er overblijft. Schattingen zet ik er apart bij.</p>
+</div></details>
+<details><summary>In welke volgorde</summary><div class="inh"><div class="fasen">
+<div><b>Dag 1 tot 30</b>Kennismaken, cijfers op een rij, wat jullie kunnen bakken, vier weekproducten.</div>
+<div><b>Dag 31 tot 60</b>Een tweede proef, reserveren en eerlijke reviews vragen.</div>
+<div><b>Dag 61 tot 90</b>Samen kiezen: de kassa koppelen, meer budget of de nieuwe gevel. Op basis van wat het oplevert.</div></div>
+<p class="klein">Dit is een voorstel. Er ligt nog niets vast, ook geen kosten.</p></div></details>
+</div>
+</div></section>
+
+<section class="band licht" id="wie"><div class="in">
+<p class="deel"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7"/></svg>Deel 7: wie ik ben</p>
+<div class="wie"><figure><img src="img/sjoerd.webp" alt="Sjoerd Spil" loading="lazy"></figure>
+<div><h2>Hoi, ik ben Sjoerd</h2>
+<p class="lead">Ik woon in Castricum en ben marketingmanager bij een familiebedrijf in Heiloo. Daar doe ik de webwinkels in Nederland, Duitsland en Frankrijk: advertenties, klanten die terugkomen, de webshops, automatisering en de marge.</p>
+<p>Marketing is eigenlijk simpel: zorgen dat mensen je kennen, bij je kopen en terugkomen. De webshop, app en kassa op deze pagina heb ik zelf gebouwd, met hulp van AI.</p></div></div>
+<div class="recept" id="receptvak">
+<div><svg id="kom" viewBox="0 0 400 300" aria-hidden="true"><ellipse cx="200" cy="120" rx="168" ry="34" fill="#ffffff22"/><g class="vul" id="vul" style="transform:translateY(60px)"><ellipse cx="200" cy="124" rx="150" ry="26" fill="var(--highlight)"/></g><path d="M32 120 Q40 268 200 270 Q360 268 368 120 Z" fill="#fff"/><path d="M32 120 Q40 268 200 270 Q360 268 368 120" fill="none" stroke="var(--highlight)" stroke-width="6"/><ellipse cx="200" cy="120" rx="168" ry="34" fill="none" stroke="#fff" stroke-width="8"/><path d="M300 40 L250 150" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="M300 40 L320 0" stroke="#d9b26b" stroke-width="14" stroke-linecap="round"/></svg>
+<p id="rzin">Tik op een ingrediënt en gooi het in de kom.</p></div>
+<div><h3>Het recept van Sjoerd</h3>
+<div id="ingr"></div>
+<div id="etiket"><b>Sjoerd, vers van de plaat</b><span>Pakt aan, bouwt zelf en praat niet moeilijk.</span><div><u>Komt uit</u>Castricum</div><div><u>Baktijd</u>12 jaar werken</div><div><u>Serveren met</u>een kop koffie en iets lekkers</div><button id="rweer">Nog een keer</button></div>
+</div></div>
+<h3 style="margin-top:44px;font-size:clamp(26px,3vw,34px)">Dit kan ik voor jullie doen</h3>
+<div class="kan">
+<div><b>Nieuwe klanten halen</b><p>Ik had een eigen bedrijf in social media. Ik weet hoe je met filmpjes en berichten mensen uit de buurt bereikt.</p></div>
+<div><b>Meer verkopen</b><p>Bij een golfwinkel in Uitgeest paste ik de website aan. Daarna kocht ruim anderhalf keer zoveel van de bezoekers iets.</p></div>
+<div><b>Klanten laten terugkomen</b><p>Met een spaarpas in de app en een berichtje op het goede moment. Niet te vaak.</p></div>
+<div><b>Zelf dingen bouwen</b><p>Webshops, apps en overzichten maak ik zelf met hulp van AI. Daar heb je geen duur bureau voor nodig.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="koffie"><div class="in">
+<div class="slot"><div>
+<p class="deel"><svg viewBox="0 0 24 24"><path d="M4 9h13v5a6 6 0 01-6 6h-1a6 6 0 01-6-6zM17 11h2a2 2 0 010 4h-2M8 3v3M12 3v3"/></svg>Tot slot</p>
+<h2>Zin in koffie? Dan neem ik iets lekkers mee. Of jullie.</h2>
+<p class="lead">Wat je hier ziet is een eerste idee. Zo zou het kunnen, maar het hoeft niet precies zo. Eerst wil ik jullie verhaal horen.</p>
+<h3>We drinken gewoon koffie</h3><p>Op een rustig moment, niet in de drukte. Hoe zijn jullie hier begonnen? Wat wilden jullie bij de overname absoluut houden?</p>
+<h3>Jullie vertellen, ik luister</h3><p>Wat vinden jullie mooi, wat juist niet, en hoeveel kunnen jullie eigenlijk extra bakken? Over prijs en samenwerking praten we later.</p>
+<h3>Daarna kiezen jullie</h3><p>Met jullie verhaal werk ik het ontwerp verder uit. Alles op deze pagina is een concept. Er is niets online gezet.</p>
+</div><div>
+<h3 style="margin-top:0">Welke stijl vinden jullie het mooist?</h3><div class="chips" id="kiesstijl"></div>
+<h3>Wat moet iedereen eens proeven?</h3><div class="chips" id="kiesproef"></div>
+<h3>Jullie hartjes</h3><ul id="gekozen"><li>Nog niets aangetikt. Kijk bij <a href="#ideeen">waar ik mee help</a>.</li></ul>
+</div></div>
+<div class="bericht"><label for="tekst">Jullie berichtje aan mij. Pas het gerust aan.</label><button id="herbouw" class="klein" style="float:right;margin-top:-34px;text-decoration:underline;font-weight:700" hidden>Opnieuw invullen</button>
+<textarea id="tekst"></textarea>
+<div class="rij"><a class="knop" id="stuur" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 00-8.6 15L2 22l5.1-1.3A10 10 0 1012 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2z"/></svg>Open in WhatsApp</a><small>WhatsApp opent met dit bericht. Jullie versturen het zelf. Of bel of app 06 31 15 77 21.</small></div></div>
+</div></section>
+
+<footer class="eind"><p>Een voorstel van Sjoerd Spil uit Castricum voor Banketbakkerij Versteeg in Uitgeest. Logo's, nieuwe gevels, auto's, homepages en productfoto's zijn conceptbeelden, gemaakt met AI. Prijzen in de webshop en app zijn voorbeelden. Niets is online gezet of door de bakkerij goedgekeurd.</p></footer>
+</main>
+
+<script>
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)]
+const stijlen=[
+ {n:1,naam:'Het bakkertje',kort:'Bakkertje',zin:'Een vrolijke bakker met de geruite broek uit jullie advertentie van 2020.',c:'#032575',p:'#fdf6e9',d:['#032575','#cf1018','#ffd97a']},
+ {n:2,naam:'Drie generaties',kort:'Generaties',zin:'Drie kaarsjes op een taart, voor de families die al drie generaties bij jullie komen.',c:'#56200d',p:'#fde5d4',d:['#56200d','#c92217','#ffc7a6']},
+ {n:3,naam:'Samen',kort:'Samen',zin:'Een bakker en een verkoopster die samen één taartdoos dragen. Twee kanten van de toonbank.',c:'#600e13',p:'#fdf1da',d:['#600e13','#b52632','#f2d6a2']},
+ {n:4,naam:'De molenkoek',kort:'Molenkoek',zin:'Molen De Kat in de geschulpte rand van een koek. Uitgeest, sinds 1975.',c:'#073621',p:'#f8e9d3',d:['#073621','#9a7128','#e9cf8c']}]
+const proeven=['Uitgeester kruidcake','Molen de Kat-koeken','Wienercafé','Bonbons','Slagroomtaart','Iets anders']
+const groepen=[
+ ['Winkel en uitstraling','Ik ontwerp, jullie kiezen.','<path d="M3 10l2-6h14l2 6M4 10v10h16V10M9 20v-6h6v6"/>',[
+  ['Nieuw logo en bord op de gevel','In één van de vier stijlen, of een mix.'],
+  ['Stickers op de ruit en een stoepbord','Met de openingstijden en het product van de week.'],
+  ['Taartdozen en koekzakjes','Met een grapje onder het deksel.'],
+  ['De auto in dezelfde stijl','Reclame die toch al door het dorp rijdt.'],
+  ['Kruidcake in een cadeauwikkel','Een stukje Uitgeest om mee te nemen.']]],
+ ['Gezien worden','Ik film, jullie bakken.','<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/>',[
+  ['Korte filmpjes uit de bakkerij','Twee keer per maand, tijdens het gewone werk.'],
+  ['Product van de week','Overal hetzelfde: online, in de app en in de vitrine.'],
+  ['Google-profiel op orde','Foto\'s, tijden en persoonlijke antwoorden op reviews.'],
+  ['Eerlijke reviews vragen','Aan iedereen hetzelfde, zonder beloning.'],
+  ['Kleine advertentieproef in Uitgeest','Pas als een week goed werkt.']]],
+ ['Klanten laten terugkomen','Ik bouw het en leg uit hoe het werkt.','<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',[
+  ['Webshop met taart op bestelling','Formaat, tekst en afhaalmoment.'],
+  ['Spaarpas in de app','Punten en een gratis molenkoek.'],
+  ['Kassa-telefoon aan de toonbank','Bon fotograferen, pas scannen, klaar.'],
+  ['Seintje voor de jaarlijkse taart','Tien dagen van tevoren, met de bestelling van vorig jaar.'],
+  ['Zakje klaarleggen voor zaterdag','Reserveren in de app.']]],
+ ['Elke week weten hoe het gaat','Ik reken, jullie lezen.','<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',[
+  ['Kort weekoverzicht','Omzet, bonnen, kosten en wat er overblijft.'],
+  ['Wat overblijft en weggaat','Zodat jullie beter kunnen inschatten wat je bakt.'],
+  ['Wat een actie echt oplevert','Alleen betaalde bonnen tellen.'],
+  ['Hoeveel mensen er binnenkomen','Met een simpele teller, zonder camera.'],
+  ['Welke producten het meeste opleveren','Per product en per uur werk.']]]]
+let stijl=3,hart=new Set(),keus={stijl:null,proef:new Set()},tekstAangepast=false
+try{const q=+new URLSearchParams(location.search).get('stijl');if(q>=1&&q<=4)stijl=q;else{const o=+localStorage.versteegStijl;if(o>=1&&o<=4)stijl=o}}catch{}
+
+/* rail */
+$('#stijlen').innerHTML=stijlen.map(s=>`<button data-n="${s.n}" style="--c:${s.c};--p:${s.p}" aria-pressed="false"><img src="img/merk_${s.n}.webp" alt=""><span>${s.naam}<i>${s.d.map(c=>`<u style="background:${c}"></u>`).join('')}</i></span></button>`).join('')
+$$('#stijlen button').forEach(b=>b.onclick=()=>zet(+b.dataset.n))
+$$('#stijlen span').forEach((sp,i)=>{if(matchMedia('(max-width:900px)').matches)sp.firstChild.textContent=stijlen[i].kort})
+
+const prod=[0,1,2,3]
+function zet(n,eerste){
+ stijl=n;const s=stijlen[n-1]
+ const doe=()=>{document.documentElement.dataset.s=n
+ $$('#stijlen button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===n))
+ $('#groot').src='img/logo_'+n+'.webp';$('#zin').textContent=s.zin
+ $$('[data-img]').forEach(im=>im.src='img/'+im.dataset.img+'_'+n+'.webp')
+ $$('[data-prod]').forEach(im=>im.src='shop/assets/'+n+'-'+im.dataset.prod+'.webp')
+ $$('iframe[data-src]').forEach(f=>{if(f.dataset.geladen)f.contentWindow?.postMessage({stijl:n},'*')})
+}
+ if(!eerste&&document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.startViewTransition(doe);else doe()
+ try{localStorage.versteegStijl=n}catch{}
+}
+
+/* schuif */
+$$('[data-schuif]').forEach(el=>{const r=el.querySelector('input');let aan=false
+ const z=x=>{const b=el.getBoundingClientRect();const v=Math.max(0,Math.min(100,(x-b.left)/b.width*100));el.style.setProperty('--x',v);r.value=v}
+ el.addEventListener('pointerdown',e=>{aan=true;el.setPointerCapture(e.pointerId);z(e.clientX)})
+ el.addEventListener('pointermove',e=>{if(aan)z(e.clientX)});el.addEventListener('pointerup',()=>aan=false);el.addEventListener('pointercancel',()=>aan=false)
+ r.oninput=()=>el.style.setProperty('--x',r.value)})
+$$('#autowissel .wisknop button').forEach(b=>b.onclick=()=>{const nu=b.dataset.w==='nu';$('#autowissel').classList.toggle('nu',nu);$$('#autowissel .wisknop button').forEach(x=>x.setAttribute('aria-pressed',x===b))})
+
+/* iframes laden */
+function laad(f){if(f.dataset.geladen)return;f.dataset.geladen=1;f.src=f.dataset.src+stijl+(f.dataset.hash?'#'+f.dataset.hash:'')}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){laad(e.target);io.unobserve(e.target)}}),{rootMargin:'600px'})
+$$('#shop,#appframe').forEach(f=>io.observe(f))
+$$('#webshop .schakel button').forEach(b=>b.onclick=()=>{$('#shopvak').classList.toggle('tel',b.dataset.v==='tel');$$('#webshop .schakel button').forEach(x=>x.setAttribute('aria-pressed',x===b))})
+function openKassa(){const d=$('#kassadicht');if(!d)return;const f=document.createElement('iframe');f.id='kassaframe';f.title='Kassa van Versteeg (demo)';f.dataset.src='kassa/index.html?ingebed&stijl=';d.replaceWith(f);laad(f)}
+$('#kassaopen').onclick=openKassa
+$$('.duokeuze button').forEach(b=>b.onclick=()=>toonDuo(b.dataset.k))
+function toonDuo(k){$('.duo').dataset.k=k;$$('.duokeuze button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===k))}
+$$('.reis button').forEach(b=>b.onclick=()=>{const doel=$('#'+b.dataset.naar)
+ if(b.dataset.app){const f=$('#appframe');if(f.dataset.geladen)f.contentWindow.postMessage({naar:b.dataset.app},'*');else{f.dataset.hash=b.dataset.app;laad(f)}toonDuo('app');doel.scrollIntoView();return}
+ if('kassa' in b.dataset){toonDuo('kassa');openKassa();$('.kassa').scrollIntoView({block:'start'});return}
+ if(b.dataset.naar==='webshop'){const f=$('#shop');if(f.dataset.geladen)f.contentWindow.postMessage({naar:'taarten'},'*');else{f.dataset.hash='taarten';laad(f)}}
+ doel.scrollIntoView()})
+
+/* taart */
+const boodschappen=['Zo. Die is op. We vatten dat maar op als een compliment. Hoe heeft-ie gesmaakt?','Geen kruimel meer over? Dan hebben we blijkbaar iets goed gedaan. Vertel ons wat je ervan vond.','Hé, je hebt ons gevonden! Dat betekent waarschijnlijk dat de taart op is. En? Hoe was-ie?','Voor deze review moest je wel even doorbijten. Hoe heeft-ie gesmaakt?']
+let bi=0
+function taart(){const g=$('#punten'),N=8,R=160;let h=''
+ for(let i=0;i<N;i++){const a=i/N*2*Math.PI-Math.PI/2,b=(i+1)/N*2*Math.PI-Math.PI/2,m=(a+b)/2
+  const p=(r,t)=>(200+r*Math.cos(t)).toFixed(1)+' '+(200+r*Math.sin(t)).toFixed(1)
+  h+=`<g class="punt" tabindex="0" role="button" aria-label="Eet puntje ${i+1}"><path d="M200 200L${p(R,a)}A${R} ${R} 0 0 1 ${p(R,b)}Z" fill="#fff8ee" stroke="#e3cfae" stroke-width="2.5"/><path d="M${p(R-6,a)}A${R-6} ${R-6} 0 0 1 ${p(R-6,b)}" fill="none" stroke="var(--highlight)" stroke-width="12"/><circle cx="${p(R-26,m).split(' ')[0]}" cy="${p(R-26,m).split(' ')[1]}" r="11" fill="var(--accent)"/><circle cx="${p(R-60,m).split(' ')[0]}" cy="${p(R-60,m).split(' ')[1]}" r="7" fill="#fff" stroke="#efe2cf"/></g>`}
+ g.innerHTML=h;$('#bord').classList.remove('op');$('#taartnog').hidden=true;$('#bodtekst').textContent=boodschappen[bi++%boodschappen.length];tel()
+ $$('#punten .punt').forEach(p=>{const eet=()=>{p.classList.add('weg');p.setAttribute('aria-hidden','true');tel()};p.onclick=eet;p.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();eet()}}})}
+function tel(){const n=$$('#punten .punt:not(.weg)').length;$('#taartteller').textContent=n?(n===1?'Nog 1 puntje. Wie durft?':'Nog '+n+' puntjes'):'Op! Kijk wat er op de onderlegger staat.';if(!n){$('#bord').classList.add('op');$('#taartnog').hidden=false}}
+$('#taartnog').onclick=taart;taart()
+
+/* film draaiboek */
+const scenes=[['0–3 sec','Sander breekt een koek voor de microfoon. Ik vraag: “Kun jij aan het geluid horen of hij goed is?”'],['3–18 sec','Twee koeken naast elkaar. “Waar kijk jij als eerste naar?” Sander wijst het aan.'],['18–32 sec','“Weet je nog wie jou dat heeft geleerd?” Even stil. Alleen doorvragen als er iets bovenkomt.'],['32–40 sec','Valentina vouwt het zakje dicht. “Molen de Kat-koeken. Laat een zakje klaarleggen.”']]
+let si=0;$('#sstap').innerHTML=scenes.map(()=>'<i></i>').join('')
+function scene(){const [t,x]=scenes[si];$('#stijd').textContent=t;$('#sbal').textContent=x;$$('#sstap i').forEach((e,i)=>e.classList.toggle('aan',i<=si));$('#scherm').classList.toggle('zoom',si%2===1);si=(si+1)%scenes.length}
+scene();setInterval(scene,4200)
+
+/* ideeen */
+const hartSvg='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21l-8-8a5 5 0 017-7l1 1 1-1a5 5 0 017 7z"/></svg>'
+$('#groepen').innerHTML=groepen.map(([t,s,ic,l])=>`<div class="groep"><div><span class="bol"><svg class="ic" viewBox="0 0 24 24">${ic}</svg></span><div><h3>${t}</h3><span>${s}</span></div></div>${l.map(([a,b])=>`<button aria-pressed="false" data-idee="${a}"><b>${a}</b><small>${b}</small>${hartSvg}</button>`).join('')}</div>`).join('')
+$$('[data-idee]').forEach(b=>b.onclick=()=>{const k=b.dataset.idee;hart.has(k)?hart.delete(k):hart.add(k);b.setAttribute('aria-pressed',hart.has(k));werkBij()})
+
+/* recept */
+const ingr=[['📈','Marketingmanager','Marketingmanager bij een familiebedrijf in Heiloo.'],['🌍','Webwinkels in 3 landen','Nederland, Duitsland en Frankrijk.'],['📣','Advertenties','Weten wanneer je moet stoppen is net zo belangrijk.'],['🔁','Klanten die terugkomen','Een vaste klant is goud waard.'],['🤖','Bouwt met AI','Deze hele pagina, de webshop en de app.'],['⛳','Golfwinkel in Uitgeest','Website aangepast, ruim anderhalf keer zoveel kopers.']]
+let erin=0
+function recept(){erin=0;$('#receptvak').classList.remove('klaar');$('#vul').style.transform='translateY(60px)';$('#rzin').textContent='Tik op een ingrediënt en gooi het in de kom.'
+ $('#ingr').innerHTML=ingr.map(([e,t],i)=>`<button data-i="${i}" aria-pressed="false"><span aria-hidden="true">${e}</span>${t}</button>`).join('')
+ $$('#ingr button').forEach(b=>b.onclick=()=>{if(b.getAttribute('aria-pressed')==='true')return;b.setAttribute('aria-pressed','true');erin++;$('#rzin').textContent=ingr[b.dataset.i][2];$('#vul').style.transform=`translateY(${60-erin*10}px)`;if(erin===ingr.length)setTimeout(()=>$('#receptvak').classList.add('klaar'),700)})}
+$('#rweer').onclick=recept;recept()
+
+/* slot */
+$('#kiesstijl').innerHTML=stijlen.map(s=>`<button aria-pressed="false">${s.naam}</button>`).join('')
+$('#kiesproef').innerHTML=proeven.map(s=>`<button aria-pressed="false">${s}</button>`).join('')
+function kiesStijl(naam,stil){keus.stijl=naam;$$('#kiesstijl button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===naam));if(!stil)zet(stijlen.find(s=>s.naam===naam).n);werkBij()}
+$$('#kiesstijl button').forEach(b=>b.onclick=()=>kiesStijl(b.textContent))
+$$('#kiesproef button').forEach(b=>b.onclick=()=>{const k=b.textContent;keus.proef.has(k)?keus.proef.delete(k):keus.proef.add(k);b.setAttribute('aria-pressed',keus.proef.has(k));werkBij()})
+$('#tekst').addEventListener('input',()=>{tekstAangepast=true;$('#herbouw').hidden=false;link()})
+$('#herbouw').onclick=()=>{tekstAangepast=false;$('#herbouw').hidden=true;werkBij()}
+function bericht(){let t='Hoi Sjoerd,\n\nWe hebben je pagina over Versteeg bekeken.'
+ if(keus.stijl)t+='\n\nDe stijl die we het mooist vinden: '+keus.stijl+'.'
+ if(keus.proef.size)t+='\nDit moet iedereen eens proeven: '+[...keus.proef].join(', ')+'.'
+ if(hart.size)t+='\n\nHier willen we het graag over hebben:\n'+[...hart].map(h=>'- '+h).join('\n')
+ return t+'\n\nKom maar eens koffie drinken. Wanneer kan het?\n\nSander en Valentina'}
+function link(){$('#stuur').href='https://wa.me/31631157721?text='+encodeURIComponent($('#tekst').value)}
+function werkBij(){const n=hart.size;$('#telhart').textContent=n?n+(n===1?' idee':' ideeën')+' aangetikt. Ze staan al in jullie berichtje onderaan.':'Nog niets aangetikt.'
+ $('#gekozen').innerHTML=n?[...hart].map(h=>`<li>${h}</li>`).join(''):'<li>Nog niets aangetikt. Kijk bij <a href="#ideeen">waar ik mee help</a>.</li>'
+ if(!tekstAangepast)$('#tekst').value=bericht();link()}
+zet(stijl,true);werkBij()
+</script>
+</body>
+</html>

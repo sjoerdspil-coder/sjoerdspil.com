@@ -1,0 +1,6 @@
+<!doctype html>
+<html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Versteeg • Uitgeest</title>
+<link rel="stylesheet" href="stijl.css">
+<body><div id="bar"><span>PROTOTYPE</span><select id="style" aria-label="Huisstijl"><option value="1">01 · Het bakkertje</option><option value="2">02 · Drie generaties</option><option value="3">03 · Samen</option><option value="4">04 · De molenkoek</option></select><button id="phone">Mobiel</button><button id="hide" aria-label="Verberg bediening">×</button></div>
+<button id="show" hidden>Stijl</button><div id="frame"><div id="site"></div></div>
+<script src="winkel.js"></script><script>(function(){var q=new URLSearchParams(location.search);if(!q.has("ingebed"))return;var st=document.createElement("style");st.textContent="#bar,#show{display:none!important}";document.head.appendChild(st);function set(n){var e=document.querySelector("#style");if(e&&e.value!=n){e.value=n;e.dispatchEvent(new Event("change"))}}addEventListener("message",function(e){if(e.data&&e.data.stijl)set(String(e.data.stijl));if(e.data&&e.data.naar)location.hash=e.data.naar});var n=q.get("stijl");if(n)set(n)})()</script></body></html>
