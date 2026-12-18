@@ -42,3 +42,17 @@ dialog.bon .eyebrow{display:block;margin-bottom:14px}
 dialog.bon h2{margin:4px 0}.bonklok{font:bold 20px DM;font-variant-numeric:tabular-nums;color:var(--hot);animation:bonpuls 1s ease-in-out infinite}
 @keyframes bonpuls{50%{opacity:.45}}
 dialog.bon.op .bonring{background:var(--soft)}dialog.bon.op .bonklok{animation:none;color:inherit}
+
+#me{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--border);background:#ffffff80}#me svg{width:21px}#me.on{background:var(--ink);color:var(--paper)}
+nav a{min-width:0}nav span{padding:5px 9px}
+.seintje{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:14px 0 0;padding:12px 14px;border-radius:var(--curve);background:color-mix(in srgb,var(--hot) 12%,white);border:1px solid color-mix(in srgb,var(--hot) 35%,white)}
+.seintje .round{margin:0;background:var(--hot)}.seintje b{display:block;font-size:15px}.seintje small{font-size:13px;color:#6d5d56}.seintje>svg{width:18px;flex:none}
+.moment h3{margin:2px 0 4px}.moment.bijna{border-color:var(--hot);box-shadow:0 0 0 1px var(--hot)}
+.moment .dagen{display:grid;justify-items:center;min-width:54px;padding:6px;border-radius:14px;background:var(--soft)}.moment .dagen b{font:bold 22px/1 DM}.moment .dagen small{font-size:11px}
+.moment.bijna .dagen{background:var(--hot);color:white}
+.moment .small svg,.melding svg{width:15px;vertical-align:-3px}
+.moment .row .btn{width:auto;flex:1}
+.agendas{display:grid;gap:0}.agendas .btn{margin-top:10px}
+.chipknop{font-size:13px;font-weight:bold;padding:8px 12px;border-radius:30px;background:var(--ink);color:white;white-space:nowrap}
+.melding{background:#f3f1ef;border-radius:18px;padding:12px 14px;text-align:left;box-shadow:0 4px 14px #0001;margin-top:6px}.melding p{margin:4px 0 0;font-size:14px}.melding>b{display:block;margin-top:6px}
+.box .between .txt{white-space:nowrap}

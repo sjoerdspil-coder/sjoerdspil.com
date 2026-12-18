@@ -1,13 +1,16 @@
 const $=q=>document.querySelector(q), euro=n=>(n/100).toLocaleString('nl-NL',{style:'currency',currency:'EUR'}),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 const asset=n=>typeof assets==='undefined'?'assets/'+n:assets[n],img=(n,t=s.theme)=>asset(t+'-'+n+'.webp'),pic=i=>img(products[i][2],products[i][5]||s.theme)
-const fresh=()=>({theme:3,name:'Femke',points:8,total:8750,gifts:1,fav:[],cart:[],orders:[],events:[]})
+const dag=n=>{let d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+const voorbeeldMomenten=()=>[{id:1,naam:'Lotte wordt 9',soort:'Verjaardag',datum:dag(9),personen:8,dagen:10,jaarlijks:true,bron:'Zelf toegevoegd'},{id:2,naam:'Trouwdag',soort:'Trouwdag',datum:dag(61),personen:6,dagen:7,jaarlijks:true,bron:'Zelf toegevoegd'}]
+const fresh=()=>({theme:3,name:'Femke',points:8,total:8750,gifts:1,fav:[],cart:[],orders:[],events:[],momenten:voorbeeldMomenten(),agenda:null,gevonden:[]})
 let s=fresh(),filter='Alles',use=false,gift=false,timer,slot=0
 try{s=JSON.parse(localStorage.versteegClub2)||s}catch{}
+if(!s.momenten){s.momenten=voorbeeldMomenten();s.agenda=null;s.gevonden=[]}
 function save(){try{localStorage.versteegClub2=JSON.stringify(s)}catch{}}
-const paths={start:'M3 10L12 3 21 10V21H15V14H9V21H3Z',shop:'M4 8H20L21 21H3ZM8 10V6A4 4 0 0 1 16 6V10',pas:'M2 5H22V19H2ZM2 10H22M6 15H10',orders:'M5 3L8 5 12 3 16 5 19 3V21L16 19 12 21 8 19 5 21ZM9 10H15M9 14H13',profiel:'M16 7A4 4 0 1 1 8 7A4 4 0 1 1 16 7M4 21C4 11 20 11 20 21',heart:'M12 21L3 12C-2 5 7 0 12 7C17 0 26 5 21 12Z',gift:'M4 12V21H20V12M2 8H22V12H2ZM12 8V21M12 8Q3 8 6 3Q10 0 12 8Q14 0 18 3Q21 8 12 8',arrow:'M3 12H21M14 5L21 12 14 19',plus:'M4 12H20M12 4V20',style:'M12 2A10 10 0 1 0 12 22Q16 22 14 18Q12 15 18 15Q23 15 22 10Q20 2 12 2ZM7 9h1M12 6h1M17 9h1M6 14h1'}
+const paths={start:'M3 10L12 3 21 10V21H15V14H9V21H3Z',shop:'M4 8H20L21 21H3ZM8 10V6A4 4 0 0 1 16 6V10',pas:'M2 5H22V19H2ZM2 10H22M6 15H10',orders:'M5 3L8 5 12 3 16 5 19 3V21L16 19 12 21 8 19 5 21ZM9 10H15M9 14H13',profiel:'M16 7A4 4 0 1 1 8 7A4 4 0 1 1 16 7M4 21C4 11 20 11 20 21',momenten:'M3 5H21V21H3ZM3 10H21M8 3V7M16 3V7M8 14H10M14 14H16M8 17H10',bel:'M6 16V11A6 6 0 0 1 18 11V16L20 18H4ZM10 21H14',heart:'M12 21L3 12C-2 5 7 0 12 7C17 0 26 5 21 12Z',gift:'M4 12V21H20V12M2 8H22V12H2ZM12 8V21M12 8Q3 8 6 3Q10 0 12 8Q14 0 18 3Q21 8 12 8',arrow:'M3 12H21M14 5L21 12 14 19',plus:'M4 12H20M12 4V20',style:'M12 2A10 10 0 1 0 12 22Q16 22 14 18Q12 15 18 15Q23 15 22 10Q20 2 12 2ZM7 9h1M12 6h1M17 9h1M6 14h1'}
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>'
 const link=(id,label,cls='btn')=>`<a href="#${id}" class="${cls}">${label} ${icon('arrow')}</a>`,btn=(label,fn,cls='btn')=>`<button class="${cls}" onclick="${fn}">${label}</button>`
-const tabs={start:'Start',shop:'Shop',pas:'Mijn pas',orders:'Bestellingen',profiel:'Profiel'}
+const tabs={start:'Start',shop:'Shop',pas:'Pas',momenten:'Momenten',orders:'Besteld'}
 function go(id){if(location.hash==='#'+id)render();else location.hash=id}
 function toast(msg){clearTimeout(timer);$('#toast').textContent=msg;timer=setTimeout(()=>$('#toast').textContent='',1900)}
 function ask(title,copy,action,label='Bevestigen'){
@@ -45,7 +48,7 @@ function thanks(){return s.answer?'<div class="center box"><div class="round">'+
 
 function home(){return `<span class="eyebrow">Mijn Versteeg · Uitgeest</span><h1>Hoi, ${esc(s.name)}!</h1>
 <a class="card" style="display:block" href="#pas"><div class="between"><div><span class="eyebrow">Je spaarsaldo</span><div class="big">${s.points} <small>${s.points===1?'punt':'punten'}</small></div>${euro(s.points*25)} korting</div><div>${qr()}</div></div><hr><div class="between small"><span>${s.gifts?s.gifts+' × gratis molenkoek':'Sparen bij elke aankoop'}</span><b class="txt">Toon pas ${icon('arrow')}</b></div></a>
-${progress()}${invite()}<a class="hero" href="#shop" onclick="filter='Alles'"><img src="${img('foto')}" alt=""><div><span class="eyebrow">Uit de bakkerij</span><h2>Iets te vieren?</h2><b class="txt">Naar de shop ${icon('arrow')}</b></div></a>
+${binnenkort()}${progress()}${invite()}<a class="hero" href="#shop" onclick="filter='Alles'"><img src="${img('foto')}" alt=""><div><span class="eyebrow">Uit de bakkerij</span><h2>Iets te vieren?</h2><b class="txt">Naar de shop ${icon('arrow')}</b></div></a>
 ${s.orders.length?btn('Laatste bestelling herhalen','repeat(0)','btn alt'):''}
 <div class="between section"><h2>${s.fav.length?'Jouw favorieten':'Lekker bij de koffie'}</h2>${link('shop','Bekijk alles','txt')}</div>${grid(s.fav.length?s.fav:[0,2])}`}
 const cats=['Alles','Favorieten',...new Set(products.map(p=>p[1]))]
@@ -100,14 +103,51 @@ function renameUser(){s.name=$('#name').value.trim()||'Sjoerd';save();toast('Opg
 function resetApp(){ask('Demo herstellen?','Je lokale profiel, bestellingen en beloningen worden teruggezet.',()=>{s=fresh();use=gift=false;slot=0;filter='Alles';save();go('start')})}
 function render(top=true){
  let id=location.hash.slice(1),key=/^product-[0-6]$/.test(id)?'product':id
- const pages={enquete:survey,bedankt:thanks,start:home,pas:pass,shop,mand:cart,product:()=>product(+id.split('-')[1]),orders:()=>orders(),klaar:()=>orders(true),profiel:profile}
+ const pages={momenten,enquete:survey,bedankt:thanks,start:home,pas:pass,shop,mand:cart,product:()=>product(+id.split('-')[1]),orders:()=>orders(),klaar:()=>orders(true),profiel:profile}
  if(!Object.hasOwn(pages,key))key='start'
  let active=({enquete:'profiel',bedankt:'profiel',product:'shop',mand:'shop',klaar:'orders'})[key]||key
  document.body.dataset.t=s.theme;$('#brand').src=img('merk');$('#theme').value=s.theme;$('#palette').innerHTML=icon('style')
- $('#bag').innerHTML=icon('shop')+(s.cart.length?'<b>'+s.cart.reduce((n,a)=>n+a.q,0)+'</b>':'')
+ $('#me').innerHTML=icon('profiel');$('#me').classList.toggle('on',key==='profiel'||key==='enquete'||key==='bedankt');$('#bag').innerHTML=icon('shop')+(s.cart.length?'<b>'+s.cart.reduce((n,a)=>n+a.q,0)+'</b>':'')
  $('nav').innerHTML=Object.entries(tabs).map(([k,v])=>'<a href="#'+k+'" '+(active===k?'class="current" aria-current="page"':'')+(k==='shop'?' onclick="filter=\'Alles\';if(location.hash===\'#shop\')render()"':'')+'><span>'+icon(k)+'</span>'+v+'</a>').join('')
  $('main').innerHTML=pages[key]()+'<div class="fine center">Versteeg · interactieve demo</div>'
  if(top)scrollTo(0,0);save()
 }
 $('#theme').onchange=e=>{s.theme=+e.target.value;render(false)}
+
+
+/* Momenten: verjaardagen en feestjes, met een seintje om op tijd te bestellen */
+const soorten=['Verjaardag','Trouwdag','Jubileum','Feest op het werk','Iets anders']
+function volgende(m){let d=new Date(m.datum+'T00:00'),nu=new Date();nu.setHours(0,0,0,0);if(m.jaarlijks)while(d<nu)d.setFullYear(d.getFullYear()+1);return d}
+const over=m=>Math.round((volgende(m)-new Date().setHours(0,0,0,0))/864e5)
+const datumNL=d=>d.toLocaleDateString('nl-NL',{day:'numeric',month:'long'})
+const overTxt=n=>n===0?'vandaag':n===1?'morgen':'over '+n+' dagen'
+function binnenkort(){const m=[...s.momenten].sort((a,b)=>over(a)-over(b)).find(m=>over(m)<=m.dagen);if(!m)return ''
+ return `<button class="seintje" onclick="seintje(${m.id})"><span class="round">${icon('bel')}</span><span class="grow"><b>${esc(m.naam)} · ${overTxt(over(m))}</b><small>Tijd om een taart te bestellen</small></span>${icon('arrow')}</button>`}
+function momenten(){const lijst=[...s.momenten].sort((a,b)=>over(a)-over(b))
+ return `<h1>Momenten</h1><p>Zet verjaardagen en feestjes erin. Je krijgt op tijd een seintje, zodat de taart klaarstaat.</p>
+ ${lijst.map(m=>{const n=over(m),bijna=n<=m.dagen;return `<div class="box moment${bijna?' bijna':''}"><div class="between"><div><span class="eyebrow">${esc(m.soort)} · ${esc(m.bron)}</span><h3>${esc(m.naam)}</h3><div class="small muted">${datumNL(volgende(m))} · ${overTxt(n)} · ${m.personen} personen</div></div><span class="dagen"><b>${n}</b><small>dagen</small></span></div><div class="small" style="margin-top:10px">${icon('bel')} Seintje ${m.dagen} dagen vooraf${m.jaarlijks?', elk jaar':''}</div><div class="row" style="margin-top:4px">${btn('Bekijk het seintje','seintje('+m.id+')','btn alt')}<button class="txt" style="margin-top:14px" onclick="weg(${m.id})">Verwijderen</button></div></div>`}).join('')||'<p class="muted">Nog geen momenten.</p>'}
+ <h2 class="section">Moment toevoegen</h2>
+ <form class="box" onsubmit="nieuwMoment(event)"><label class="field">Wat vieren jullie?<input name="naam" required maxlength="40" placeholder="Bijvoorbeeld: Opa wordt 80"></label>
+ <label class="field">Soort<select name="soort">${soorten.map(x=>'<option>'+x+'</option>').join('')}</select></label>
+ <label class="field">Datum<input type="date" name="datum" required value="${dag(30)}"></label>
+ <label class="field">Hoeveel personen?<select name="personen">${[4,6,8,12,16,20].map(n=>'<option'+(n===8?' selected':'')+'>'+n+'</option>').join('')}</select></label>
+ <label class="field">Seintje<select name="dagen">${[3,7,10,14].map(n=>'<option value="'+n+'"'+(n===10?' selected':'')+'>'+n+' dagen van tevoren</option>').join('')}</select></label>
+ <label class="row small"><input type="checkbox" name="jaarlijks" checked>Elk jaar herhalen</label>
+ <button class="btn">Opslaan</button></form>
+ <h2 class="section">Agenda koppelen</h2>${agendaBlok()}
+ <p class="fine">Demo: er wordt geen echte agenda gekoppeld en er gaan geen meldingen de deur uit.</p>`}
+function agendaBlok(){
+ if(!s.agenda)return `<div class="box"><p>Liever niet alles overtikken? Koppel je agenda. We zoeken alleen naar afspraken met woorden als jarig, verjaardag, feest of jubileum. Jij kiest welke je wilt bewaren.</p><div class="agendas">${['Google Agenda','Apple Agenda','Outlook'].map(a=>`<button class="btn alt" onclick="koppel('${a}')">${a}</button>`).join('')}</div></div>`
+ return `<div class="box"><div class="between"><div><span class="eyebrow">Gekoppeld · alleen lezen</span><h3>${esc(s.agenda)}</h3></div><button class="txt" onclick="ontkoppel()">Ontkoppelen</button></div>
+ ${s.gevonden.length?'<p class="small" style="margin-top:12px">Dit vonden we. Wil je hier een seintje voor?</p>'+s.gevonden.map((g,j)=>`<div class="line"><div class="grow"><b>${esc(g.naam)}</b><div class="small muted">${datumNL(new Date(g.datum+'T12:00'))} · ${esc(g.soort)}</div></div><button class="chipknop" onclick="neem(${j})">Ja, seintje</button><button class="txt" onclick="sla(${j})">Nee</button></div>`).join(''):'<p class="small muted" style="margin-top:12px">Alles bekeken. Nieuwe afspraken met een verjaardag of feest verschijnen hier vanzelf.</p>'}</div>`}
+function koppel(a){ask(a+' koppelen?','Versteeg kijkt alleen naar afspraken met woorden als jarig, verjaardag, feest of jubileum. We bewaren alleen de datum en wat er gevierd wordt, en alleen als jij dat kiest. Ontkoppelen kan altijd.',()=>{s.agenda=a;s.gevonden=[{naam:'Papa jarig',soort:'Verjaardag',datum:dag(23)},{naam:'25 jaar getrouwd, Ans en Kees',soort:'Jubileum',datum:dag(47)},{naam:'Afscheid Marco op het werk',soort:'Feest op het werk',datum:dag(15)}];render(false);toast(a+' gekoppeld (demo)')},'Ja, koppelen')}
+function ontkoppel(){s.agenda=null;s.gevonden=[];render(false);toast('Agenda ontkoppeld')}
+function neem(j){const g=s.gevonden.splice(j,1)[0];s.momenten.push({id:Date.now(),naam:g.naam,soort:g.soort,datum:g.datum,personen:8,dagen:10,jaarlijks:g.soort!=='Feest op het werk',bron:s.agenda});render(false);toast('Seintje staat aan')}
+function sla(j){s.gevonden.splice(j,1);render(false)}
+function weg(id){s.momenten=s.momenten.filter(m=>m.id!==id);render(false)}
+function nieuwMoment(e){e.preventDefault();const f=new FormData(e.target);s.momenten.push({id:Date.now(),naam:f.get('naam').trim(),soort:f.get('soort'),datum:f.get('datum'),personen:+f.get('personen'),dagen:+f.get('dagen'),jaarlijks:!!f.get('jaarlijks'),bron:'Zelf toegevoegd'});render(false);toast('Moment opgeslagen')}
+function taartVoor(m){const i=m.soort==='Verjaardag'?6:4,vars=products[i][4];let v=vars.findIndex(x=>parseInt(x[0])>=m.personen);if(v<0)v=vars.length-1;return {i,v}}
+function seintje(id){const m=s.momenten.find(x=>x.id===id);if(!m)return;const {i,v}=taartVoor(m),n=over(m),wanneer=m.dagen+' dagen van tevoren'
+ const d=$('dialog');d.className='';d.innerHTML=`<span class="eyebrow">Zo ziet je seintje eruit · ${wanneer}</span><div class="melding"><div class="between small"><b>${icon('bel')} Versteeg</b><span class="muted">nu</span></div><b>${esc(m.naam)}, ${overTxt(Math.min(n,m.dagen))}</b><p>Zullen we een ${products[i][0].toLowerCase()} voor ${m.personen} personen klaarzetten?</p></div><img class="photo" src="${pic(i)}" alt="" style="margin:14px 0 0">`+btn('Bestel deze taart','bestelVoor('+id+')')+btn('Later','this.closest(\'dialog\').close()','btn alt');d.showModal()}
+function bestelVoor(id){const m=s.momenten.find(x=>x.id===id),{i,v}=taartVoor(m);$('dialog').close();go('product-'+i);setTimeout(()=>{const sel=$('#variant');if(sel){sel.value=v;sel.onchange()}const t=$('#note');if(t&&m.soort==='Verjaardag')t.value=m.naam.replace(/ wordt.*| jarig.*/,'')?'Gefeliciteerd, '+m.naam.replace(/ wordt.*| jarig.*/,'')+'!':''},60)}
 window.onhashchange=()=>render();render()
