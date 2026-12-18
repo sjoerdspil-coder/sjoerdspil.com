@@ -286,7 +286,7 @@ figure{margin:0}figcaption{margin-top:12px;font-size:16px}figcaption b{display:b
 <div class="voor"><div id="tscherm"><div class="status"><span id="klok">09:30</span><svg viewBox="0 0 24 12" aria-hidden="true"><rect x=".5" y=".5" width="20" height="11" rx="3" fill="none" stroke="currentColor"/><rect x="2" y="2" width="14" height="8" rx="1.6" fill="currentColor"/><rect x="21.5" y="4" width="2" height="4" rx="1" fill="currentColor"/></svg></div>
 <div class="vensters"><iframe id="appframe" title="Spaarapp van Versteeg (demo)" loading="lazy" data-src="app/index.html?ingebed&amp;stijl=" src="about:blank"></iframe><div id="kassaplek" hidden><div class="laadkassa">Even laden. De telefoon leest straks zelf de bon, daarom duurt het even.</div></div></div></div></div>
 <div class="achter"><img data-img="merk" alt=""></div></div></div>
-<p class="draai">Sleep naast de telefoon om hem te draaien. Tik en scroll gewoon in het scherm.</p></div>
+<p class="draai">Veeg opzij om de telefoon te draaien. Op en neer scrollt gewoon in het scherm.</p></div>
 <p class="klein appnoot">Dit zijn werkende voorbeelden met een verzonnen klant. De app van de klant en de telefoon aan de toonbank zijn nog los van elkaar. Hoeveel punten, welke beloning en of jullie het echt willen, bepalen jullie.</p>
 </div></section>
 
@@ -454,7 +454,7 @@ $$('[data-schuif]').forEach(el=>{const r=el.querySelector('input');let aan=false
 $$('#autowissel .wisknop button').forEach(b=>b.onclick=()=>{const nu=b.dataset.w==='nu';$('#autowissel').classList.toggle('nu',nu);$$('#autowissel .wisknop button').forEach(x=>x.setAttribute('aria-pressed',x===b))})
 
 /* iframes laden */
-function laad(f){if(f.dataset.geladen)return;f.dataset.geladen=1;f.src=f.dataset.src+stijl+(f.dataset.hash?'#'+f.dataset.hash:'')}
+function laad(f){if(f.dataset.geladen)return;f.dataset.geladen=1;if(f.closest('#tel'))f.addEventListener('load',()=>koppel(f));f.src=f.dataset.src+stijl+(f.dataset.hash?'#'+f.dataset.hash:'')}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){laad(e.target);io.unobserve(e.target)}}),{rootMargin:'600px'})
 $$('#shop,#appframe').forEach(f=>io.observe(f))
 $$('#webshop .schakel button').forEach(b=>b.onclick=()=>{$('#shopvak').classList.toggle('tel',b.dataset.v==='tel');$$('#webshop .schakel button').forEach(x=>x.setAttribute('aria-pressed',x===b))})
@@ -470,9 +470,20 @@ function toonDuo(r,draaien=true){$$('.rolkeus button').forEach(b=>{const on=b.da
 $$('.rolkeus button').forEach(b=>b.onclick=()=>toonDuo(b.dataset.k))
 const tel=$('#tel'),pod=$('#podium'),stil=matchMedia('(prefers-reduced-motion:reduce)').matches
 let ry=-15,rx=4,basis=0,sleep=null,vast=0,bezig=0,over=0,ruil=null,zicht=0,mx=0,my=0,klikweg=0
-pod.addEventListener('pointerdown',e=>{sleep={x:e.clientX,y:e.clientY,r:ry,aan:0,id:e.pointerId}})
-addEventListener('pointermove',e=>{if(sleep&&e.pointerId===sleep.id){const dx=e.clientX-sleep.x,dy=e.clientY-sleep.y;if(!sleep.aan&&Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)){sleep.aan=1;vast=0;pod.classList.add('sleep');try{pod.setPointerCapture(e.pointerId)}catch{}}if(sleep.aan){ry=Math.max(basis-80,Math.min(basis+80,sleep.r+dx*.45));rx+=(Math.max(-16,Math.min(16,-dy*.12))-rx)*.3;start()}}})
-const los=()=>{if(sleep?.aan){klikweg=performance.now()+80;vast=0;start()}sleep=null;pod.classList.remove('sleep')};addEventListener('pointerup',los);addEventListener('pointercancel',los)
+function sBegin(x,y,id){sleep={x,y,r:ry,aan:0,id}}
+function sMove(x,y){if(!sleep)return false;const dx=x-sleep.x,dy=y-sleep.y
+ if(!sleep.aan){if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)*1.2){sleep.aan=1;vast=0;pod.classList.add('sleep')}else if(Math.abs(dy)>10){sleep=null;return false}}
+ if(sleep?.aan){ry=Math.max(basis-80,Math.min(basis+80,sleep.r+dx*.45));rx+=(Math.max(-16,Math.min(16,-dy*.12))-rx)*.3;start();return true}return false}
+function sEnd(){if(sleep?.aan){klikweg=performance.now()+80;vast=0;start()}sleep=null;pod.classList.remove('sleep')}
+pod.addEventListener('pointerdown',e=>sBegin(e.screenX,e.screenY,e.pointerId))
+addEventListener('pointermove',e=>{if(sleep&&e.pointerId===sleep.id&&sMove(e.screenX,e.screenY)){try{pod.setPointerCapture(e.pointerId)}catch{}}})
+addEventListener('pointerup',sEnd);addEventListener('pointercancel',sEnd)
+/* vegen op het scherm zelf: de app in de telefoon geeft het door */
+function koppel(f){try{const d=f.contentDocument;if(!d||d.__gekoppeld)return;d.__gekoppeld=1
+ d.addEventListener('touchstart',e=>{if(e.touches.length===1){const t=e.touches[0];sBegin(t.screenX,t.screenY,'t')}else sleep=null},{passive:true,capture:true})
+ d.addEventListener('touchmove',e=>{const t=e.touches[0];if(t&&sleep?.id==='t'&&sMove(t.screenX,t.screenY))e.preventDefault()},{passive:false,capture:true})
+ d.addEventListener('touchend',e=>{if(sleep?.id==='t'){const was=sleep.aan;sEnd();if(was)e.preventDefault()}},{passive:false,capture:true})
+ d.addEventListener('touchcancel',()=>{if(sleep?.id==='t')sEnd()},{capture:true})}catch{}}
 pod.addEventListener('click',e=>{if(performance.now()<klikweg){e.stopPropagation();e.preventDefault()}},true)
 pod.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const b=pod.getBoundingClientRect();mx=(e.clientX-b.left)/b.width-.5;my=(e.clientY-b.top)/b.height-.5;over=1;if(!vast)start()})
 pod.addEventListener('pointerleave',()=>{over=0;vast=0;start()})
