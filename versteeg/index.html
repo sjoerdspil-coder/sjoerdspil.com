@@ -70,8 +70,8 @@ main{margin-left:var(--rail);overflow-x:clip}
 #top .van{font-weight:700;color:var(--primary)}
 #groot{width:min(430px,80%);height:auto;margin:clamp(10px,2vw,22px) auto 6px }
 .slogan{font:700 clamp(32px,4.4vw,54px)/1.05 var(--kop),Georgia,serif;color:var(--primary);max-width:18ch;margin:4px auto 0;letter-spacing:-.01em}#zin{font-size:clamp(17px,1.5vw,20px);line-height:1.4;color:var(--primary);max-width:40ch;margin:12px auto 0}
-#top .hint{margin:14px auto 0;font-size:16px}#top .intro{font-size:19px;margin:18px auto 0;max-width:52ch}
-#kort{margin-top:26px}#kort p{font-weight:700;margin:0 auto 10px}#kort div{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+#top .hint{margin:14px auto 0;font-size:16px;max-width:34ch}#top .intro{font-size:19px;margin:18px auto 0;max-width:52ch}
+#kort{margin-top:22px}#kort p{font-weight:700;margin:0 auto 10px}#kort div{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 #kort a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px 8px 12px;border-radius:99px;background:var(--highlight);color:var(--primary);font-weight:700;font-size:16px;text-decoration:none;transition:transform .2s}#kort a:hover{transform:translateY(-2px)}
 .mob{display:none}@media(max-width:900px){.mob{display:inline}.desk{display:none}}
 .folie{height:clamp(56px,7vw,84px);background:var(--folie);background-color:var(--primary)}
@@ -90,7 +90,7 @@ main{margin-left:var(--rail);overflow-x:clip}
 .tag.nu{left:14px;background:#211b1bd9;color:#fff}.tag.st{right:14px}
 .schuif input{position:absolute;opacity:0;inset:auto 0 0 0;height:1px;pointer-events:none}.schuif:has(input:focus-visible){outline:3px solid var(--highlight);outline-offset:4px}
 figure{margin:0}figcaption{margin-top:12px;font-size:16px}figcaption b{display:block;font-size:19px}
-.paar{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.4vw,30px);margin-top:34px}
+.paar.een{grid-template-columns:1fr}.paar{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.4vw,30px);margin-top:34px}
 .wissel{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:1519/1036;box-shadow:0 10px 28px #0004;background:#000}
 .wissel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s}.wissel .oud{opacity:0}.wissel.nu .oud{opacity:1}.wissel.nu .nieuw{opacity:0}
 .wissel .tag.st{display:block}.wissel.nu .tag.st{display:none}.wissel .tag.nu{display:none}.wissel.nu .tag.nu{display:block}
@@ -242,13 +242,11 @@ figure{margin:0}figcaption{margin-top:12px;font-size:16px}figcaption b{display:b
 
 <main>
 <header id="top">
-<p class="van">Voor Sander en Valentina, van Sjoerd uit Castricum</p>
+<p class="van">Voor Sander en Valentina</p>
 <img id="groot" alt="Versteeg logo" src="img/logo_3.webp" width="1288" height="983">
 <p class="slogan">Wat Uitgeest op tafel zet.</p>
-<p id="zin"></p>
-<p class="intro">Dat bakken jullie al jaren. Ik heb alvast uitgewerkt hoe meer mensen dat kunnen zien, bestellen en terugkomen.</p>
-<p class="hint"><span class="desk">Klik links op een ander logo en de hele pagina verandert mee: gevel, auto, webshop en app.</span><span class="mob">Tik onderaan op een ander logo en de hele pagina verandert mee.</span></p>
-<div id="kort"><p>Wat ik heb voorbereid</p><div>
+<p class="hint">Een idee van Sjoerd uit Castricum. <span class="desk">Klik links op een logo om de stijl te wisselen.</span><span class="mob">Tik onderaan op een logo om de stijl te wisselen.</span></p>
+<div id="kort"><div>
 <a href="#winkel"><svg class="ic" viewBox="0 0 24 24"><path d="M3 10l2-6h14l2 6M4 10v10h16V10M9 20v-6h6v6"/></svg>De winkel</a>
 <a href="#webshop"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8"/></svg>Webshop</a>
 <a href="#app"><svg class="ic" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Spaarapp</a>
@@ -263,9 +261,7 @@ figure{margin:0}figcaption{margin-top:12px;font-size:16px}figcaption b{display:b
 <div class="kopstuk"><h2>Zelfde Versteeg, nieuw jasje</h2><p class="lead">Jullie gebak is goed. Nu moet je dat van buitenaf ook zien. Schuif tussen nu en straks.</p></div>
 <figure><div class="schuif" data-schuif><img src="img/gevel_nu.webp" alt="De winkel van Versteeg nu" width="1519" height="1036"><img class="na" data-img="gevelauto" alt="Winkel en auto in de nieuwe stijl (AI-ontwerp)" width="1519" height="1036"><span class="lijn"></span><em class="tag nu">Nu</em><em class="tag st">Straks · AI-ontwerp</em><input type="range" min="0" max="100" value="12" aria-label="Schuif tussen nu en straks"></div>
 <figcaption><b>Aan de Prinses Beatrixlaan</b>Nieuw bord, ruitstickers, stoepbord en de auto in dezelfde stijl. De buren blijven zoals ze zijn.</figcaption></figure>
-<div class="paar">
-<figure><div class="schuif" data-schuif><img src="img/gevel_nu.webp" alt="De winkel en auto nu" width="1519" height="1036"><img class="na" data-img="gevel" alt="Alleen de gevel in de nieuwe stijl (AI-ontwerp)" width="1519" height="1036"><span class="lijn"></span><em class="tag nu">Nu</em><em class="tag st">Straks · AI</em><input type="range" min="0" max="100" value="12" aria-label="Schuif tussen nu en straks"></div>
-<figcaption><b>Alleen de gevel</b>Met de huidige auto ervoor. De auto kan ook later.</figcaption></figure>
+<div class="paar een">
 <figure><div class="wissel" id="autowissel"><img class="oud" src="img/auto_nu.webp" alt="De auto van Versteeg nu" width="1400" height="1050"><img class="nieuw" data-img="auto" alt="De auto in de nieuwe stijl (AI-ontwerp)" width="1400" height="934"><div class="wisknop"><button aria-pressed="false" data-w="nu">Nu</button><button aria-pressed="true" data-w="st">Straks</button></div><em class="tag nu">Nu</em><em class="tag st">Straks · AI-ontwerp</em></div>
 <figcaption><b>De achterkant</b>Wissel met de knop tussen nu en straks.</figcaption></figure>
 </div>
@@ -441,7 +437,7 @@ function zet(n,eerste){
  stijl=n;const s=stijlen[n-1]
  const doe=()=>{document.documentElement.dataset.s=n
  $$('#stijlen button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===n))
- $('#groot').src='img/logo_'+n+'.webp';$('#zin').textContent=s.zin
+ $('#groot').src='img/logo_'+n+'.webp';
  $$('[data-img]').forEach(im=>im.src='img/'+im.dataset.img+'_'+n+'.webp')
  $$('[data-prod]').forEach(im=>im.src='shop/assets/'+n+'-'+im.dataset.prod+'.webp')
  $$('iframe[data-src]').forEach(f=>{if(f.dataset.geladen)f.contentWindow?.postMessage({stijl:n},'*')})
