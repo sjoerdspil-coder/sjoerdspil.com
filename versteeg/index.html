@@ -97,7 +97,7 @@ figure{margin:0}figcaption{margin-top:12px;font-size:16px}figcaption b{display:b
 .wisknop{position:absolute;top:14px;left:14px;z-index:3;display:flex;padding:4px;border-radius:99px;background:#fffffff0;box-shadow:0 3px 12px #0003}
 .wisknop button{padding:7px 14px;border-radius:99px;font-weight:700;font-size:14px;color:var(--primary)}.wisknop button[aria-pressed=true]{background:var(--primary);color:#fff}
 .klus{display:grid;grid-template-columns:auto 1fr;gap:8px 30px;align-items:center;margin-top:40px;padding-top:30px;border-top:1px solid color-mix(in srgb,var(--paper) 30%,transparent)}.klus h3{color:var(--highlight);font-size:clamp(26px,3vw,36px)}
-.doos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}.doos div{padding:18px 20px;border-radius:var(--r);background:#ffffff14}.doos small{display:block;font-size:13px;opacity:.75;margin-bottom:4px}.doos b{font:700 20px/1.25 var(--kop),Georgia,serif}
+.doos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}.doos div{padding:20px 22px;border-radius:6px;background:var(--paper);color:var(--primary);outline:2px dashed color-mix(in srgb,var(--primary) 45%,transparent);outline-offset:-9px;box-shadow:0 6px 16px #0003;transform:rotate(-.6deg)}.doos div:nth-child(2){transform:rotate(.5deg)}.doos small{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin-bottom:6px}.doos b{font:700 22px/1.25 var(--kop),Georgia,serif}
 @media(max-width:720px){.paar,.klus,.doos{grid-template-columns:1fr}.paar{gap:30px}}
 
 /* webshop */
@@ -265,8 +265,8 @@ figure{margin:0}figcaption{margin-top:12px;font-size:16px}figcaption b{display:b
 <figure><div class="wissel" id="autowissel"><img class="oud" src="img/auto_nu.webp" alt="De auto van Versteeg nu" width="1400" height="1050"><img class="nieuw" data-img="auto" alt="De auto in de nieuwe stijl (AI-ontwerp)" width="1400" height="934"><div class="wisknop"><button aria-pressed="false" data-w="nu">Nu</button><button aria-pressed="true" data-w="st">Straks</button></div><em class="tag nu">Nu</em><em class="tag st">Straks · AI-ontwerp</em></div>
 <figcaption><b>De achterkant</b>Wissel met de knop tussen nu en straks.</figcaption></figure>
 </div>
-<div class="klus"><h3>Ook op de doos</h3><p>Dezelfde stijl op taartdozen, koekzakjes en de kruidcake. Met een grapje waar je het niet verwacht.</p></div>
-<div class="doos"><div><small>Buiten op de taartdoos</small><b>Wat Uitgeest op tafel zet</b></div><div><small>Onder het deksel</small><b>Wie mag het eerste stukje?</b></div><div><small>Op het koekzakje</small><b>Nog even de kruimels eruit schudden.</b></div></div>
+<div class="klus"><h3>Ook op de doos</h3><p>Dezelfde stijl op taartdozen en koekzakjes, met een tekstje erop gedrukt. Bijvoorbeeld:</p></div>
+<div class="doos"><div><small>Gedrukt op de taartdoos</small><b>“Wat Uitgeest op tafel zet”</b></div><div><small>Binnenkant van het deksel</small><b>“Wie mag het eerste stukje?”</b></div><div><small>Onderop het koekzakje</small><b>“Nog even de kruimels eruit schudden.”</b></div></div>
 </div></section>
 
 <section class="band" id="webshop"><div class="in">
