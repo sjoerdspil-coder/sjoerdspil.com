@@ -50,13 +50,13 @@ function maakScene(canvas, camPos, kijk) {
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap
   const scene = new THREE.Scene()
   const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture
-  const cam = new THREE.PerspectiveCamera(28, 1, .1, 60); cam.position.set(...camPos); cam.lookAt(...kijk)
+  const cam = new THREE.PerspectiveCamera(28, 1, 2, 30); cam.position.set(...camPos); cam.lookAt(...kijk)
   scene.add(new THREE.HemisphereLight(0xfff6ea, 0x8a7a66, .55))
   const zon = new THREE.DirectionalLight(0xfff1de, 2.1); zon.position.set(3.5, 7, 4.5); zon.castShadow = true
   zon.shadow.mapSize.set(2048, 2048); zon.shadow.radius = 5; zon.shadow.bias = -.0004; zon.shadow.normalBias = .025
   Object.assign(zon.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: 1, far: 20 }); scene.add(zon)
   const vul = new THREE.DirectionalLight(0xdfe8ff, .45); vul.position.set(-4, 2.5, 2); scene.add(vul)
-  const vloer = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMaterial({ opacity: .3 }))
+  const vloer = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), new THREE.ShadowMaterial({ opacity: .3, polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 2 }))
   vloer.rotation.x = -Math.PI / 2; vloer.position.y = -.004; vloer.receiveShadow = true; scene.add(vloer)
   function maat() { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix() }
   new ResizeObserver(maat).observe(canvas); maat()
@@ -171,7 +171,7 @@ async function taartdoos(canvas, onschrift) {
   const start = lus(canvas, (dt, tijd) => {
     const p = Math.min(1, (tijd - t0) / 1.25), fase = tijd % 3.6, gluur = !gebruikt && !stil && fase < .7 ? Math.sin(fase / .7 * Math.PI) * .16 : 0; scharnier.rotation.x = van + (naar - van) * (open ? veer(p) : easeOut(p)) - gluur
     st.nu += (st.doel - st.nu) * .12
-    doos.rotation.y = .22 + st.nu + (stil ? 0 : Math.sin(tijd * .5) * .06)
+    doos.rotation.y = .22 + st.nu
     taart.visible = open || p < 1 || gluur > 0
     renderer.render(scene, cam)
   })
@@ -264,7 +264,7 @@ async function koekzakje(canvas, onschrift) {
     // na het strooien inzoomen op de omgekeerde tekst
     const zoomDoel = toestand && p > 2.5 ? 1 : 0; zoom += (zoomDoel - zoom) * Math.min(1, dt * 2.2); const z = zoom * zoom * (3 - 2 * zoom), los = 1 - z
     st.nu += (st.doel - st.nu) * .12; if (z > .01) st.doel *= .9
-    zak.rotation.y = (st.nu + (stil ? 0 : Math.sin(tijd * .6) * .12)) * los; zak.rotation.x = stil ? 0 : Math.sin(tijd * .45) * .03 * los
+    zak.rotation.y = st.nu * los; zak.rotation.x = 0
     const tekstY = zak.position.y + BH / 2 - BH * .09
     camDoel.set(0, tekstY + .25, 4.1); kijkDoel.set(0, tekstY, 0)
     cam.position.lerpVectors(camBasis, camDoel, z); kijk.lerpVectors(kijkBasis, kijkDoel, z); cam.lookAt(kijk)
